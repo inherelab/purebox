@@ -690,6 +690,23 @@ esac
 sysctl -w net.ipv6.conf.all.disable_ipv6=1 >/dev/null 2>&1 || true
 sysctl -w net.ipv6.conf.default.disable_ipv6=1 >/dev/null 2>&1 || true
 
+# 同步系统时区文件与容器 TZ 环境变量，避免只读 /etc/localtime 的组件回退 UTC。
+configure_timezone() {
+  local tz="${TZ:-}"
+  if [[ -z "$tz" ]]; then
+    tz="$(cat /etc/timezone 2>/dev/null || echo Etc/UTC)"
+  fi
+  if [[ "$tz" =~ ^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$ ]] && [[ -f "/usr/share/zoneinfo/$tz" ]]; then
+    ln -sf "/usr/share/zoneinfo/$tz" /etc/localtime
+    printf '%s\n' "$tz" > /etc/timezone
+    echo "[entrypoint] timezone synced to $tz (/etc/localtime, /etc/timezone)"
+  else
+    echo "[entrypoint] WARN: invalid or unknown TZ='${TZ:-}', leaving /etc/timezone unchanged" >&2
+  fi
+}
+
+configure_timezone
+
 if [ -c /dev/fuse ]; then
   chmod 666 /dev/fuse
 fi

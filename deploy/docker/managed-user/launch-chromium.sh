@@ -38,8 +38,7 @@ exec "${browser_cmd}" \
   --start-maximized \
   --renderer-process-limit="${CHROMIUM_RENDERER_PROCESS_LIMIT}" \
   --no-first-run \
-  --disable-gpu \
-  --disable-features=WebRtcHideLocalIpsWithMdns \
+  --enable-unsafe-swiftshader \
   --enforce-webrtc-ip-permission-check \
   --force-webrtc-ip-handling-policy=disable_non_proxied_udp \
   --window-position=0,0 \

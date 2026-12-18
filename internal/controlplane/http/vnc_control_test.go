@@ -257,6 +257,25 @@ func TestVNCScriptsDeclareWatcherLimitAndSafeChromiumWindow(t *testing.T) {
 	if !strings.Contains(chromium, `--renderer-process-limit="${CHROMIUM_RENDERER_PROCESS_LIMIT}"`) {
 		t.Fatal("Chromium launch must use CHROMIUM_RENDERER_PROCESS_LIMIT")
 	}
+	if strings.Contains(chromium, "WebRtcHideLocalIpsWithMdns") {
+		t.Fatal("Chromium launch must not disable mDNS hiding of local WebRTC host candidates")
+	}
+	if strings.Contains(chromium, "--disable-gpu") {
+		t.Fatal("Chromium launch must not disable GPU/WebGL entirely")
+	}
+	if !strings.Contains(chromium, "--enable-unsafe-swiftshader") {
+		t.Fatal("Chromium launch must enable SwiftShader fallback for WebGL")
+	}
+	policy := readRepoFile(t, "deploy/docker/managed-user/chromium-policy.json")
+	if !strings.Contains(policy, `"WebRtcIPHandlingPolicy": "disable_non_proxied_udp"`) {
+		t.Fatal("Chromium managed policy must enforce WebRtcIPHandlingPolicy=disable_non_proxied_udp")
+	}
+	if !strings.Contains(entrypoint, `ln -sf "/usr/share/zoneinfo/$tz" /etc/localtime`) {
+		t.Fatal("entrypoint must sync /etc/localtime with TZ")
+	}
+	if !strings.Contains(entrypoint, "\nconfigure_timezone\n") {
+		t.Fatal("entrypoint must invoke configure_timezone at top level")
+	}
 }
 
 func readRepoFile(t *testing.T, rel string) string {
