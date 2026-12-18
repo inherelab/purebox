@@ -31,9 +31,6 @@ jobs:
           - image: control-plane
             dockerfile: deploy/docker/control-plane/Dockerfile
             context: .
-          - image: admin
-            dockerfile: deploy/docker/admin/Dockerfile
-            context: .
           - image: managed-user
             dockerfile: deploy/docker/managed-user/Dockerfile
             context: .
