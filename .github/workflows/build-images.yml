@@ -8,6 +8,11 @@ on:
         required: false
         type: string
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Semantic version (e.g. 4.2.20) — tags images with semver + latest"
+        required: false
+        type: string
 
 env:
   REGISTRY: ghcr.io
