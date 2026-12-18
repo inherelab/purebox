@@ -12,7 +12,7 @@ import (
 )
 
 const (
-	defaultImage       = "ghcr.io/zanel1u/cloud-cli-proxy/managed-user:latest"
+	defaultImage       = "ghcr.io/inherelab/purebox/managed-user:latest"
 	defaultUser        = "workspace"
 	defaultMemoryMB    = 4096
 	defaultCPULimit    = 2.0

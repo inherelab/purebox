@@ -6,9 +6,9 @@
 
 **A smarter Claude Code Wrapper. Containerize Claude Code so you look like a regular American developer — and Anthropic's risk system leaves you alone.**
 
-[![CI](https://github.com/ZaneL1u/cloud-cli-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/ZaneL1u/cloud-cli-proxy/actions/workflows/ci.yml)
-[![Images](https://github.com/ZaneL1u/cloud-cli-proxy/actions/workflows/build-images.yml/badge.svg)](https://github.com/ZaneL1u/cloud-cli-proxy/actions/workflows/build-images.yml)
-[![Release](https://img.shields.io/github/v/release/ZaneL1u/cloud-cli-proxy)](https://github.com/ZaneL1u/cloud-cli-proxy/releases)
+[![CI](https://github.com/inherelab/purebox/actions/workflows/ci.yml/badge.svg)](https://github.com/inherelab/purebox/actions/workflows/ci.yml)
+[![Images](https://github.com/inherelab/purebox/actions/workflows/build-images.yml/badge.svg)](https://github.com/inherelab/purebox/actions/workflows/build-images.yml)
+[![Release](https://img.shields.io/github/v/release/inherelab/purebox)](https://github.com/inherelab/purebox/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 [中文](README.md) | [Docs](https://zanel1u.github.io/cloud-cli-proxy/en/)
@@ -65,8 +65,8 @@ Admin creates the container from the dashboard. You get a `curl` command. Paste 
 ## Quick Start
 
 ```bash
-git clone https://github.com/ZaneL1u/cloud-cli-proxy.git
-cd cloud-cli-proxy
+git clone https://github.com/inherelab/purebox.git
+cd purebox
 
 bash deploy/scripts/setup-env.sh
 
@@ -167,7 +167,7 @@ User ──curl──> Control Plane (:8080) ──Docker──>    │ User Con
 
 ## Contributing
 
-Bug reports and feature requests: open an [Issue](https://github.com/ZaneL1u/cloud-cli-proxy/issues).
+Bug reports and feature requests: open an [Issue](https://github.com/inherelab/purebox/issues).
 
 Pull request process:
 

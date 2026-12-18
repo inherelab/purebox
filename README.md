@@ -6,9 +6,9 @@
 
 **一个更聪明的 Claude Code Wrapper。把 Claude Code 装进容器，让你看起来像个地地道道的美国开发者。**
 
-[![CI](https://github.com/ZaneL1u/cloud-cli-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/ZaneL1u/cloud-cli-proxy/actions/workflows/ci.yml)
-[![Images](https://github.com/ZaneL1u/cloud-cli-proxy/actions/workflows/build-images.yml/badge.svg)](https://github.com/ZaneL1u/cloud-cli-proxy/actions/workflows/build-images.yml)
-[![Release](https://img.shields.io/github/v/release/ZaneL1u/cloud-cli-proxy)](https://github.com/ZaneL1u/cloud-cli-proxy/releases)
+[![CI](https://github.com/inherelab/purebox/actions/workflows/ci.yml/badge.svg)](https://github.com/inherelab/purebox/actions/workflows/ci.yml)
+[![Images](https://github.com/inherelab/purebox/actions/workflows/build-images.yml/badge.svg)](https://github.com/inherelab/purebox/actions/workflows/build-images.yml)
+[![Release](https://img.shields.io/github/v/release/inherelab/purebox)](https://github.com/inherelab/purebox/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 [English](README.en.md) | [文档](https://zanel1u.github.io/cloud-cli-proxy/)
@@ -65,8 +65,8 @@ Cloud CLI Proxy 做的事情很简单：**把你的 Claude Code 包装成一个�
 ## 快速开始
 
 ```bash
-git clone https://github.com/ZaneL1u/cloud-cli-proxy.git
-cd cloud-cli-proxy
+git clone https://github.com/inherelab/purebox.git
+cd purebox
 
 bash deploy/scripts/setup-env.sh
 
@@ -166,7 +166,7 @@ sudo bash deploy/scripts/deploy.sh
 
 ## 参与贡献
 
-Bug 报告和功能建议请提交 [Issue](https://github.com/ZaneL1u/cloud-cli-proxy/issues)。
+Bug 报告和功能建议请提交 [Issue](https://github.com/inherelab/purebox/issues)。
 
 Pull Request 流程：
 

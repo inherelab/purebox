@@ -1,6 +1,6 @@
 services:
   control-plane:
-    image: ${CONTAINER_REGISTRY:-ghcr.io}/zanel1u/cloud-cli-proxy/control-plane:latest
+    image: ${CONTAINER_REGISTRY:-ghcr.io}/inherelab/purebox/control-plane:latest
     pull_policy: always
     restart: unless-stopped
     environment:
