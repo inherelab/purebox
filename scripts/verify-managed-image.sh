@@ -9,5 +9,5 @@ if [[ -z "${IMAGE_NAME}" ]]; then
 fi
 
 docker image inspect "${IMAGE_NAME}" >/dev/null
-docker run --rm --entrypoint sh "${IMAGE_NAME}" -lc 'sshd -T >/dev/null && command -v claude && command -v chromium && command -v xdpyinfo && command -v xterm && command -v pcmanfm && getent passwd workspace && test -d /workspace'
+docker run --rm --entrypoint sh "${IMAGE_NAME}" -lc 'sshd -T >/dev/null && command -v install-claude && command -v install-eget && command -v chromium && command -v vim && command -v python3 && command -v nc && command -v ping && command -v tracepath && command -v tree && command -v zip && command -v sshpass && command -v xdpyinfo && command -v xterm && command -v pcmanfm && getent passwd workspace && test -d /workspace' && ! docker run --rm --entrypoint sh "${IMAGE_NAME}" -lc 'command -v claude >/dev/null 2>&1'
 grep -n "^Port 22$" deploy/docker/managed-user/sshd_config >/dev/null

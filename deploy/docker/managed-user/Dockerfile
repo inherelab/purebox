@@ -25,6 +25,16 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         openssh-server \
         bash \
         zsh \
+        build-essential \
+        vim \
+        python3 \
+        net-tools \
+        netcat-openbsd \
+        iputils-ping \
+        iputils-tracepath \
+        tree \
+        sshpass \
+        zip \
         curl \
         git \
         tmux \
@@ -63,10 +73,10 @@ RUN sed -i 's/^#user_allow_other/user_allow_other/' /etc/fuse.conf \
     && chmod a+r /etc/fuse.conf
 
 # KasmVNC：替代 x11vnc + noVNC + websockify + Xvfb，自带剪贴板同步和 Web 客户端。
-ARG KASMVNC_VERSION=1.4.0
+ARG KASMVNC_VERSION=1.5.2
 RUN ARCH=$(dpkg --print-architecture) \
     && curl -fsSL -o /tmp/kasmvnc.deb \
-        "https://github.com/kasmtech/KasmVNC/releases/download/v${KASMVNC_VERSION}/kasmvncserver_noble_${KASMVNC_VERSION}_${ARCH}.deb" \
+        "https://github.com/kasmtech/KasmVNC/releases/download/v${KASMVNC_VERSION}/kasmvncserver_ubuntu_noble_${KASMVNC_VERSION}_${ARCH}.deb" \
     && apt-get update \
     && apt-get install -y --no-install-recommends /tmp/kasmvnc.deb \
     && rm /tmp/kasmvnc.deb \
@@ -85,10 +95,10 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     && apt-get install -y --no-install-recommends -t bookworm chromium \
     && rm /etc/apt/sources.list.d/debian-bookworm.list
 
-# mergerfs 2.41.1 — GitHub release static .deb（D-04 / M3 防御）
-ARG MERGERFS_VERSION=2.41.1
-ARG MERGERFS_SHA256_AMD64=118a95b62dc1dd16f1bb9529670ef412a78b4a1a0b576ffbd319b41511a5c12d
-ARG MERGERFS_SHA256_ARM64=06161f44dff1050933566b25ca9d9a4599ae3aad857e53bf7c12b77e5ff808f5
+# mergerfs 2.42.0 — GitHub release static .deb（D-04 / M3 防御）
+ARG MERGERFS_VERSION=2.42.0
+ARG MERGERFS_SHA256_AMD64=7161ac65fb12cda88832a32226451d2dd83d1f56b84f3ed18f3e303233bc7760
+ARG MERGERFS_SHA256_ARM64=114bbb6b7a83248e2784679eb43533ad91a976373862e8e6530b0696e262be88
 RUN ARCH=$(dpkg --print-architecture) \
     && case "${ARCH}" in \
          amd64) EXPECTED_SHA="${MERGERFS_SHA256_AMD64}" ;; \
@@ -128,57 +138,13 @@ RUN groupadd --force --gid 9000 singbox \
 
 RUN adduser "${WORKSPACE_USER}" ssl-cert 2>/dev/null || true
 
-# Claude Code 独立二进制安装（不依赖 Node.js）
-# 重试策略：官方脚本最多尝试 3 次，失败后从 GitHub release 下载 binary 回退
-RUN set -eux; \
-    INSTALL_MAX_RETRIES=3; \
-    installed=false; \
-    for attempt in $(seq 1 ${INSTALL_MAX_RETRIES}); do \
-      echo "Attempt ${attempt}/${INSTALL_MAX_RETRIES}: installing Claude Code via official script..."; \
-      if curl -fsSL -o /tmp/claude-install.sh https://claude.ai/install.sh && bash /tmp/claude-install.sh; then \
-        installed=true; \
-        break; \
-      fi; \
-      echo "Attempt ${attempt} failed, waiting before retry..."; \
-      sleep $((attempt * 2)); \
-    done; \
-    rm -f /tmp/claude-install.sh; \
-    if [ "$installed" != "true" ]; then \
-      echo "Official install failed after ${INSTALL_MAX_RETRIES} attempts, falling back to GitHub release binary..."; \
-      ARCH=$(dpkg --print-architecture); \
-      case "${ARCH}" in \
-        amd64) GOARCH="x64" ;; \
-        arm64) GOARCH="arm64" ;; \
-        *) echo "unsupported arch: ${ARCH}" >&2; exit 1 ;; \
-      esac; \
-      LATEST=$(curl -fsSL https://api.github.com/repos/anthropics/claude-code/releases/latest | jq -r .tag_name); \
-      if [ -z "${LATEST}" ] || [ "${LATEST}" = "null" ]; then \
-        echo "Failed to get latest release version" >&2; exit 1; \
-      fi; \
-      BINARY_URL="https://github.com/anthropics/claude-code/releases/download/${LATEST}/claude-linux-${GOARCH}.tar.gz"; \
-      echo "Downloading ${BINARY_URL}..."; \
-      curl -fsSL -o /tmp/claude-binary.tar.gz "${BINARY_URL}"; \
-      tar -xzf /tmp/claude-binary.tar.gz -C /tmp; \
-      mv /tmp/claude /usr/local/bin/claude; \
-      rm -f /tmp/claude-binary.tar.gz; \
-    fi; \
-    CLAUDE_BIN=""; \
-    for candidate in /usr/local/bin/claude "${HOME}/.local/bin/claude" /root/.local/bin/claude; do \
-      if [ -x "${candidate}" ]; then CLAUDE_BIN="${candidate}"; break; fi; \
-    done; \
-    if [ -z "${CLAUDE_BIN}" ]; then \
-      echo "Claude binary not found in /usr/local/bin, ${HOME}/.local/bin, or /root/.local/bin" >&2; exit 1; \
-    fi; \
-    if [ "${CLAUDE_BIN}" != "/usr/local/bin/claude" ]; then \
-      cp -fL "${CLAUDE_BIN}" /usr/local/bin/claude; \
-    fi; \
-    chmod +x /usr/local/bin/claude; \
-    claude --version
+# Claude Code CLI is no longer baked into the image (it goes stale quickly).
+# Users install it on demand via `install-claude` (and eget via `install-eget`).
 
 # v4.0: sing-box tun 模式同容器透明代理（IMG-01 / D-53-1）。
 # 与 deploy/docker/sing-box-gateway/Dockerfile 完全一致；版本 ARG 共享，
 # 便于 Phase 54 退役 gateway 镜像时统一管理。
-ARG SINGBOX_VERSION=1.13.3
+ARG SINGBOX_VERSION=1.14.10
 RUN set -eux; \
     ARCH="$(dpkg --print-architecture)"; \
     curl -fsSL -o /tmp/sb.tgz "https://github.com/SagerNet/sing-box/releases/download/v${SINGBOX_VERSION}/sing-box-${SINGBOX_VERSION}-linux-${ARCH}.tar.gz"; \
@@ -221,6 +187,8 @@ COPY deploy/docker/managed-user/profile.d-cloud-claude.sh /etc/profile.d/cloud-c
 COPY deploy/docker/managed-user/entrypoint.sh /usr/local/bin/entrypoint.sh
 COPY deploy/docker/managed-user/sync-singbox-interface.sh /usr/local/bin/cloud-cli-proxy-sync-singbox-interface
 COPY deploy/docker/managed-user/launch-chromium.sh /usr/local/bin/launch-chromium.sh
+COPY deploy/docker/managed-user/install-claude.sh /usr/local/bin/install-claude
+COPY deploy/docker/managed-user/install-eget.sh /usr/local/bin/install-eget
 COPY deploy/docker/managed-user/chromium-policy.json /etc/chromium/policies/managed/cloud-cli-proxy.json
 COPY deploy/docker/managed-user/restart-vnc.sh /usr/local/bin/restart-vnc
 COPY deploy/docker/managed-user/vnc-status.sh /usr/local/bin/vnc-status
@@ -233,6 +201,8 @@ RUN chmod 0644 /etc/tmux.conf /etc/profile.d/cloud-claude.sh /etc/chromium/polic
 RUN chmod +x /usr/local/bin/entrypoint.sh \
     /usr/local/bin/cloud-cli-proxy-sync-singbox-interface \
     /usr/local/bin/launch-chromium.sh \
+    /usr/local/bin/install-claude \
+    /usr/local/bin/install-eget \
     /usr/local/bin/restart-vnc \
     /usr/local/bin/vnc-status
 

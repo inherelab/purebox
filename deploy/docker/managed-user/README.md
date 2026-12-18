@@ -1,6 +1,6 @@
 # 受管用户镜像说明
 
-该镜像是“一用户一主机”模型下的标准模板容器，提供默认 SSH 工作环境、基础 Shell 工具以及预装的 `claude code`。
+该镜像是“一用户一主机”模型下的标准模板容器，提供默认 SSH 工作环境、基础 Shell 工具以及按需安装命令（不再预装易过期的 `claude code`）。
 
 运行时约定如下：
 
@@ -15,4 +15,7 @@ Phase 2 只允许在这个模板旁边新增网络准备钩子接口，不在本
 ## 容器内运维脚本
 
 - `restart-vnc`：重启 KasmVNC + 桌面进程（不重建容器）。
-- `claude`：受管 `claude code` 二进制，直接安装在 `/usr/local/bin/claude`，不再额外包装中转层。
+- `install-claude [version]`：按需下载并校验 Claude Code CLI 到 `~/.local/bin/claude`（默认 latest）。
+- `install-eget [version]`：按需下载 eget 到 `~/.local/bin/eget`（默认 latest）。
+- 登录 shell 会自动把 `~/.local/bin` 加入 `PATH`。
+- 基础工具（`linux/setup-tools.sh`）：已内置 `build-essential`、`vim`、`python3`、`net-tools`、`netcat-openbsd`、`iputils-ping`、`iputils-tracepath`、`tree`、`zip`、`sshpass` 以及 `dnsutils`/`jq`/`unzip` 等。

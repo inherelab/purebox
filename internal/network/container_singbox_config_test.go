@@ -125,8 +125,8 @@ func TestBuildContainerSingBoxConfig_DNSStubInboundUsesSupportedDirect(t *testin
 			if in["tag"] != "dns-stub" {
 				t.Fatalf("127.0.0.1:53 inbound tag = %v, want dns-stub", in["tag"])
 			}
-			if in["sniff"] != true {
-				t.Fatalf("127.0.0.1:53 direct inbound must enable sniff, got %#v", in["sniff"])
+			if _, hasLegacySniff := in["sniff"]; hasLegacySniff {
+				t.Fatalf("127.0.0.1:53 direct inbound must not use legacy sniff field (sing-box 1.14 rejects it): %#v", in["sniff"])
 			}
 			return
 		}
@@ -237,6 +237,33 @@ func TestBuildContainerSingBoxConfig_DNSStubHijackPrecedesPrivateDirect(t *testi
 	}
 	if hijackIndex >= privateIndex {
 		t.Fatalf("dns-stub hijack must precede private direct to avoid 127.0.0.1:53 loop, hijack=%d private=%d", hijackIndex, privateIndex)
+	}
+}
+
+func TestBuildContainerSingBoxConfig_NoLegacyInboundSniff(t *testing.T) {
+	outbound := json.RawMessage(`{"type":"socks","server":"1.2.3.4","server_port":1080}`)
+	cfg, err := buildContainerSingBoxConfig(outbound, "1.1.1.1", "1.2.3.4")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var m map[string]any
+	if err := json.Unmarshal(cfg, &m); err != nil {
+		t.Fatal(err)
+	}
+	for _, inbound := range m["inbounds"].([]any) {
+		in := inbound.(map[string]any)
+		if _, has := in["sniff"]; has {
+			t.Fatalf("inbound %v must not set legacy sniff field (sing-box 1.14 removed it): %#v", in["tag"], in["sniff"])
+		}
+	}
+	route := m["route"].(map[string]any)
+	rules := route["rules"].([]any)
+	if len(rules) == 0 {
+		t.Fatalf("route.rules missing sniff action")
+	}
+	first := rules[0].(map[string]any)
+	if first["action"] != "sniff" {
+		t.Fatalf("route.rules[0] must keep explicit sniff action, got %#v", first)
 	}
 }
 

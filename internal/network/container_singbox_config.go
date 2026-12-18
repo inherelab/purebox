@@ -139,7 +139,6 @@ func buildContainerDNSDirectInbound() (json.RawMessage, error) {
 		"tag":         dnsStubInboundTag,
 		"listen":      "127.0.0.1",
 		"listen_port": 53,
-		"sniff":       true,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("marshal container dns direct inbound: %w", err)
@@ -173,7 +172,6 @@ func buildContainerTunInbound() (json.RawMessage, error) {
 		"auto_route":   true,
 		"strict_route": true,
 		"stack":        "system",
-		"sniff":        true,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("marshal container tun inbound: %w", err)
