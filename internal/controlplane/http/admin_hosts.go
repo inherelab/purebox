@@ -205,6 +205,22 @@ func (h *AdminHostsHandler) Create() nethttp.Handler {
 		if timezone == "" {
 			timezone = "America/Los_Angeles"
 		}
+
+		// 创建时未显式指定资源限制则使用当前 Docker/WSL2 可见资源作为默认值，
+		// 避免浏览器可见硬件值与容器配额不一致。
+		memoryLimit := body.MemoryLimitMB
+		cpuLimit := body.CPULimit
+		if memoryLimit == nil || *memoryLimit == 0 || cpuLimit == nil || *cpuLimit == 0 {
+			defaults := detectHostResourceDefaults(r.Context())
+			if memoryLimit == nil || *memoryLimit == 0 {
+				v := defaults.MemoryLimitMB
+				memoryLimit = &v
+			}
+			if cpuLimit == nil || *cpuLimit == 0 {
+				v := float64(defaults.CPULimit)
+				cpuLimit = &v
+			}
+		}
 		hostname := generateHostname()
 		hostShortID := credgen.GenerateShortID()
 
@@ -266,8 +282,8 @@ func (h *AdminHostsHandler) Create() nethttp.Handler {
 				SlotKey:          "primary",
 				Timezone:         timezone,
 				Hostname:         hostname,
-				MemoryLimitMB:    resolveMemory(body.MemoryLimitMB),
-				CPULimit:         resolveCPU(body.CPULimit),
+				MemoryLimitMB:    resolveMemory(memoryLimit),
+				CPULimit:         resolveCPU(cpuLimit),
 				PidsLimit:        resolvePidsLimit(body.PidsLimit),
 				HostMounts:       expandHostMountSources(body.HostMounts),
 			})

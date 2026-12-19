@@ -34,6 +34,8 @@ const MEMORY_PRESETS = [
   { label: "4 GB (默认)", value: 4096 },
   { label: "8 GB", value: 8192 },
   { label: "16 GB", value: 16384 },
+  { label: "24 GB", value: 24576 },
+  { label: "32 GB", value: 32768 },
   { label: "自定义...", value: -1 },
 ] as const;
 
@@ -43,6 +45,9 @@ const CPU_PRESETS = [
   { label: "2 核 (默认)", value: 2 },
   { label: "4 核", value: 4 },
   { label: "8 核", value: 8 },
+  { label: "12 核", value: 12 },
+  { label: "16 核", value: 16 },
+  { label: "24 核", value: 24 },
   { label: "自定义...", value: -1 },
 ] as const;
 

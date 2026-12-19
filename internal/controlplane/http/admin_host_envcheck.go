@@ -426,7 +426,7 @@ func addResourceVisibilityCheck(b *envCheckBuilder, ctx context.Context, insp en
 	if cpuMismatch || memMismatch {
 		b.add("浏览器环境", "resource_visibility", "浏览器可见资源（指纹一致性）", envCheckWarn,
 			"浏览器可见资源与容器配额不一致", detail,
-			"Docker Desktop/WSL2 共享内核会向 Chromium 暴露宿主可见值（hardwareConcurrency/deviceMemory），容器内无法修复；如需一致指纹请在宿主机/桌面资源层处理或调整配额")
+			"CPU 可通过调整配额/宿主机可见核数或 cpuset 对齐；内存/deviceMemory 需在 WSL2/VM 层调整可见内存。最简做法是在面板创建主机时将资源限制对齐当前 Docker/WSL2 可见资源（创建弹窗已默认填入并显示当前可见值）")
 		return
 	}
 	b.add("浏览器环境", "resource_visibility", "浏览器可见资源（指纹一致性）", envCheckPass,

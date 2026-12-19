@@ -305,6 +305,25 @@ export interface HostEnvCheckResult {
   checks: HostEnvCheckItem[];
 }
 
+export interface HostResourceDefaults {
+  cpu_limit: number;
+  memory_limit_mb: number;
+  pids_limit: number;
+  detected: boolean;
+  visible_ncpu?: number;
+  visible_memory_bytes?: number;
+  visible_memory_mb?: number;
+  hint?: string;
+}
+
+export function useHostResourceDefaults(enabled = true) {
+  return useQuery({
+    queryKey: ["host-resource-defaults"],
+    queryFn: () => apiFetch<HostResourceDefaults>("/hosts/resource-defaults"),
+    enabled,
+  });
+}
+
 export function useHostEnvCheck() {
   return useMutation({
     mutationFn: (hostId: string) =>

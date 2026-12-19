@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Loader2, CheckCircle2, XCircle, AlertCircle, X, Copy, Check } from "lucide-react";
 import { useUsers } from "@/hooks/use-users";
-import { useCreateHost, type CreateHostSSHCredentials } from "@/hooks/use-hosts";
+import { useCreateHost, useHostResourceDefaults, type CreateHostSSHCredentials } from "@/hooks/use-hosts";
 import { useEgressIPs } from "@/hooks/use-egress-ips";
 import { useTaskPolling } from "@/hooks/use-tasks";
 import { ApiError } from "@/lib/api";
@@ -139,6 +139,23 @@ function CopyValue({
   );
 }
 
+function formatResourceMemory(memMB: number | null): string {
+  if (memMB == null) return "默认 (4 GB)";
+  if (memMB % 1024 === 0) return `${memMB / 1024} GB`;
+  return `${(memMB / 1024).toFixed(1)} GB`;
+}
+
+function formatVisibleMemory(resourceDefaults: {
+  visible_memory_bytes?: number;
+  visible_memory_mb?: number;
+}): string {
+  const bytes = resourceDefaults.visible_memory_bytes;
+  if (bytes && bytes > 0) return `${(bytes / 1024 / 1024 / 1024).toFixed(1)} GiB`;
+  const mb = resourceDefaults.visible_memory_mb;
+  if (mb && mb > 0) return `${(mb / 1024).toFixed(1)} GiB`;
+  return "—";
+}
+
 export function CreateHostDialog({
   open,
   onOpenChange,
@@ -146,11 +163,8 @@ export function CreateHostDialog({
   const [userId, setUserId] = useState("");
   const [egressIpId, setEgressIpId] = useState("");
   const [timezone, setTimezone] = useState("America/Los_Angeles");
-  const [resources, setResources] = useState<ResourceLimitsValue>({
-    pids_limit: 1024,
-    memory_limit_mb: null,
-    cpu_limit: null,
-  });
+  const [resourceOverride, setResourceOverride] =
+    useState<ResourceLimitsValue | null>(null);
   const [hostMounts, setHostMounts] = useState<Array<{ source: string; target: string }>>([
     { source: "", target: "" },
   ]);
@@ -159,6 +173,15 @@ export function CreateHostDialog({
     useState<CreateHostSSHCredentials | null>(null);
   const { data: usersData, isLoading: loadingUsers } = useUsers();
   const { data: egressData, isLoading: loadingEgress } = useEgressIPs();
+  const {
+    data: resourceDefaults,
+    isLoading: loadingResourceDefaults,
+  } = useHostResourceDefaults(open);
+  const resources: ResourceLimitsValue = resourceOverride ?? {
+    pids_limit: resourceDefaults?.pids_limit ?? 1024,
+    memory_limit_mb: resourceDefaults?.memory_limit_mb ?? null,
+    cpu_limit: resourceDefaults?.cpu_limit ?? null,
+  };
   const createMutation = useCreateHost();
   const { data: task } = useTaskPolling(taskId);
 
@@ -215,7 +238,7 @@ export function CreateHostDialog({
     setUserId("");
     setEgressIpId("");
     setTimezone("America/Los_Angeles");
-    setResources({ pids_limit: 1024, memory_limit_mb: null, cpu_limit: null });
+    setResourceOverride(null);
     setHostMounts([{ source: "", target: "" }]);
     setTaskId(null);
     setSSHCredentials(null);
@@ -298,11 +321,25 @@ export function CreateHostDialog({
               <div className="space-y-2">
                 <Label>资源限制</Label>
                 <p className="text-xs text-muted-foreground">
-                  不设置则使用默认值（1024 进程 / 4 GB 内存 / 2 核 CPU）。
+                  {resourceDefaults?.detected
+                    ? `当前 Docker/WSL2 可见资源：${resourceDefaults.visible_ncpu} 核 / ${formatVisibleMemory(resourceDefaults)}，已默认填入 ${resourceDefaults.cpu_limit} 核 / ${formatResourceMemory(resourceDefaults.memory_limit_mb)}，可按需修改。`
+                    : loadingResourceDefaults
+                      ? "正在读取当前 Docker/WSL2 可见资源..."
+                      : "不设置则使用默认值（1024 进程 / 4 GB 内存 / 2 核 CPU）。"}
                 </p>
+                {resourceDefaults?.detected && (
+                  <div className="rounded-md border border-primary/20 bg-primary/5 px-3 py-2 text-xs text-muted-foreground">
+                    <span className="font-medium text-foreground">默认已对齐当前环境：</span>
+                    浏览器在容器内可见 {resourceDefaults.visible_ncpu} 核 /{" "}
+                    {formatVisibleMemory(resourceDefaults)}；容器配额默认填入{" "}
+                    {resourceDefaults.cpu_limit} 核 /{" "}
+                    {formatResourceMemory(resourceDefaults.memory_limit_mb)}
+                    ，避免浏览器指纹与容器配额不一致。
+                  </div>
+                )}
                 <ResourceLimitsSelector
                   value={resources}
-                  onChange={setResources}
+                  onChange={setResourceOverride}
                 />
               </div>
 

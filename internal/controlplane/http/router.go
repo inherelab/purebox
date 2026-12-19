@@ -296,6 +296,7 @@ func NewRouter(deps Dependencies) nethttp.Handler {
 		if deps.AdminHosts != nil {
 			hostsHandler := NewAdminHostsHandler(deps.Logger, deps.AdminHosts, deps.HostActions, deps.EventRecorder, deps.ImageLockPath)
 			mux.Handle("GET /v1/admin/hosts", adminGuard(hostsHandler.List()))
+			mux.Handle("GET /v1/admin/hosts/resource-defaults", adminGuard(hostsHandler.ResourceDefaults()))
 			mux.Handle("POST /v1/admin/hosts", adminGuard(hostsHandler.Create()))
 			mux.Handle("GET /v1/admin/hosts/{hostID}", adminGuard(hostsHandler.Get()))
 			mux.Handle("POST /v1/admin/hosts/{hostID}/start", adminGuard(hostsHandler.Start()))
