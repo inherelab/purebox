@@ -142,6 +142,11 @@ export function HostEnvCheckCard({
               检查出口 IP、DNS/IPv6、WebRTC/WebGL、时区、资源指纹与 sing-box
               传输配置，确认主机环境干净正常
             </p>
+            <p className="mt-1 text-[11px] text-muted-foreground">
+              如需手动复查，可进入 VNC
+              浏览器打开 ipleak.net、ippure.com、ip.net.coffee
+              检查出口 IP、DNS 与 WebRTC 泄漏
+            </p>
           </div>
         </div>
         <Button
