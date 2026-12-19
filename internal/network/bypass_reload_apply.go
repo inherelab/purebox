@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"strings"
+
+	"github.com/inherelab/purebox/internal/naming"
 )
 
 // 容器内白名单文件存放目录。sing-box rule_set 引用此路径。
@@ -94,7 +96,7 @@ var dockerListNftSetHook = dockerListNftSet
 // ---------- 默认实现（docker exec） ----------
 
 func containerName(hostID string) string {
-	return "cloudproxy-" + hostID
+	return naming.UserContainerName(hostID)
 }
 
 // dockerExecNft 将 nft 脚本写入容器临时文件并执行。

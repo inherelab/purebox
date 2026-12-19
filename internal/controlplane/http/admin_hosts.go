@@ -20,6 +20,7 @@ import (
 
 	"github.com/inherelab/purebox/internal/agentapi"
 	"github.com/inherelab/purebox/internal/controlplane/credgen"
+	"github.com/inherelab/purebox/internal/naming"
 	"github.com/inherelab/purebox/internal/runtime"
 	"github.com/inherelab/purebox/internal/store/repository"
 )
@@ -408,7 +409,7 @@ func (h *AdminHostsHandler) Delete() nethttp.Handler {
 			return
 		}
 
-		containerName := "cloudproxy-" + hostID
+		containerName := naming.UserContainerName(hostID)
 
 		_ = dockerRm(containerName)
 
@@ -452,7 +453,7 @@ func (h *AdminHostsHandler) VNCStatus() nethttp.Handler {
 			return
 		}
 
-		containerName := "cloudproxy-" + hostID
+		containerName := naming.UserContainerName(hostID)
 		status, err := inspectContainerVNC(r.Context(), containerName, host.Status == "running")
 		if err != nil {
 			h.logger.Error("inspect vnc failed", "host_id", hostID, "container", containerName, "error", err)
@@ -491,7 +492,7 @@ func (h *AdminHostsHandler) vncControl(action string) nethttp.Handler {
 			return
 		}
 
-		containerName := "cloudproxy-" + hostID
+		containerName := naming.UserContainerName(hostID)
 		if err := controlContainerVNC(r.Context(), containerName, action); err != nil {
 			h.logger.Error("vnc control failed", "host_id", hostID, "container", containerName, "action", action, "error", err)
 			writeJSON(w, nethttp.StatusBadGateway, map[string]string{"error": "vnc control failed"})
@@ -551,7 +552,7 @@ func (h *AdminHostsHandler) ChangeRootPassword() nethttp.Handler {
 			return
 		}
 
-		containerName := "cloudproxy-" + hostID
+		containerName := naming.UserContainerName(hostID)
 		if err := syncContainerPassword(containerName, "root", body.Password); err != nil {
 			h.logger.Error("change root password failed", "host_id", hostID, "error", err)
 			writeJSON(w, nethttp.StatusBadGateway, map[string]string{"error": "change root password failed"})
@@ -577,7 +578,7 @@ func (h *AdminHostsHandler) ChangeRootPassword() nethttp.Handler {
 func (h *AdminHostsHandler) GetImageInfo() nethttp.Handler {
 	return nethttp.HandlerFunc(func(w nethttp.ResponseWriter, r *nethttp.Request) {
 		hostID := r.PathValue("hostID")
-		containerName := "cloudproxy-" + hostID
+		containerName := naming.UserContainerName(hostID)
 
 		ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
 		defer cancel()
@@ -677,7 +678,7 @@ func (h *AdminHostsHandler) ExportConfig() nethttp.Handler {
 			return
 		}
 
-		containerName := "cloudproxy-" + hostID
+		containerName := naming.UserContainerName(hostID)
 		ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
 		defer cancel()
 
@@ -769,7 +770,7 @@ func (h *AdminHostsHandler) ImportConfig() nethttp.Handler {
 		}
 		defer file.Close()
 
-		containerName := "cloudproxy-" + hostID
+		containerName := naming.UserContainerName(hostID)
 		ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
 		defer cancel()
 
@@ -818,7 +819,7 @@ func (h *AdminHostsHandler) GetClaudeSettings() nethttp.Handler {
 			return
 		}
 
-		containerName := "cloudproxy-" + hostID
+		containerName := naming.UserContainerName(hostID)
 		ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
 		defer cancel()
 
@@ -867,7 +868,7 @@ func (h *AdminHostsHandler) UpdateClaudeSettings() nethttp.Handler {
 			return
 		}
 
-		containerName := "cloudproxy-" + hostID
+		containerName := naming.UserContainerName(hostID)
 		ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
 		defer cancel()
 
@@ -924,7 +925,7 @@ func (h *AdminHostsHandler) GetClaudeInfo() nethttp.Handler {
 			return
 		}
 
-		containerName := "cloudproxy-" + hostID
+		containerName := naming.UserContainerName(hostID)
 		ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
 		defer cancel()
 
@@ -1012,7 +1013,7 @@ func (h *AdminHostsHandler) GetClaudeStatus() nethttp.Handler {
 			return
 		}
 
-		containerName := "cloudproxy-" + hostID
+		containerName := naming.UserContainerName(hostID)
 		ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
 		defer cancel()
 
@@ -1079,7 +1080,7 @@ func (h *AdminHostsHandler) UpdateClaude() nethttp.Handler {
 			return
 		}
 
-		containerName := "cloudproxy-" + hostID
+		containerName := naming.UserContainerName(hostID)
 		ctx, cancel := context.WithTimeout(r.Context(), 120*time.Second)
 		defer cancel()
 
@@ -1219,7 +1220,7 @@ func (h *AdminHostsHandler) PatchResources() nethttp.Handler {
 		resolvedPids := resolveResourcePidsLimit(body.PidsLimit)
 
 		if host.Status == "running" || host.Status == "stopped" {
-			if err := dockerUpdateHostResources(r.Context(), "cloudproxy-"+hostID, resolvedMemory, resolvedCPU, resolvedPids); err != nil {
+			if err := dockerUpdateHostResources(r.Context(), naming.UserContainerName(hostID), resolvedMemory, resolvedCPU, resolvedPids); err != nil {
 				h.logger.Error("docker update resources failed", "host_id", hostID, "error", err)
 				writeJSON(w, nethttp.StatusBadGateway, map[string]string{"error": "docker update resources failed"})
 				return
@@ -1362,7 +1363,7 @@ func (h *AdminHostsHandler) GetLogs() nethttp.Handler {
 			tailN = 500
 		}
 
-		containerName := "cloudproxy-" + hostID
+		containerName := naming.UserContainerName(hostID)
 		ctx, cancel := context.WithTimeout(r.Context(), 15*time.Second)
 		defer cancel()
 

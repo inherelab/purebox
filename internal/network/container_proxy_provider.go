@@ -7,6 +7,8 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/inherelab/purebox/internal/naming"
 )
 
 // singboxGroupGID 与 deploy/docker/managed-user/Dockerfile `groupadd --gid 9000
@@ -247,5 +249,5 @@ func GatewayConfigDir(hostID string) string {
 
 // workerContainerName 是 worker 容器的统一命名规则单点。
 func workerContainerName(hostID string) string {
-	return "cloudproxy-" + hostID
+	return naming.UserContainerName(hostID)
 }

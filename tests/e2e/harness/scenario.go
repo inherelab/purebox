@@ -71,7 +71,7 @@ type ControlPlaneHandle struct {
 type HostHandle struct {
 	ID            string // DB row id（Step 3 后填充）
 	Name          string // logical name（builder 阶段填充）
-	ContainerName string // cloudproxy-<host_id>（Step 7 后填充）
+	ContainerName string // purebox-user<shorthash:6>（Step 7 后填充）
 }
 
 // UserHandle 由访问器返回。
@@ -106,11 +106,11 @@ type Scenario struct {
 	scenarioID  string // 8 位随机 hex，避免并发 e2e 资源命名冲突
 
 	// 声明阶段累积的拓扑
-	controlPlane  *controlPlaneSpec
+	controlPlane   *controlPlaneSpec
 	outboundConfig json.RawMessage // v4.0: 全局 outbound（替代 v3.6 gatewaySpec.OutboundConfig）
-	hosts         map[string]*hostSpec
-	hostDeclOrder []string
-	users         map[string]*userSpec
+	hosts          map[string]*hostSpec
+	hostDeclOrder  []string
+	users          map[string]*userSpec
 
 	// Start 后填充的运行时句柄
 	cpHandle    *ControlPlaneHandle

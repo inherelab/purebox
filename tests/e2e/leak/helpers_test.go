@@ -13,6 +13,7 @@ import (
 	"errors"
 	"strings"
 
+	"github.com/inherelab/purebox/internal/naming"
 	e2e "github.com/inherelab/purebox/tests/e2e"
 )
 
@@ -20,7 +21,7 @@ import (
 //
 // 优先级：
 //   - g.Host.ContainerName 非空 → 直接用。
-//   - g.Host.ID 非空 → "cloudproxy-" + ID（与 internal/network/container_proxy_provider.go
+//   - g.Host.ID 非空 → naming.UserContainerName(ID)（与 internal/network/container_proxy_provider.go
 //     workerContainerName 命名约定一致）。
 //   - 都为空 → 返回 err，调用方 t.Skip。
 func workerInspectName(_ context.Context, g *e2e.GoldenPath) (string, error) {
@@ -31,7 +32,7 @@ func workerInspectName(_ context.Context, g *e2e.GoldenPath) (string, error) {
 		return name, nil
 	}
 	if g.Host.ID != "" {
-		return "cloudproxy-" + g.Host.ID, nil
+		return naming.UserContainerName(g.Host.ID), nil
 	}
 	return "", errors.New("worker container name: host.ID empty (scenario step 7 未实现)")
 }

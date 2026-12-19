@@ -12,6 +12,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/inherelab/purebox/internal/naming"
 )
 
 var sensitiveDirs = []string{
@@ -38,10 +40,10 @@ func NewAdminHostFilesHandler(logger *slog.Logger) *AdminHostFilesHandler {
 }
 
 type hostFileEntry struct {
-	Name   string `json:"name"`
-	Path   string `json:"path"`
-	IsDir  bool   `json:"is_dir"`
-	Size   int64  `json:"size"`
+	Name    string `json:"name"`
+	Path    string `json:"path"`
+	IsDir   bool   `json:"is_dir"`
+	Size    int64  `json:"size"`
 	ModTime string `json:"mod_time"`
 }
 
@@ -127,7 +129,7 @@ func listLocalFiles(dir string) ([]hostFileEntry, error) {
 }
 
 func listContainerFiles(ctx context.Context, hostID, dir string) ([]hostFileEntry, error) {
-	containerName := "cloudproxy-" + hostID
+	containerName := naming.UserContainerName(hostID)
 	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
 

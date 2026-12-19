@@ -31,9 +31,10 @@ import (
 	"testing"
 	"time"
 
-	_ "modernc.org/sqlite"
 	"github.com/testcontainers/testcontainers-go"
+	_ "modernc.org/sqlite"
 
+	"github.com/inherelab/purebox/internal/naming"
 	"github.com/inherelab/purebox/tests/e2e/harness"
 )
 
@@ -247,12 +248,12 @@ func (p *GoldenPath) SimulateExpiry(ctx context.Context, userID string, waitForT
 		return fmt.Errorf("simulate expiry: update users: %w", err)
 	}
 	n, err := tag.RowsAffected()
-		if err != nil {
-			return fmt.Errorf("simulate expiry: rows affected: %w", err)
-		}
-		if n == 0 {
-			return fmt.Errorf("simulate expiry: user %q not found", userID)
-		}
+	if err != nil {
+		return fmt.Errorf("simulate expiry: rows affected: %w", err)
+	}
+	if n == 0 {
+		return fmt.Errorf("simulate expiry: user %q not found", userID)
+	}
 
 	if !waitForTick {
 		return nil
@@ -509,7 +510,7 @@ func (p *GoldenPath) workerDockerName() (string, error) {
 		return name, nil
 	}
 	if p.Host.ID != "" {
-		return "cloudproxy-" + p.Host.ID, nil
+		return naming.UserContainerName(p.Host.ID), nil
 	}
 	return "", errWorkerContainerHandleUnavailable
 }
@@ -561,7 +562,7 @@ func (p *GoldenPath) KillSingBox(ctx context.Context) error {
 //   - 通过 `docker exec` 走 worker 容器（句柄未就绪 → errWorkerContainerHandleUnavailable）。
 //   - timeout 转换为整数秒；< 1s 一律按 1s 处理（curl --max-time 不支持小数）。
 //   - exec.ExitError 解包出退出码；其它错（docker daemon 不通）返回 err 非 nil
-//     + exitCode=-1。
+//   - exitCode=-1。
 //
 // 不暴露 stdout（kill-switch 验证只看 exitCode）。
 func (p *GoldenPath) ProbeOutboundFromUser(ctx context.Context, url string, timeout time.Duration) (int, error) {

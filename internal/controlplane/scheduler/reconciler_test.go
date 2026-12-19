@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/inherelab/purebox/internal/agentapi"
+	"github.com/inherelab/purebox/internal/naming"
 	"github.com/inherelab/purebox/internal/store/repository"
 )
 
@@ -67,8 +68,8 @@ func TestReconciler(t *testing.T) {
 		}
 		inspector := &mockInspector{
 			results: map[string]agentapi.ContainerStatusResponse{
-				"cloudproxy-h1": {Exists: true, Running: true},
-				"cloudproxy-h2": {Exists: true, Running: true},
+				naming.UserContainerName("h1"): {Exists: true, Running: true},
+				naming.UserContainerName("h2"): {Exists: true, Running: true},
 			},
 		}
 		queuer := &mockQueuer{}
@@ -106,7 +107,7 @@ func TestReconciler(t *testing.T) {
 		}
 		inspector := &mockInspector{
 			results: map[string]agentapi.ContainerStatusResponse{
-				"cloudproxy-h1": {Exists: true, Running: false},
+				naming.UserContainerName("h1"): {Exists: true, Running: false},
 			},
 		}
 		queuer := &mockQueuer{}
@@ -149,7 +150,7 @@ func TestReconciler(t *testing.T) {
 		}
 		inspector := &mockInspector{
 			results: map[string]agentapi.ContainerStatusResponse{
-				"cloudproxy-h1": {Exists: false, Running: false},
+				naming.UserContainerName("h1"): {Exists: false, Running: false},
 			},
 		}
 		queuer := &mockQueuer{}
@@ -188,7 +189,7 @@ func TestReconciler(t *testing.T) {
 		}
 		inspector := &mockInspector{
 			results: map[string]agentapi.ContainerStatusResponse{
-				"cloudproxy-h1": {Exists: true, Running: false},
+				naming.UserContainerName("h1"): {Exists: true, Running: false},
 			},
 		}
 		r := NewReconciler(slog.Default(), store, inspector, nil, 10*time.Minute)
@@ -225,7 +226,7 @@ func TestReconciler(t *testing.T) {
 		}
 		inspector := &mockInspector{
 			results: map[string]agentapi.ContainerStatusResponse{
-				"cloudproxy-h1": {Exists: true, Running: false},
+				naming.UserContainerName("h1"): {Exists: true, Running: false},
 			},
 		}
 		queuer := &mockQueuer{err: errors.New("queue full")}
@@ -264,7 +265,7 @@ func TestReconciler(t *testing.T) {
 		}
 		inspector := &mockInspector{
 			errors: map[string]error{
-				"cloudproxy-h1": errors.New("agent unreachable"),
+				naming.UserContainerName("h1"): errors.New("agent unreachable"),
 			},
 		}
 		queuer := &mockQueuer{}

@@ -9,6 +9,7 @@ import (
 	"net/url"
 	"strings"
 
+	"github.com/inherelab/purebox/internal/naming"
 	"github.com/inherelab/purebox/internal/store/repository"
 )
 
@@ -51,7 +52,7 @@ func (h *UserVNCProxyHandler) ServeHTTP(w nethttp.ResponseWriter, r *nethttp.Req
 		return
 	}
 
-	containerName := fmt.Sprintf("cloudproxy-%s", hostID)
+	containerName := naming.UserContainerName(hostID)
 	containerIP, err := getContainerIP(r.Context(), containerName)
 	if err != nil {
 		h.logger.Error("get container IP failed", "container", containerName, "error", err)

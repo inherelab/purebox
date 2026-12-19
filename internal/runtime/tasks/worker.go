@@ -15,6 +15,7 @@ import (
 
 	"github.com/inherelab/purebox/internal/agentapi"
 	"github.com/inherelab/purebox/internal/broadcast"
+	"github.com/inherelab/purebox/internal/naming"
 	"github.com/inherelab/purebox/internal/network"
 	"github.com/inherelab/purebox/internal/store/repository"
 )
@@ -1415,7 +1416,7 @@ func hostHomeDir(hostID string) string {
 }
 
 func containerNameForHost(hostID string) string {
-	return fmt.Sprintf("cloudproxy-%s", hostID)
+	return naming.UserContainerName(hostID)
 }
 
 func firstNonEmpty(values ...string) string {

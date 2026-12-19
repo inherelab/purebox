@@ -207,7 +207,8 @@ worker_pid() {
     echo "0"
     return 0
   fi
-  docker inspect -f '{{.State.Pid}}' "cloudproxy-${TARGET_HOST_ID}" 2>/dev/null
+  local short="${TARGET_HOST_ID//-/}"
+  docker inspect -f '{{.State.Pid}}' "purebox-user${short:0:6}" 2>/dev/null
 }
 
 # ─── 10 不变量断言 helpers ─────────────────────────────────────────────────

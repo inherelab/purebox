@@ -27,9 +27,9 @@ func (s *NetworkVerifySuite) SetupSuite() {
 	if _, err := exec.LookPath("docker"); err != nil {
 		s.T().Skip("docker not available")
 	}
-	out, err := exec.Command("docker", "ps", "--filter", "name=cloudproxy-", "--format", "{{.Names}}").Output()
+	out, err := exec.Command("docker", "ps", "--filter", "name=purebox-user", "--format", "{{.Names}}").Output()
 	if err != nil || len(strings.TrimSpace(string(out))) == 0 {
-		s.T().Skip("no running cloudproxy container")
+		s.T().Skip("no running purebox-user container")
 	}
 	s.containerName = strings.Split(strings.TrimSpace(string(out)), "\n")[0]
 	s.T().Logf("testing container: %s", s.containerName)

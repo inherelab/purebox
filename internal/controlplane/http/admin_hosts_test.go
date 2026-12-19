@@ -16,6 +16,7 @@ import (
 	"database/sql"
 
 	"github.com/inherelab/purebox/internal/agentapi"
+	"github.com/inherelab/purebox/internal/naming"
 	"github.com/inherelab/purebox/internal/store/repository"
 )
 
@@ -565,8 +566,9 @@ func TestPatchResources_RunningHostAppliesDockerUpdateAndPersistsPidsLimit(t *te
 		_ = json.NewDecoder(resp.Body).Decode(&body)
 		t.Fatalf("status=%d, body=%v", resp.StatusCode, body)
 	}
-	if dockerContainer != "cloudproxy-h-1" {
-		t.Fatalf("docker container=%q, want cloudproxy-h-1", dockerContainer)
+	wantContainer := naming.UserContainerName("h-1")
+	if dockerContainer != wantContainer {
+		t.Fatalf("docker container=%q, want %s", dockerContainer, wantContainer)
 	}
 	if dockerMemory != nil || dockerCPU != nil {
 		t.Fatalf("docker update should only receive pids limit, memory=%v cpu=%v", dockerMemory, dockerCPU)

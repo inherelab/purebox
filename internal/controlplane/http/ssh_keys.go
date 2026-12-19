@@ -20,6 +20,7 @@ import (
 	"golang.org/x/crypto/ssh"
 
 	"github.com/inherelab/purebox/internal/controlplane/credgen"
+	"github.com/inherelab/purebox/internal/naming"
 	"github.com/inherelab/purebox/internal/store/repository"
 )
 
@@ -82,7 +83,7 @@ func (h *SSHKeyHandler) List() nethttp.Handler {
 		containerFingerprints := make(map[string]bool)
 		hosts, _ := h.store.ListRunningHostsByUserID(r.Context(), userID)
 		if len(hosts) > 0 {
-			containerName := "cloudproxy-" + hosts[0].ID
+			containerName := naming.UserContainerName(hosts[0].ID)
 			containerFingerprints = readContainerAuthorizedKeyFingerprints(r.Context(), containerName)
 		}
 
@@ -283,7 +284,7 @@ func (h *SSHKeyHandler) syncKeysToRunningHosts(userID string) {
 	}
 
 	for _, host := range hosts {
-		containerName := "cloudproxy-" + host.ID
+		containerName := naming.UserContainerName(host.ID)
 		syncInboundKeysToContainer(ctx, containerName, user, allKeys)
 		syncOutboundKeysToContainer(ctx, containerName, user, allKeys)
 		h.logger.Info("synced ssh keys to container", "host_id", host.ID, "container", containerName)
@@ -385,7 +386,7 @@ func readContainerAuthorizedKeys(ctx context.Context, hosts []repository.Host) [
 	if len(hosts) == 0 {
 		return nil
 	}
-	containerName := "cloudproxy-" + hosts[0].ID
+	containerName := naming.UserContainerName(hosts[0].ID)
 	timeout, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 

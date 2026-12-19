@@ -13,7 +13,7 @@ import (
 
 func TestWorkerContainerName(t *testing.T) {
 	got := workerContainerName("my-host")
-	want := "cloudproxy-my-host"
+	want := "purebox-usermyhost"
 	if got != want {
 		t.Errorf("workerContainerName = %q, want %q", got, want)
 	}

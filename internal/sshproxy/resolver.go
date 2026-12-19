@@ -10,6 +10,7 @@ import (
 
 	gossh "golang.org/x/crypto/ssh"
 
+	"github.com/inherelab/purebox/internal/naming"
 	"github.com/inherelab/purebox/internal/store/repository"
 )
 
@@ -84,7 +85,7 @@ func (r *RepoResolver) resolveTarget(ctx context.Context, auth repository.HostSS
 		return ContainerTarget{}, fmt.Errorf("host not running (status: %s)", auth.HostStatus)
 	}
 
-	containerName := fmt.Sprintf("cloudproxy-%s", auth.HostID)
+	containerName := naming.UserContainerName(auth.HostID)
 	addr, err := getContainerSSHAddr(ctx, containerName)
 	if err != nil {
 		return ContainerTarget{}, fmt.Errorf("cannot resolve container address: %w", err)

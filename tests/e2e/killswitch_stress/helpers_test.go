@@ -14,6 +14,7 @@ import (
 	"os/exec"
 	"strings"
 
+	"github.com/inherelab/purebox/internal/naming"
 	e2e "github.com/inherelab/purebox/tests/e2e"
 	"github.com/inherelab/purebox/tests/e2e/harness"
 )
@@ -29,7 +30,7 @@ func workerInspectName(_ context.Context, g *e2e.GoldenPath) (string, error) {
 		return name, nil
 	}
 	if g.Host.ID != "" {
-		return "cloudproxy-" + g.Host.ID, nil
+		return naming.UserContainerName(g.Host.ID), nil
 	}
 	return "", errors.New("container name: host.ID empty (scenario step 7 未实现)")
 }

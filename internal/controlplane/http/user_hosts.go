@@ -11,6 +11,7 @@ import (
 	"database/sql"
 
 	"github.com/inherelab/purebox/internal/agentapi"
+	"github.com/inherelab/purebox/internal/naming"
 	"github.com/inherelab/purebox/internal/store/repository"
 )
 
@@ -167,7 +168,7 @@ func (h *UserHostsHandler) VNCStatus() nethttp.Handler {
 			return
 		}
 
-		containerName := "cloudproxy-" + hostID
+		containerName := naming.UserContainerName(hostID)
 		status, err := inspectContainerVNC(r.Context(), containerName, host.Status == "running")
 		if err != nil {
 			h.logger.Error("inspect vnc failed", "host_id", hostID, "container", containerName, "error", err)
@@ -220,7 +221,7 @@ func (h *UserHostsHandler) vncControl(action string) nethttp.Handler {
 			return
 		}
 
-		containerName := "cloudproxy-" + hostID
+		containerName := naming.UserContainerName(hostID)
 		if err := controlContainerVNC(r.Context(), containerName, action); err != nil {
 			h.logger.Error("vnc control failed", "host_id", hostID, "container", containerName, "action", action, "error", err)
 			writeJSON(w, nethttp.StatusBadGateway, map[string]string{"error": "vnc control failed"})

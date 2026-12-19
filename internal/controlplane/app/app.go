@@ -23,15 +23,15 @@ import (
 	"github.com/inherelab/purebox/internal/runtime"
 	runtimetasks "github.com/inherelab/purebox/internal/runtime/tasks"
 	"github.com/inherelab/purebox/internal/sshproxy"
-	"github.com/inherelab/purebox/internal/store/migrator"
 	"github.com/inherelab/purebox/internal/store/migrations"
+	"github.com/inherelab/purebox/internal/store/migrator"
 	"github.com/inherelab/purebox/internal/store/repository"
 )
 
 type Config struct {
 	Addr               string
 	DatabaseURL        string
-	AdminUsername       string
+	AdminUsername      string
 	AdminPassword      string
 	AdminJWTSecret     string
 	ExpiryScanInterval time.Duration
@@ -151,20 +151,20 @@ func New(ctx context.Context, cfg Config) (*App, error) {
 	}
 
 	router := cphttp.NewRouter(cphttp.Dependencies{
-		Logger:         logger,
-		Health:         repo,
-		AgentHealth:    agentHealth,
-		Users:          repo,
-		Hosts:          repo,
-		HostActions:    runtimeService,
-		Tasks:          repo,
-		TasksHandler:   cphttp.NewTasksHandler(cphttp.TasksHandlerDependencies{Logger: logger, Tasks: repo}),
-		Admin:          adminCfg,
-		AuthStore:      repo,
-		DashboardStats: repo,
-		AdminUsers:     repo,
-		AdminEgressIPs: repo,
-		AdminBindings:  repo,
+		Logger:              logger,
+		Health:              repo,
+		AgentHealth:         agentHealth,
+		Users:               repo,
+		Hosts:               repo,
+		HostActions:         runtimeService,
+		Tasks:               repo,
+		TasksHandler:        cphttp.NewTasksHandler(cphttp.TasksHandlerDependencies{Logger: logger, Tasks: repo}),
+		Admin:               adminCfg,
+		AuthStore:           repo,
+		DashboardStats:      repo,
+		AdminUsers:          repo,
+		AdminEgressIPs:      repo,
+		AdminBindings:       repo,
 		AdminBypassPresets:  repo,
 		AdminBypassRules:    repo,
 		AdminBypassBindings: repo,
@@ -177,13 +177,13 @@ func New(ctx context.Context, cfg Config) (*App, error) {
 		AgentClient:         agentRunner,
 		AdminEvents:         repo,
 		EventRecorder:       repo,
-		EntryStore:     repo,
-		EntryBaseURL:   "",
-		ImageLockPath:  runtime.DefaultImageLockPath,
-		UserHosts:      repo,
-		SSHKeys:        repo,
-		ImageCache:     imageCache,
-		AdminUIHandler: cfg.AdminUIHandler,
+		EntryStore:          repo,
+		EntryBaseURL:        "",
+		ImageLockPath:       runtime.DefaultImageLockPath,
+		UserHosts:           repo,
+		SSHKeys:             repo,
+		ImageCache:          imageCache,
+		AdminUIHandler:      cfg.AdminUIHandler,
 	})
 
 	var sshProxySrv *sshproxy.Server
@@ -232,6 +232,12 @@ func (a *App) Run(ctx context.Context) error {
 		return fmt.Errorf("ensure seed admin: %w", err)
 	}
 
+	if os.Getenv("HOST_AGENT_MODE") == "embedded" {
+		migrateCtx, cancelMigrate := context.WithTimeout(ctx, 8*time.Second)
+		migrateLegacyHostContainers(migrateCtx, a.logger)
+		cancelMigrate()
+	}
+
 	expiryInterval := a.cfg.ExpiryScanInterval
 	if expiryInterval == 0 {
 		expiryInterval = 60 * time.Second
@@ -273,7 +279,6 @@ func (a *App) Run(ctx context.Context) error {
 	}()
 
 	cphttp.CleanupOrphanProbes(a.logger)
-
 
 	if a.sshProxy != nil {
 		go func() {
@@ -319,7 +324,6 @@ func (a *App) Run(ctx context.Context) error {
 		return err
 	}
 }
-
 
 // dockerInspector 在 embedded 模式下直接调用 docker container inspect，
 // 替代通过 host-agent socket 通信的 agentapi.Client。

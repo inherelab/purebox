@@ -8,6 +8,7 @@ import (
 
 	"github.com/inherelab/purebox/internal/agentapi"
 	"github.com/inherelab/purebox/internal/broadcast"
+	"github.com/inherelab/purebox/internal/naming"
 	"github.com/inherelab/purebox/internal/store/repository"
 )
 
@@ -71,7 +72,7 @@ func (r *Reconciler) reconcileHosts(ctx context.Context) error {
 	}
 
 	for _, host := range hosts {
-		containerName := fmt.Sprintf("cloudproxy-%s", host.ID)
+		containerName := naming.UserContainerName(host.ID)
 
 		status, err := r.inspector.InspectContainer(ctx, containerName)
 		if err != nil {
