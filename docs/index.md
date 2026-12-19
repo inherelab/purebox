@@ -2,12 +2,12 @@
 layout: home
 
 hero:
-  name: Cloud CLI Proxy
-  text: 一个更聪明的 Claude Code Wrapper
-  tagline: 把 Claude Code 装进容器，从 IP 到系统指纹全层伪装，像地道的美国开发者在本地写代码
+  name: Purebox
+  text: 可复现、强隔离的纯净容器主机平台
+  tagline: 一条命令创建带独立出口 IP、SSH 与远程桌面的干净开发环境；内置环境检查，Claude Code 等工具按需安装
   image:
     src: /logo.svg
-    alt: Cloud CLI Proxy Logo
+    alt: Purebox Logo
   actions:
     - theme: brand
       text: 快速开始
@@ -17,22 +17,19 @@ hero:
       link: https://github.com/inherelab/purebox
 
 features:
-  - icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-    title: 全层身份伪装
-    details: CPU 型号伪装成 AMD EPYC，MAC 地址和 machine-id 重写，系统探测命令输出拦截篡改。Windows 风格主机名，uTLS Chrome 指纹，遥测 DNS 级别屏蔽。Claude Code 从里到外看到的都是一个普通美国用户。
   - icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-    title: IP 严格隔离
-    details: 每个容器绑定独立出口 IP，全流量 sing-box tun 隧道强制出网，nftables 默认拒绝直连。DNS、WebRTC 不会漏。支持 6 种代理协议。推荐 AT&T 家宽 IP，干净，风控通过率高。
+    title: 严格网络隔离与出口控制
+    details: 每个主机绑定独立出口 IP，所有流量走 sing-box tun 隧道；nftables 默认丢弃直连流量，锁定本地 DNS，禁用 IPv6，并阻断外部 DNS/mDNS/LLMNR/NetBIOS 旁路。
+  - icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
+    title: 内置环境检查
+    details: 只读检查容器状态、时区、WebRTC/WebGL、资源配额、DNS/IPv6、nft 规则、出口 IP 与传输加密，直接显示实测值、警告与修复建议。
   - icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-    title: 代码映射——跟本地一样
-    details: 本地项目目录通过 sshfs 挂载到容器内同名路径。你在 ~/my-project 里干活，容器里也是 ~/my-project。Claude Code 看到的路径跟你本地完全一致。Auto/Full/SSHFS-Only 三种模式，断线 30s 内自动重连。
-  - icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-    title: 一条命令就开写
-    details: 管理员后台建好容器，发你一条 curl 命令。终端里跑一下，输密码，等容器启动，自动 SSH 进去。Claude Code 已预装，直接敲 claude 就能用。
+    title: 干净、可复现的环境
+    details: Ubuntu 24.04 基础镜像 + 完整基础工具链；不预装易过期的 AI CLI，提供 install-claude / install-eget 按需安装；/workspace 持久化，支持重建与工厂重置。
   - icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-    title: 管理后台
-    details: 用户和容器全生命周期管理，出口 IP 增删改查与连通性测试，bypass 防火墙，事件审计，SSE 实时推送。容器内置 KasmVNC 远程桌面。
+    title: 远程桌面与 SSH
+    details: 容器内置 KasmVNC + Chromium 与 OpenSSH，支持一键 curl 接入、SSH 密钥、tmux 会话；host.docker.internal 自动映射到宿主机服务。
   - icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-    title: 到期自动回收
-    details: 后台定时扫描用户到期状态，过期自动停机并禁止登录。所有操作写入审计事件，完整可追溯。
+    title: 管理后台与 Bypass
+    details: 用户/主机全生命周期管理、出口 IP 管理、Bypass 白名单、快照回滚、审计事件、SSE 实时推送；创建主机默认对齐 Docker/WSL2 可见资源。
 ---

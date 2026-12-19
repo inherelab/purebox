@@ -1,13 +1,13 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: 'Cloud CLI Proxy',
-  description: '一条命令获取预装 Claude Code 的云主机，所有流量走指定出口 IP，零泄漏',
+  title: 'Purebox',
+  description: 'Purebox — 可复现、强隔离的纯净容器主机平台，独立出口 IP、SSH 与远程桌面',
 
   base: '/purebox/',
 
   head: [
-    ['meta', { name: 'keywords', content: 'cloud cli proxy, ssh, docker, sing-box, claude code, egress ip, proxy, containerized' }],
+    ['meta', { name: 'keywords', content: 'purebox, clean environment, isolated container, ssh, docker, sing-box, egress ip, remote desktop, environment check' }],
     ['link', { rel: 'icon', href: '/purebox/logo.svg', type: 'image/svg+xml' }],
   ],
 
@@ -53,7 +53,7 @@ export default defineConfig({
       label: 'English',
       lang: 'en-US',
       link: '/en/',
-      description: 'One-command cloud host with Claude Code pre-installed. All traffic through your exit IP. Zero leaks.',
+      description: 'Purebox — reproducible, strongly isolated clean container hosts with dedicated egress IP, SSH and remote desktop.',
       themeConfig: {
         nav: [
           { text: 'Guide', link: '/en/guide/quickstart' },
