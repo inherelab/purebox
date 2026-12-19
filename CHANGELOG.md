@@ -4,6 +4,37 @@ All notable changes to this project are documented in this file.
 
 <!-- release-entries -->
 
+## v4.2.21 - 2026-12-18
+## What's Changed
+
+### Backend (Go / API)
+- feat(managed-user): refresh runtime components and move claude install on demand (8e581a8)
+
+### Runtime & Deployment
+- feat(managed-user): refresh runtime components and move claude install on demand (8e581a8)
+- ci: stop building unused admin image (aad4999)
+
+**Full Changelog:** https://github.com/inherelab/purebox/compare/v4.2.20...v4.2.21
+
+
+## v4.2.20 - 2026-12-18
+## What's Changed
+
+### Backend (Go / API)
+- chore: retarget fork repo and container images to inherelab/purebox (3579bd7)
+- fix(managed-user): restore WebRTC mDNS privacy, WebGL and timezone sync (99aac8e)
+
+### Runtime & Deployment
+- ci: accept version input for workflow_dispatch image builds (56ff3c7)
+- chore: retarget fork repo and container images to inherelab/purebox (3579bd7)
+- fix(managed-user): restore WebRTC mDNS privacy, WebGL and timezone sync (99aac8e)
+
+### Docs
+- chore: retarget fork repo and container images to inherelab/purebox (3579bd7)
+
+**Full Changelog:** https://github.com/inherelab/purebox/compare/v4.2.19...v4.2.20
+
+
 ## v4.2.19 - 2026-07-13
 ## What's Changed
 
