@@ -57,6 +57,6 @@ secrets/
 host-agent
 web/admin/.tanstack/
 
-docs/.vitepress/.tempcoverage.out
 docs/.vitepress/.temp/
-.cachecmd/control-plane/dist/
+coverage.out
+.cache/
