@@ -4,6 +4,25 @@ All notable changes to this project are documented in this file.
 
 <!-- release-entries -->
 
+## v4.2.23 - 2026-12-19
+## What's Changed
+
+### Backend (Go / API)
+- refactor(cli): rename cloud-claude CLI and config to purebox (dbc20b9)
+
+### Runtime & Deployment
+- chore: fix deploy script syntax and consolidate legacy/test dirs (66bfb8e)
+- refactor(cli): rename cloud-claude CLI and config to purebox (dbc20b9)
+- chore(release): rename release binary assets to purebox (09e7398)
+- feat(install): add no-clone one-line installer and update docs (507905e)
+
+### Docs
+- refactor(cli): rename cloud-claude CLI and config to purebox (dbc20b9)
+- feat(install): add no-clone one-line installer and update docs (507905e)
+
+**Full Changelog:** https://github.com/inherelab/purebox/compare/v4.2.22...v4.2.23
+
+
 ## v4.2.22 - 2026-12-19
 ## What's Changed
 
