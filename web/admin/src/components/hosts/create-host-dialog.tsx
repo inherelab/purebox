@@ -227,14 +227,14 @@ export function CreateHostDialog({
       open={open}
       onOpenChange={isTracking && !isDone ? undefined : handleClose}
     >
-      <DialogContent className="sm:max-w-[560px]">
-        <DialogHeader>
+      <DialogContent className="flex max-h-[calc(100dvh-2rem)] min-h-[min(560px,calc(100dvh-2rem))] w-full flex-col gap-4 overflow-hidden p-6 sm:max-w-[760px]">
+        <DialogHeader className="shrink-0">
           <DialogTitle>新建主机</DialogTitle>
         </DialogHeader>
 
         {!isTracking ? (
           <>
-            <div className="space-y-4 py-4">
+            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain py-1 pr-1">
               <div className="space-y-2">
                 <Label>所属用户 <span className="text-destructive">*</span></Label>
                 {loadingUsers ? (
@@ -384,7 +384,7 @@ export function CreateHostDialog({
 
             </div>
 
-            <DialogFooter>
+            <DialogFooter className="shrink-0 border-t border-border/50 pt-4">
               <Button variant="outline" onClick={handleClose}>
                 取消
               </Button>
@@ -399,7 +399,8 @@ export function CreateHostDialog({
             </DialogFooter>
           </>
         ) : (
-          <div className="space-y-4 py-6">
+          <>
+            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain py-2 pr-1">
             <div className="flex items-center gap-3">
               {display.icon}
               <div className="flex-1">
@@ -481,15 +482,16 @@ export function CreateHostDialog({
                 主机已创建，但接口未返回 SSH 凭据。请到用户详情页重新生成 SSH 凭据后再分发给用户。
               </div>
             )}
+            </div>
 
-            <DialogFooter>
+            <DialogFooter className="shrink-0 border-t border-border/50 pt-4">
               {isDone && (
                 <Button onClick={handleClose}>
                   {taskStatus === "succeeded" ? "完成" : "关闭"}
                 </Button>
               )}
             </DialogFooter>
-          </div>
+          </>
         )}
       </DialogContent>
     </Dialog>
