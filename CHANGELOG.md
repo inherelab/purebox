@@ -4,6 +4,36 @@ All notable changes to this project are documented in this file.
 
 <!-- release-entries -->
 
+## v4.2.22 - 2026-12-19
+## What's Changed
+
+### Backend (Go / API)
+- feat(admin-ui): hint manual leak check via VNC browser in env check (ca4765f)
+- feat(network): expose host.docker.internal in host containers (cca0b2e)
+- feat(hosts): default new host resources to Docker visible resources (96b5908)
+- feat(hosts): add host environment check (419fce5)
+- feat(container): rename user containers to purebox-user short names (c9850f5)
+- chore: migrate to purebox module, drop homebrew release, update Go 1.26 deps (68c675c)
+
+### Frontend (Admin Web)
+- feat(admin-ui): hint manual leak check via VNC browser in env check (ca4765f)
+- chore(admin-ui): rebrand admin UI to Purebox (d0502de)
+- feat(hosts): default new host resources to Docker visible resources (96b5908)
+- feat(hosts): add host environment check (419fce5)
+- fix(admin-ui): keep create-host dialog within viewport (267927a)
+- chore: migrate to purebox module, drop homebrew release, update Go 1.26 deps (68c675c)
+
+### Runtime & Deployment
+- feat(network): expose host.docker.internal in host containers (cca0b2e)
+- chore: migrate to purebox module, drop homebrew release, update Go 1.26 deps (68c675c)
+
+### Docs
+- docs: rewrite README and docs home around Purebox clean environments (65faaa4)
+- chore: migrate to purebox module, drop homebrew release, update Go 1.26 deps (68c675c)
+
+**Full Changelog:** https://github.com/inherelab/purebox/compare/v4.2.21...v4.2.22
+
+
 ## v4.2.21 - 2026-12-18
 ## What's Changed
 
