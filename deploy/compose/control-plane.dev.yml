@@ -6,6 +6,8 @@ services:
     environment:
       - DATABASE_URL=file:/data/cloud-cli-proxy.db
       - CONTROL_PLANE_ADDR=:8080
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     healthcheck:
       test: ["CMD-SHELL", "port=$${CONTROL_PLANE_ADDR:-:8080}; port=$${port##*:}; curl --fail http://127.0.0.1:$${port}/healthz"]
       interval: 5s

@@ -249,6 +249,9 @@ func (w *Worker) buildCreateArgs(request agentapi.HostActionRequest, containerNa
 		"create",
 		"--name", containerName,
 		"--network", "bridge",
+		// 让容器通过稳定名称访问 Docker 宿主机服务（Docker Desktop 映射到 host-gateway）。
+		// 重启容器时 Docker 会根据 --add-host 重新生成 /etc/hosts。
+		"--add-host", "host.docker.internal:host-gateway",
 		// unless-stopped：容器进程崩溃时 docker 自动重启，docker daemon 重启后也会恢复运行。
 		"--restart", "unless-stopped",
 		// 防止 fork 炸弹耗尽宿主机 pid；0 表示不限制。
@@ -1365,11 +1368,18 @@ func (w *Worker) connectComposeNetwork(ctx context.Context, containerName string
 // connectContainerNetworks 做 start 后的网络收尾：
 //   - 再次尝试接入 compose 网络，兼容 Docker 不允许 stopped container connect 的环境；
 //   - 触发新镜像内的 sing-box egress interface 同步脚本；
+//   - 确保 /etc/hosts 中的 host.docker.internal 指向当前宿主机 gateway；
 //   - 重新锁定 resolv.conf，覆盖 Docker network connect 注入的 127.0.0.11。
 func (w *Worker) connectContainerNetworks(ctx context.Context, containerName string) error {
 	w.connectComposeNetwork(ctx, containerName, true)
 	if err := syncContainerSingBoxInterface(ctx, containerName); err != nil {
 		slog.Warn("sync container sing-box egress interface failed, continuing",
+			"container", containerName,
+			"error", err,
+		)
+	}
+	if err := w.ensureHostDockerInternal(ctx, containerName); err != nil {
+		slog.Warn("ensure host.docker.internal mapping failed, continuing",
 			"container", containerName,
 			"error", err,
 		)

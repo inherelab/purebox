@@ -14,6 +14,8 @@ services:
       LOG_LEVEL: ${LOG_LEVEL:-info}
       SKIP_EGRESS_VERIFY: ${SKIP_EGRESS_VERIFY:-}
       CONTAINER_REGISTRY: ${CONTAINER_REGISTRY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "${SSH_PROXY_PORT:-2222}:2222"
       - "8080:8080"
