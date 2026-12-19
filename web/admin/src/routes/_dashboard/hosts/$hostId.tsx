@@ -68,6 +68,7 @@ import { RotatePasswordDialog } from "@/components/users/rotate-password-dialog"
 import { ChangeRootPasswordDialog } from "@/components/hosts/change-root-password-dialog";
 import { ClaudeSettingsDialog } from "@/components/hosts/claude-settings-dialog";
 import { ClaudeStatusCard } from "@/components/hosts/claude-status-card";
+import { HostEnvCheckCard } from "@/components/hosts/host-env-check-card";
 import { RebuildDialog } from "@/components/hosts/rebuild-dialog";
 import { BypassTab } from "@/components/bypass/bypass-tab";
 import { HostFilesBrowser } from "@/components/hosts/host-files-browser";
@@ -491,6 +492,9 @@ function HostDetailPage() {
           value={timeSince(host.created_at)}
         />
       </div>
+
+      {/* ===== 环境检查 ===== */}
+      <HostEnvCheckCard hostId={hostId} hostStatus={host.status} />
 
       {/* ===== 容器日志 ===== */}
       <HostLogsBlock hostId={host.id} />

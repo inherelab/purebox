@@ -278,6 +278,40 @@ export function useStartHostVNC() {
   });
 }
 
+export interface HostEnvCheckItem {
+  id: string;
+  group: string;
+  title: string;
+  status: "pass" | "warn" | "fail" | "unknown";
+  summary: string;
+  detail?: string;
+  hint?: string;
+}
+
+export interface HostEnvCheckSummary {
+  pass: number;
+  warn: number;
+  fail: number;
+  unknown: number;
+  total: number;
+}
+
+export interface HostEnvCheckResult {
+  host_id: string;
+  container_name: string;
+  checked_at: string;
+  overall: "pass" | "warn" | "fail";
+  summary: HostEnvCheckSummary;
+  checks: HostEnvCheckItem[];
+}
+
+export function useHostEnvCheck() {
+  return useMutation({
+    mutationFn: (hostId: string) =>
+      apiFetch<HostEnvCheckResult>(`/hosts/${hostId}/env-check`),
+  });
+}
+
 export function useChangeRootPassword() {
   const qc = useQueryClient();
   return useMutation({
