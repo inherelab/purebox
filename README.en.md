@@ -97,17 +97,22 @@ Exit IP probing uses `ip.me`, `ifconfig.io` and `ipinfo.io/ip`; geography/timezo
 
 ## Quick Start
 
+No repository clone required. One command downloads the Compose file, generates `.env`, pulls the prebuilt images and starts Purebox:
+
 ```bash
-git clone https://github.com/inherelab/purebox.git
-cd purebox
+curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | bash
+```
 
-bash deploy/scripts/setup-env.sh
+The installer will:
 
-docker compose pull
-docker compose up -d
+- Download `docker-compose.yml` and the environment setup script for the latest Release to `~/.purebox` (override with `PUREBOX_HOME=/opt/purebox`)
+- Generate the admin password and JWT secret interactively (the password is shown once, save it immediately)
+- Pull `ghcr.io/inherelab/purebox` images and start the services
 
-curl http://127.0.0.1:8080/healthz
-# {"status":"ok"}
+Install a specific version:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | PUREBOX_REF=v4.2.22 bash
 ```
 
 After startup:
@@ -129,15 +134,18 @@ First-time setup: log into the admin dashboard → add egress IPs → create use
 
 ### Docker Compose (recommended)
 
+Run the one-line installer above; no repository clone is needed. The generated `docker-compose.yml` and `.env` in the install directory also handle upgrades:
+
 ```bash
-bash deploy/scripts/setup-env.sh  # Interactive setup
-docker compose pull               # Pull prebuilt images
-docker compose up -d              # Start
+cd ~/.purebox
+docker compose pull && docker compose up -d
 ```
 
-### Bare-metal
+### Bare-metal (requires source)
 
 ```bash
+git clone https://github.com/inherelab/purebox.git
+cd purebox
 sudo bash deploy/scripts/deploy.sh
 ```
 

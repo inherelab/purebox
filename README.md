@@ -97,17 +97,22 @@ Purebox 面向的是**干净、隔离、可复现的环境本身**，不是某�
 
 ## 快速开始
 
+无需克隆仓库，一行命令下载 Compose 配置、生成 `.env`、拉取预构建镜像并启动：
+
 ```bash
-git clone https://github.com/inherelab/purebox.git
-cd purebox
+curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | bash
+```
 
-bash deploy/scripts/setup-env.sh
+安装脚本会：
 
-docker compose pull
-docker compose up -d
+- 下载最新 Release 的 `docker-compose.yml` 和初始化脚本到 `~/.purebox`（可用 `PUREBOX_HOME=/opt/purebox` 修改）
+- 交互式生成管理员密码和 JWT 密钥（密码只显示一次，请立即保存）
+- 拉取 `ghcr.io/inherelab/purebox` 镜像并启动服务
 
-curl http://127.0.0.1:8080/healthz
-# {"status":"ok"}
+指定版本：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | PUREBOX_REF=v4.2.22 bash
 ```
 
 启动后：
@@ -129,15 +134,18 @@ curl http://127.0.0.1:8080/healthz
 
 ### Docker Compose（推荐）
 
+直接运行上方的一键安装脚本即可，无需克隆仓库。安装目录中的 `docker-compose.yml` 和 `.env` 可继续用于升级：
+
 ```bash
-bash deploy/scripts/setup-env.sh  # 交互式生成密码和密钥
-docker compose pull               # 拉取预构建镜像
-docker compose up -d              # 启动
+cd ~/.purebox
+docker compose pull && docker compose up -d
 ```
 
-### 宿主机直接部署
+### 宿主机直接部署（需源码）
 
 ```bash
+git clone https://github.com/inherelab/purebox.git
+cd purebox
 sudo bash deploy/scripts/deploy.sh
 ```
 

@@ -31,18 +31,27 @@ Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) with W
 
 ## 2. Start
 
-```bash
-git clone https://github.com/inherelab/purebox.git
-cd cloud-cli-proxy
+No repository clone is required. Run the one-line installer on the host:
 
-bash deploy/scripts/setup-env.sh
+```bash
+curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | bash
+```
+
+The installer downloads `docker-compose.yml` and `setup-env.sh` to `~/.purebox` (`PUREBOX_HOME` overrides the directory), generates all passwords and secrets interactively, pulls the prebuilt images and starts the services. It uses the latest Release by default; to install a specific version:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | PUREBOX_REF=v4.2.22 bash
+```
+
+From then on manage the services from the install directory:
+
+```bash
+cd ~/.purebox
 docker compose pull
 docker compose up -d
 ```
 
-`setup-env.sh` interactively generates all passwords and secrets. It supports:
-
-- SQLite single-file database, Docker Compose managed `/data` persistence, zero config
+`setup-env.sh` uses the SQLite single-file database with Docker Compose managed `/data` persistence and zero configuration.
 
 After startup:
 

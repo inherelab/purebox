@@ -72,7 +72,7 @@ ADMIN_JWT_SECRET="$(rand_password 48)"
 {
   cat <<EOF
 # ============================================================
-# Cloud CLI Proxy — 生产环境配置
+# Purebox — 生产环境配置
 # 由 setup-env.sh 自动生成于 $(date -u '+%Y-%m-%d %H:%M:%S UTC')
 # ============================================================
 
@@ -111,5 +111,5 @@ echo ""
 warn "请立即保存以上密码，此处仅显示一次！"
 echo ""
 log "下一步:"
-log "  docker compose up -d --build"
+log "  docker compose pull && docker compose up -d"
 log "  管理后台: http://YOUR_HOST:8080"

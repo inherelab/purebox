@@ -8,37 +8,34 @@
 - Docker Engine 28+, Docker Compose v2
 - At least one egress IP (proxy server)
 
-### 1. Clone
+### 1. One-line Install (no clone required)
+
+Run on the host:
 
 ```bash
-git clone https://github.com/inherelab/purebox.git
-cd cloud-cli-proxy
+curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | bash
 ```
 
-### 2. Generate Environment Config
+The installer downloads `docker-compose.yml` and `setup-env.sh` to `~/.purebox` (override with `PUREBOX_HOME`), generates `.env`, pulls images and starts the services. `setup-env.sh` generates a 20-character admin password and a 48-character JWT secret. To install a specific release:
 
 ```bash
-bash deploy/scripts/setup-env.sh
+curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | PUREBOX_REF=v4.2.22 bash
 ```
 
-The script supports two database modes:
-
-- **SQLite single-file database**: auto-created, zero config, managed by Docker Compose with `/data` persistence.
-
-Both modes auto-generate an admin password (20 chars) and JWT secret (48 chars).
+It uses the embedded SQLite single-file database with zero configuration and `/data` persistence managed by Docker Compose.
 
 ::: warning Important
 The script displays the admin password once. Save it immediately.
 :::
 
-### 3. Start Services
+### 2. Manual Service Control
+
+From the install directory:
 
 ```bash
-# Start
+cd ~/.purebox
 docker compose pull
 docker compose up -d
-
-
 ```
 
 If prebuilt images are unavailable, build from source:
@@ -48,7 +45,7 @@ docker compose -f docker-compose.yml -f docker-compose.build.yaml --profile buil
 docker compose -f docker-compose.yml -f docker-compose.build.yaml up -d --force-recreate
 ```
 
-### 4. Verify
+### 3. Verify
 
 ```bash
 curl http://127.0.0.1:8080/healthz

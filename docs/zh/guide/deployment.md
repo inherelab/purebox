@@ -31,16 +31,27 @@ brew install --cask docker
 
 ## 2. 启动
 
-```bash
-git clone https://github.com/inherelab/purebox.git
-cd cloud-cli-proxy
+无需克隆仓库，直接在宿主机执行一键安装脚本：
 
-bash deploy/scripts/setup-env.sh
+```bash
+curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | bash
+```
+
+脚本会将 `docker-compose.yml` 和 `setup-env.sh` 下载到 `~/.purebox`（`PUREBOX_HOME` 可修改），交互式生成所有密码和密钥，拉取预构建镜像并启动服务。默认使用最新 Release，指定版本：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | PUREBOX_REF=v4.2.22 bash
+```
+
+之后在安装目录中可用 Docker Compose 管理服务：
+
+```bash
+cd ~/.purebox
 docker compose pull
 docker compose up -d
 ```
 
-`setup-env.sh` 交互式生成所有密码和密钥。支持：
+`setup-env.sh` 使用 SQLite 单文件数据库，Docker Compose 管理 `/data` 持久化，零配置。
 
 
 启动后：

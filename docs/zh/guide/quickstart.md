@@ -8,37 +8,34 @@
 - Docker Engine 28+，Docker Compose v2
 - 至少一个出口 IP（代理服务器）
 
-### 1. 克隆仓库
+### 1. 一键安装（无需克隆仓库）
+
+在宿主机执行：
 
 ```bash
-git clone https://github.com/inherelab/purebox.git
-cd cloud-cli-proxy
+curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | bash
 ```
 
-### 2. 生成环境配置
+脚本会下载 `docker-compose.yml` 和 `setup-env.sh` 到 `~/.purebox`（可用 `PUREBOX_HOME` 修改），生成 `.env` 并启动服务；`setup-env.sh` 会自动生成管理员密码（20 位）和 JWT 密钥（48 位）。指定版本可执行：
 
 ```bash
-bash deploy/scripts/setup-env.sh
+curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | PUREBOX_REF=v4.2.22 bash
 ```
 
-脚本支持两种数据库方案：
-
-- **SQLite 单文件数据库**：自动创建，零配置，Docker Compose 统一管理 `/data` 持久化。
-
-两种方案都会自动生成管理员密码（20 位）和 JWT 密钥（48 位）。
+脚本使用 SQLite 单文件数据库，自动创建，零配置，Docker Compose 统一管理 `/data` 持久化。
 
 ::: warning 重要
 脚本执行完毕后会显示管理员密码，此密码只显示一次，请立即保存。
 :::
 
-### 3. 启动服务
+### 2. 手动启动与控制
+
+在安装目录中可随时手动拉取镜像、启动或查看日志：
 
 ```bash
-# 启动
+cd ~/.purebox
 docker compose pull
 docker compose up -d
-
-
 ```
 
 如果预构建镜像不可用，可以从源码构建：
@@ -48,7 +45,7 @@ docker compose -f docker-compose.yml -f docker-compose.build.yaml --profile buil
 docker compose -f docker-compose.yml -f docker-compose.build.yaml up -d --force-recreate
 ```
 
-### 4. 验证
+### 3. 验证
 
 ```bash
 curl http://127.0.0.1:8080/healthz
