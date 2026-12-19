@@ -176,7 +176,7 @@ const userSteps: Step[] = [
     description: "开始享受你的云开发环境吧",
     details: [
       "在容器内可以正常使用 git、npm、python 等工具",
-      "预装了 claude code，可直接使用 AI 编程助手",
+      "已预装基础开发工具；需要 AI 编程助手时可按需安装（如 install-claude）",
       "如遇问题可联系管理员获取帮助",
       "重建主机不会丢失 /workspace 下的数据",
     ],

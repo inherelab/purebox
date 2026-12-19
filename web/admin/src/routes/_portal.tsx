@@ -40,7 +40,7 @@ function PortalLayout() {
             rel="noopener noreferrer"
             className="font-medium text-primary hover:underline"
           >
-            cloud-cli-proxy
+            Purebox
           </a>
         </footer>
       </main>

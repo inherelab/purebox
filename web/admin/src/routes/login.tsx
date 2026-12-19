@@ -9,7 +9,7 @@ import { useAuthSessions } from "@/hooks/use-auth-sessions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Cloud, ArrowRight, X, Eye, EyeOff } from "lucide-react";
+import { Box, ArrowRight, X, Eye, EyeOff } from "lucide-react";
 
 const loginSchema = z.object({
   username: z.string().min(1, "用户名不能为空"),
@@ -85,9 +85,9 @@ function LoginPage() {
 
         <div className="relative flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary">
-            <Cloud className="h-5 w-5 text-primary-foreground" />
+            <Box className="h-5 w-5 text-primary-foreground" />
           </div>
-          <span className="text-lg font-semibold">Cloud CLI Proxy</span>
+          <span className="text-lg font-semibold">Purebox</span>
         </div>
 
         <div className="relative space-y-4">
@@ -97,7 +97,7 @@ function LoginPage() {
             一台云主机
           </h1>
           <p className="text-lg text-white/60 max-w-md leading-relaxed">
-            预装 Claude Code 的隔离云主机环境，全流量走指定出口 IP，零泄漏。
+            隔离、可复现的容器开发环境，全流量走指定出口 IP，内置环境检查与远程桌面。
           </p>
           <div className="flex gap-6 pt-4 text-sm text-white/40">
             <div className="flex items-center gap-2">
@@ -106,7 +106,7 @@ function LoginPage() {
             </div>
             <div className="flex items-center gap-2">
               <div className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              5 种代理协议
+              6 种代理协议
             </div>
             <div className="flex items-center gap-2">
               <div className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -116,7 +116,7 @@ function LoginPage() {
         </div>
 
         <p className="relative text-xs text-white/30">
-          © {new Date().getFullYear()} Cloud CLI Proxy · MIT License
+          © {new Date().getFullYear()} Purebox · MIT License
         </p>
       </div>
 
@@ -125,9 +125,9 @@ function LoginPage() {
         <div className="w-full max-w-sm space-y-8">
           <div className="lg:hidden flex items-center justify-center gap-2.5 mb-2">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary">
-              <Cloud className="h-4.5 w-4.5 text-primary-foreground" />
+              <Box className="h-4.5 w-4.5 text-primary-foreground" />
             </div>
-            <span className="text-lg font-semibold">Cloud CLI Proxy</span>
+            <span className="text-lg font-semibold">Purebox</span>
           </div>
 
           <div className="space-y-2 text-center lg:text-left">

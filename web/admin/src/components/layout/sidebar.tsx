@@ -8,7 +8,7 @@ import {
   ListTodo,
   ScrollText,
   LogOut,
-  Cloud,
+  Box,
   Monitor,
   Menu,
   X,
@@ -74,11 +74,11 @@ export function Sidebar() {
         <div className="flex h-16 items-center justify-between gap-2.5 px-5">
           <Link to="/" className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-              <Cloud className="h-4.5 w-4.5 text-primary-foreground" />
+              <Box className="h-4.5 w-4.5 text-primary-foreground" />
             </div>
             <div className="flex flex-col">
-              <span className="text-sm font-semibold text-white leading-tight">Cloud CLI</span>
-              <span className="text-[10px] font-medium text-sidebar-muted tracking-wider uppercase">Proxy</span>
+              <span className="text-sm font-semibold text-white leading-tight">Purebox</span>
+              <span className="text-[10px] font-medium text-sidebar-muted tracking-wider uppercase">Clean Environments</span>
             </div>
           </Link>
           <button
