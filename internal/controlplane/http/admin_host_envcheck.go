@@ -569,7 +569,7 @@ func addNftCheck(b *envCheckBuilder, ctx context.Context, containerName string) 
 		b.add("网络与防泄漏", "nft_firewall", "nft 默认拒绝与 DNS/mDNS 阻断", envCheckFail,
 			"无法读取 nft 规则表 inet cloud_proxy_v4",
 			truncateEnvDetail(nftOut+" "+errString(err)),
-			"重启/重建主机以重新应用 /etc/cloud-claude/default-deny.nft")
+			"重启/重建主机以重新应用 /etc/purebox/default-deny.nft")
 		return
 	}
 	required := []struct{ label, needle string }{
@@ -595,7 +595,7 @@ func addNftCheck(b *envCheckBuilder, ctx context.Context, containerName string) 
 	if len(missing) > 0 {
 		b.add("网络与防泄漏", "nft_firewall", "nft 默认拒绝与 DNS/mDNS 阻断", envCheckFail,
 			"nft 规则缺失或不完整："+strings.Join(missing, "、"), "",
-			"重启或重建主机重新应用 default-deny.nft；不要修改 /etc/cloud-claude/default-deny.nft")
+			"重启或重建主机重新应用 default-deny.nft；不要修改 /etc/purebox/default-deny.nft")
 		return
 	}
 	b.add("网络与防泄漏", "nft_firewall", "nft 默认拒绝与 DNS/mDNS 阻断", envCheckPass,

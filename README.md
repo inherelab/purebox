@@ -105,7 +105,7 @@ curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scrip
 
 安装脚本会：
 
-- 下载最新 Release 的 `docker-compose.yml` 和初始化脚本到 `~/.purebox`（可用 `PUREBOX_HOME=/opt/purebox` 修改）
+- 下载最新 Release 的 `docker-compose.yml` 和初始化脚本到 `~/.purebox-server`（可用 `PUREBOX_HOME=/opt/purebox` 修改）
 - 交互式生成管理员密码和 JWT 密钥（密码只显示一次，请立即保存）
 - 拉取 `ghcr.io/inherelab/purebox` 镜像并启动服务
 
@@ -137,7 +137,7 @@ curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scrip
 直接运行上方的一键安装脚本即可，无需克隆仓库。安装目录中的 `docker-compose.yml` 和 `.env` 可继续用于升级：
 
 ```bash
-cd ~/.purebox
+cd ~/.purebox-server
 docker compose pull && docker compose up -d
 ```
 

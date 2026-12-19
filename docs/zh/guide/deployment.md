@@ -37,7 +37,7 @@ brew install --cask docker
 curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | bash
 ```
 
-脚本会将 `docker-compose.yml` 和 `setup-env.sh` 下载到 `~/.purebox`（`PUREBOX_HOME` 可修改），交互式生成所有密码和密钥，拉取预构建镜像并启动服务。默认使用最新 Release，指定版本：
+脚本会将 `docker-compose.yml` 和 `setup-env.sh` 下载到 `~/.purebox-server`（`PUREBOX_HOME` 可修改），交互式生成所有密码和密钥，拉取预构建镜像并启动服务。默认使用最新 Release，指定版本：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | PUREBOX_REF=v4.2.22 bash
@@ -46,7 +46,7 @@ curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scrip
 之后在安装目录中可用 Docker Compose 管理服务：
 
 ```bash
-cd ~/.purebox
+cd ~/.purebox-server
 docker compose pull
 docker compose up -d
 ```

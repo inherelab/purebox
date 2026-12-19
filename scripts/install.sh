@@ -6,7 +6,7 @@ set -euo pipefail
 
 REPO="inherelab/purebox"
 INSTALL_DIR="${INSTALL_DIR:-/usr/local/bin}"
-BINARY="cloud-claude"
+BINARY="purebox"
 ARTIFACT="purebox"
 
 info()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
@@ -53,7 +53,7 @@ main() {
 
   info "下载 ${BINARY} ${version} (${platform})..."
   if ! curl -fsSL -o "${tmp}/${archive}" "${url}"; then
-    # 兼容使用旧资源名 cloud-claude-* 的发布
+    # 兼容旧 Release 的 cloud-claude-* 资源命名
     artifact="cloud-claude-${platform}"
     archive="${artifact}.tar.gz"
     url="https://github.com/${REPO}/releases/download/${version}/${archive}"
@@ -87,8 +87,8 @@ main() {
 
   echo ""
   info "开始使用："
-  echo "  cloud-claude init    # 配置网关与凭证"
-  echo "  cloud-claude         # 启动 Claude Code 会话"
+  echo "  purebox init    # 配置网关与凭证"
+  echo "  purebox         # 启动 Claude Code 会话"
 }
 
 main "$@"

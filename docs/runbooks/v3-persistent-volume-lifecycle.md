@@ -61,7 +61,7 @@ docker exec <container> du -sh /var/lib/mutagen
 # 警戒线: 视容器 rootfs 大小，> 500MB 即建议清理
 ```
 
-doctor 会通过 `disk.mutagen_data_size` 在本地 `~/.cloud-claude/mutagen/` 维度命中 `DISK_MUTAGEN_DATA_BLOAT`（> 1GB）；容器侧无独立检查项，靠 `DISK_CONTAINER_LOW`（`/workspace` < 100MB）间接暴露。
+doctor 会通过 `disk.mutagen_data_size` 在本地 `~/.purebox/mutagen/` 维度命中 `DISK_MUTAGEN_DATA_BLOAT`（> 1GB）；容器侧无独立检查项，靠 `DISK_CONTAINER_LOW`（`/workspace` < 100MB）间接暴露。
 
 清理步骤（按破坏性递增）：
 
@@ -118,7 +118,7 @@ docker exec <container> getfattr -n user.mergerfs.branches /workspace
 
 ### 4.3 hot 50MB 白名单与拒绝
 
-REQ-F1-D 决策：单个写入 hot 的目录体积 > 50MB 时立即拒绝并降级 sshfs-only，触发错误码 `MOUNT_MUTAGEN_WHITELIST_REJECT`。设计意图见 `internal/cloudclaude/errcodes/explanations.go::MOUNT_MUTAGEN_WHITELIST_REJECT`：避免初始化扫描雪崩拖垮 BASE-02 首连基线。
+REQ-F1-D 决策：单个写入 hot 的目录体积 > 50MB 时立即拒绝并降级 sshfs-only，触发错误码 `MOUNT_MUTAGEN_WHITELIST_REJECT`。设计意图见 `internal/purebox/errcodes/explanations.go::MOUNT_MUTAGEN_WHITELIST_REJECT`：避免初始化扫描雪崩拖垮 BASE-02 首连基线。
 
 ---
 
@@ -132,7 +132,7 @@ REQ-F1-D 决策：单个写入 hot 的目录体积 > 50MB 时立即拒绝并降�
 
 1. `docker exec <container> du -sh /var/lib/mutagen /workspace /workspace-hot`
 2. 如果是 mutagen 占大头：按 §3.2 清理 sessions
-3. 如果是 hot 分支撑爆 50MB 白名单：检查 `cloud-claude doctor mount` 是否已经报 `MOUNT_MUTAGEN_WHITELIST_REJECT`，按提示在仓库根加 `.mutagen.yml` ignore 大目录
+3. 如果是 hot 分支撑爆 50MB 白名单：检查 `purebox doctor mount` 是否已经报 `MOUNT_MUTAGEN_WHITELIST_REJECT`，按提示在仓库根加 `.mutagen.yml` ignore 大目录
 4. 如果是用户文件：进容器 `du -sh /workspace/* | sort -h` 找大目录清理
 
 ### 5.2 mergerfs branches 参数漂移
@@ -141,7 +141,7 @@ REQ-F1-D 决策：单个写入 hot 的目录体积 > 50MB 时立即拒绝并降�
 
 排查步骤：
 
-1. 容器版本：`docker exec <container> cat /etc/cloud-claude/image.version` 应为 v3.0.0+
+1. 容器版本：`docker exec <container> cat /etc/purebox/image.version` 应为 v3.0.0+
 2. mount table：`docker exec <container> mount | grep mergerfs` 看实际选项
 3. 重启容器触发 entrypoint 重建：`docker restart <container>`
 4. 仍漂移 → admin recreate（保留 `claude-state` volume）
@@ -153,8 +153,8 @@ REQ-F1-D 决策：单个写入 hot 的目录体积 > 50MB 时立即拒绝并降�
 排查步骤：
 
 1. 确认大目录：错误消息会含 `当前最大子目录: <path>`
-2. 在仓库根 `.mutagen.yml` 添加 ignore 规则（参考 `internal/cloudclaude/errcodes/explanations.go::MOUNT_MUTAGEN_WHITELIST_REJECT` 的「修复路径」）
-3. 重新连接 cloud-claude 触发重新评估
+2. 在仓库根 `.mutagen.yml` 添加 ignore 规则（参考 `internal/purebox/errcodes/explanations.go::MOUNT_MUTAGEN_WHITELIST_REJECT` 的「修复路径」）
+3. 重新连接 purebox 触发重新评估
 4. 如果业务确需把大仓库纳入热同步：评估升级到 v3.1（hot 容量可调，列入 §7 deferred）
 
 ---
@@ -166,7 +166,7 @@ docker inspect <container> --format '{{range .Mounts}}{{.Type}} {{.Source}} -> {
 docker exec <container> mount | grep -E 'mergerfs|fuse|sshfs'
 docker exec <container> getfattr -n user.mergerfs.branches /workspace
 docker exec <container> du -sh /var/lib/mutagen /workspace /workspace-hot
-cloud-claude doctor mount --json | jq '.checks[] | select(.domain=="mount")'
+purebox doctor mount --json | jq '.checks[] | select(.domain=="mount")'
 ```
 
 ---
@@ -177,7 +177,7 @@ cloud-claude doctor mount --json | jq '.checks[] | select(.domain=="mount")'
 |----|------|------|
 | `claude-state` volume 自动备份 | 把 `/var/lib/docker/volumes/claude-state-*` 周期性 tar 到对象存储；按 account_id 选择性恢复 | 数据保护 |
 | hot 容量可调 | 50MB 白名单写死在代码，v3.1 改为 admin 可调（默认 50MB，最高 500MB）+ 性能基线 ≤ 12s 兜底 | REQ-F1-D 后续演进 |
-| Mutagen 数据卷独立 GC | 当前依赖容器重启释放，v3.1 增 `cloud-claude admin hosts mutagen-gc` 子命令支持在线清理 | M16 |
+| Mutagen 数据卷独立 GC | 当前依赖容器重启释放，v3.1 增 `purebox admin hosts mutagen-gc` 子命令支持在线清理 | M16 |
 
 ---
 
@@ -187,8 +187,8 @@ cloud-claude doctor mount --json | jq '.checks[] | select(.domain=="mount")'
 - `internal/runtime/tasks/worker.go::ensureDockerVolume` — 幂等 volume 创建
 - `deploy/docker/managed-user/entrypoint.sh::prepare_persistent_state` — `~/.claude` 软链与 1000:1000 chown
 - `deploy/docker/managed-user/entrypoint.sh` — mergerfs / sshfs / mutagen 三路挂载初始化
-- `internal/cloudclaude/errcodes/mount.go` — 全部 `MOUNT_*` 错误码定义
-- `internal/cloudclaude/errcodes/disk.go` — 三档 disk 警戒线
+- `internal/purebox/errcodes/mount.go` — 全部 `MOUNT_*` 错误码定义
+- `internal/purebox/errcodes/disk.go` — 三档 disk 警戒线
 - `docs/runbooks/v3-claude-state-volumes.md` — claude-state volume 命名规范 / 生命周期 / audit 事件清单 / 孤儿审计脚本
 - `docs/runbooks/v3-doctor-troubleshoot.md` §3.4-3.5 — doctor mount / disk 维度排障
 - `docs/runbooks/v3-error-code-index.md` — 错误码全集

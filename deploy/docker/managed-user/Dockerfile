@@ -116,9 +116,9 @@ RUN ARCH=$(dpkg --print-architecture) \
     && mergerfs --version
 
 # 版本元数据（mergerfs / tmux 供控制面与诊断读取）
-RUN mkdir -p /etc/cloud-claude \
-    && echo "${MERGERFS_VERSION}" > /etc/cloud-claude/mergerfs.version \
-    && echo "runtime-filled" > /etc/cloud-claude/tmux.version
+RUN mkdir -p /etc/purebox \
+    && echo "${MERGERFS_VERSION}" > /etc/purebox/mergerfs.version \
+    && echo "runtime-filled" > /etc/purebox/tmux.version
 
 RUN locale-gen en_US.UTF-8
 ENV LANG=en_US.UTF-8
@@ -183,7 +183,7 @@ RUN mkdir -p \
 
 COPY deploy/docker/managed-user/sshd_config /etc/ssh/sshd_config
 COPY deploy/docker/managed-user/tmux.conf /etc/tmux.conf
-COPY deploy/docker/managed-user/profile.d-cloud-claude.sh /etc/profile.d/cloud-claude.sh
+COPY deploy/docker/managed-user/profile.d-purebox.sh /etc/profile.d/purebox.sh
 COPY deploy/docker/managed-user/entrypoint.sh /usr/local/bin/entrypoint.sh
 COPY deploy/docker/managed-user/sync-singbox-interface.sh /usr/local/bin/cloud-cli-proxy-sync-singbox-interface
 COPY deploy/docker/managed-user/launch-chromium.sh /usr/local/bin/launch-chromium.sh
@@ -194,10 +194,10 @@ COPY deploy/docker/managed-user/restart-vnc.sh /usr/local/bin/restart-vnc
 COPY deploy/docker/managed-user/vnc-status.sh /usr/local/bin/vnc-status
 
 # v4.0: 容器内 nft default-deny 规则集（D-V4-3 / NET-01 / NET-02）
-COPY deploy/docker/managed-user/default-deny.nft /etc/cloud-claude/default-deny.nft
-RUN chmod 0644 /etc/cloud-claude/default-deny.nft
+COPY deploy/docker/managed-user/default-deny.nft /etc/purebox/default-deny.nft
+RUN chmod 0644 /etc/purebox/default-deny.nft
 
-RUN chmod 0644 /etc/tmux.conf /etc/profile.d/cloud-claude.sh /etc/chromium/policies/managed/cloud-cli-proxy.json
+RUN chmod 0644 /etc/tmux.conf /etc/profile.d/purebox.sh /etc/chromium/policies/managed/cloud-cli-proxy.json
 RUN chmod +x /usr/local/bin/entrypoint.sh \
     /usr/local/bin/cloud-cli-proxy-sync-singbox-interface \
     /usr/local/bin/launch-chromium.sh \

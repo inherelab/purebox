@@ -5,12 +5,12 @@ set -euo pipefail
 # 用法:
 #   curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | bash
 # 可选环境变量:
-#   PUREBOX_HOME=/opt/purebox  安装目录（默认 ~/.purebox）
+#   PUREBOX_HOME=/opt/purebox  安装目录（默认 ~/.purebox-server）
 #   PUREBOX_REF=v4.2.22        安装的版本 tag（默认最新 Release，回退 main）
 #   PUREBOX_REPO=inherelab/purebox
 
 REPO="${PUREBOX_REPO:-inherelab/purebox}"
-INSTALL_DIR="${PUREBOX_HOME:-$HOME/.purebox}"
+INSTALL_DIR="${PUREBOX_HOME:-$HOME/.purebox-server}"
 
 log()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m警告:\033[0m %s\n' "$*"; }

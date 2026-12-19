@@ -16,7 +16,7 @@ Run on the host:
 curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | bash
 ```
 
-The installer downloads `docker-compose.yml` and `setup-env.sh` to `~/.purebox` (override with `PUREBOX_HOME`), generates `.env`, pulls images and starts the services. `setup-env.sh` generates a 20-character admin password and a 48-character JWT secret. To install a specific release:
+The installer downloads `docker-compose.yml` and `setup-env.sh` to `~/.purebox-server` (override with `PUREBOX_HOME`), generates `.env`, pulls images and starts the services. `setup-env.sh` generates a 20-character admin password and a 48-character JWT secret. To install a specific release:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | PUREBOX_REF=v4.2.22 bash
@@ -33,7 +33,7 @@ The script displays the admin password once. Save it immediately.
 From the install directory:
 
 ```bash
-cd ~/.purebox
+cd ~/.purebox-server
 docker compose pull
 docker compose up -d
 ```
@@ -178,7 +178,7 @@ Or use the bootstrap flow (user enters their username):
 curl -sSf http://YOUR_HOST:8080/v1/bootstrap/script | bash
 ```
 
-**Option B: cloud-claude CLI (recommended)**
+**Option B: purebox CLI (recommended)**
 
 In addition to the `curl` command above, share these three values:
 
@@ -188,11 +188,11 @@ In addition to the `curl` command above, share these three values:
 | **Short ID** | Host short ID from the host detail page |
 | **Password** | The user's password set in the admin dashboard |
 
-After installing `cloud-claude` and running `init` with those values, the user runs `cloud-claude` from their project directory. The current directory is mounted at the same path inside the container via sshfs.
+After installing `purebox` and running `init` with those values, the user runs `purebox` from their project directory. The current directory is mounted at the same path inside the container via sshfs.
 
 ## User Access
 
-### cloud-claude CLI (recommended)
+### purebox CLI (recommended)
 
 #### Install
 
@@ -202,68 +202,68 @@ After installing `cloud-claude` and running `init` with those values, the user r
 curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/scripts/install.sh | bash
 ```
 
-Also available from [Releases](https://github.com/inherelab/purebox/releases) or `go build ./cmd/cloud-claude`.
+Also available from [Releases](https://github.com/inherelab/purebox/releases) or `go build ./cmd/purebox`.
 
 #### First-time Setup
 
 ```bash
-cloud-claude init
+purebox init
 ```
 
-Follow the prompts to enter gateway URL, Short ID, and password. Writes to `~/.cloud-claude/config.yaml`.
+Follow the prompts to enter gateway URL, Short ID, and password. Writes to `~/.purebox/config.yaml`.
 
 Or use flags or environment variables:
 
 ```bash
-cloud-claude init --gateway https://gw.example.com --short-id abc123 --password your-password
+purebox init --gateway https://gw.example.com --short-id abc123 --password your-password
 
-export CLOUD_CLAUDE_GATEWAY=https://gw.example.com
-export CLOUD_CLAUDE_SHORT_ID=abc123
-export CLOUD_CLAUDE_PASSWORD=your-password
-cloud-claude init
+export PUREBOX_GATEWAY=https://gw.example.com
+export PUREBOX_SHORT_ID=abc123
+export PUREBOX_PASSWORD=your-password
+purebox init
 ```
 
 #### Daily Use
 
 ```bash
 cd ~/your-project
-alias claude=cloud-claude
+alias claude=purebox
 
-cloud-claude
-cloud-claude -p "refactor this function"
+purebox
+purebox -p "refactor this function"
 ```
 
 **Session management:**
 
 ```bash
-cloud-claude                  # default: attach existing session
-cloud-claude --new-session    # create a new isolated session
-cloud-claude --take-over      # take over primary session, detach others
-cloud-claude sessions         # list current sessions
+purebox                  # default: attach existing session
+purebox --new-session    # create a new isolated session
+purebox --take-over      # take over primary session, detach others
+purebox sessions         # list current sessions
 ```
 
 **Mount modes:**
 
 ```bash
-cloud-claude --mount-mode=auto         # default: HotSync preferred, falls back to SSHFS
-cloud-claude --mount-mode=full         # HotSync + SSHFS dual-track
-cloud-claude --mount-mode=sshfs-only   # SSHFS only
+purebox --mount-mode=auto         # default: HotSync preferred, falls back to SSHFS
+purebox --mount-mode=full         # HotSync + SSHFS dual-track
+purebox --mount-mode=sshfs-only   # SSHFS only
 ```
 
 **Self-checks and troubleshooting:**
 
 ```bash
-cloud-claude doctor                     # full five-domain check
-cloud-claude doctor mount --fix         # mount check with auto-repair
-cloud-claude explain MOUNT_SSHFS_DISCONNECTED  # error code lookup
-cloud-claude env check                  # verify remote timezone, egress IP, FUSE, etc.
+purebox doctor                     # full five-domain check
+purebox doctor mount --fix         # mount check with auto-repair
+purebox explain MOUNT_SSHFS_DISCONNECTED  # error code lookup
+purebox env check                  # verify remote timezone, egress IP, FUSE, etc.
 ```
 
-**Common config (`~/.cloud-claude/config.yaml`):**
+**Common config (`~/.purebox/config.yaml`):**
 
 - `proxy_commands` — commands to run on the host (default `["git"]`); set to `[]` to disable
 - `hot_sync_max_file_mb` — per-file throttling threshold (default 50MB)
-- `CLOUD_CLAUDE_NO_PROMOTION=1` — disable cold-file read promotion
+- `PUREBOX_NO_PROMOTION=1` — disable cold-file read promotion
 
 ### curl + SSH Access
 

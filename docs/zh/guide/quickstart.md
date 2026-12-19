@@ -16,7 +16,7 @@
 curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | bash
 ```
 
-脚本会下载 `docker-compose.yml` 和 `setup-env.sh` 到 `~/.purebox`（可用 `PUREBOX_HOME` 修改），生成 `.env` 并启动服务；`setup-env.sh` 会自动生成管理员密码（20 位）和 JWT 密钥（48 位）。指定版本可执行：
+脚本会下载 `docker-compose.yml` 和 `setup-env.sh` 到 `~/.purebox-server`（可用 `PUREBOX_HOME` 修改），生成 `.env` 并启动服务；`setup-env.sh` 会自动生成管理员密码（20 位）和 JWT 密钥（48 位）。指定版本可执行：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | PUREBOX_REF=v4.2.22 bash
@@ -33,7 +33,7 @@ curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scrip
 在安装目录中可随时手动拉取镜像、启动或查看日志：
 
 ```bash
-cd ~/.purebox
+cd ~/.purebox-server
 docker compose pull
 docker compose up -d
 ```
@@ -178,7 +178,7 @@ curl -sSf http://YOUR_HOST/entry/SHORT_ID | bash
 curl -sSf http://YOUR_HOST:8080/v1/bootstrap/script | bash
 ```
 
-**方式二：cloud-claude CLI（推荐）**
+**方式二：purebox CLI（推荐）**
 
 除上面的 `curl` 命令外，还需把以下三项一并发给用户：
 
@@ -188,11 +188,11 @@ curl -sSf http://YOUR_HOST:8080/v1/bootstrap/script | bash
 | **Short ID** | 主机详情页的主机短 ID |
 | **密码** | 用户在后台的登录密码 |
 
-用户安装 `cloud-claude` 并执行 `init` 填入上述信息后，在项目目录下运行 `cloud-claude` 即可。当前目录会通过 sshfs 挂载到容器内同名路径。
+用户安装 `purebox` 并执行 `init` 填入上述信息后，在项目目录下运行 `purebox` 即可。当前目录会通过 sshfs 挂载到容器内同名路径。
 
 ## 用户使用方式
 
-### cloud-claude CLI（推荐）
+### purebox CLI（推荐）
 
 #### 安装
 
@@ -202,68 +202,68 @@ curl -sSf http://YOUR_HOST:8080/v1/bootstrap/script | bash
 curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/scripts/install.sh | bash
 ```
 
-也可从 [Releases](https://github.com/inherelab/purebox/releases) 下载或 `go build ./cmd/cloud-claude`。
+也可从 [Releases](https://github.com/inherelab/purebox/releases) 下载或 `go build ./cmd/purebox`。
 
 #### 首次配置
 
 ```bash
-cloud-claude init
+purebox init
 ```
 
-按提示输入网关地址、Short ID 和密码，写入 `~/.cloud-claude/config.yaml`。
+按提示输入网关地址、Short ID 和密码，写入 `~/.purebox/config.yaml`。
 
 也可使用 flag 或环境变量：
 
 ```bash
-cloud-claude init --gateway https://gw.example.com --short-id abc123 --password your-password
+purebox init --gateway https://gw.example.com --short-id abc123 --password your-password
 
-export CLOUD_CLAUDE_GATEWAY=https://gw.example.com
-export CLOUD_CLAUDE_SHORT_ID=abc123
-export CLOUD_CLAUDE_PASSWORD=your-password
-cloud-claude init
+export PUREBOX_GATEWAY=https://gw.example.com
+export PUREBOX_SHORT_ID=abc123
+export PUREBOX_PASSWORD=your-password
+purebox init
 ```
 
 #### 日常使用
 
 ```bash
 cd ~/your-project
-alias claude=cloud-claude
+alias claude=purebox
 
-cloud-claude
-cloud-claude -p "帮我重构这个函数"
+purebox
+purebox -p "帮我重构这个函数"
 ```
 
 **会话管理：**
 
 ```bash
-cloud-claude                  # 默认 attach 已有会话
-cloud-claude --new-session    # 新建独立会话
-cloud-claude --take-over      # 接管主会话，踢掉其他客户端
-cloud-claude sessions         # 列出当前会话
+purebox                  # 默认 attach 已有会话
+purebox --new-session    # 新建独立会话
+purebox --take-over      # 接管主会话，踢掉其他客户端
+purebox sessions         # 列出当前会话
 ```
 
 **映射模式：**
 
 ```bash
-cloud-claude --mount-mode=auto         # 默认：HotSync 优先，失败降级 SSHFS
-cloud-claude --mount-mode=full         # HotSync + SSHFS 双轨
-cloud-claude --mount-mode=sshfs-only   # 纯 SSHFS
+purebox --mount-mode=auto         # 默认：HotSync 优先，失败降级 SSHFS
+purebox --mount-mode=full         # HotSync + SSHFS 双轨
+purebox --mount-mode=sshfs-only   # 纯 SSHFS
 ```
 
 **自检与排障：**
 
 ```bash
-cloud-claude doctor                     # 五维度全面自检
-cloud-claude doctor mount --fix         # 检查挂载并自动修复
-cloud-claude explain MOUNT_SSHFS_DISCONNECTED  # 错误码解释
-cloud-claude env check                  # 检查远端时区、出口 IP、FUSE 等
+purebox doctor                     # 五维度全面自检
+purebox doctor mount --fix         # 检查挂载并自动修复
+purebox explain MOUNT_SSHFS_DISCONNECTED  # 错误码解释
+purebox env check                  # 检查远端时区、出口 IP、FUSE 等
 ```
 
-**常用配置（`~/.cloud-claude/config.yaml`）：**
+**常用配置（`~/.purebox/config.yaml`）：**
 
 - `proxy_commands` — 在本机执行的命令列表（默认 `["git"]`），设为 `[]` 关闭代理
 - `hot_sync_max_file_mb` — 单文件熔断阈值（默认 50MB）
-- `CLOUD_CLAUDE_NO_PROMOTION=1` — 禁用冷文件读触发晋升
+- `PUREBOX_NO_PROMOTION=1` — 禁用冷文件读触发晋升
 
 ### curl + SSH 接入
 

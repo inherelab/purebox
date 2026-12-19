@@ -17,7 +17,7 @@ const (
 	defaultMemoryMB    = 4096
 	defaultCPULimit    = 2.0
 	defaultPasswordLen = 16
-	containerPrefix    = "cloud-claude-local-"
+	containerPrefix    = "purebox-local-"
 )
 
 // LocalOptions configures local container behavior.
@@ -48,7 +48,7 @@ type ContainerStatus struct {
 	PortMapping string // "127.0.0.1:{port}->22/tcp"
 }
 
-// LocalManager manages local Docker containers for cloud-claude.
+// LocalManager manages local Docker containers for purebox.
 type LocalManager struct {
 	opts   LocalOptions
 	runner DockerRunner

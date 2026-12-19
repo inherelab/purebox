@@ -2,7 +2,7 @@
 
 ## Overview
 
-Cloud CLI Proxy consists of four core components: Control Plane, Host Agent, user containers, and the cloud-claude CLI. The control plane handles API, authentication, and task orchestration. The host agent executes Docker and network operations. The two communicate over a Unix socket.
+Cloud CLI Proxy consists of four core components: Control Plane, Host Agent, user containers, and the purebox CLI. The control plane handles API, authentication, and task orchestration. The host agent executes Docker and network operations. The two communicate over a Unix socket.
 
 ```
 User ──curl──> Control Plane (:8080) ──Docker──> │ User Container           │
@@ -42,7 +42,7 @@ Two run modes: `socket` (standalone process, recommended for production) and `em
 
 A managed image based on Ubuntu 24.04, created with `--network=none` for complete network isolation. Pre-installed with OpenSSH, Claude Code, KasmVNC + Chromium, sing-box, and dev tools (Git, tmux, zsh, Node.js).
 
-### cloud-claude CLI
+### purebox CLI
 
 A Go CLI installed on the user's laptop, bridging the local terminal and the remote container:
 
@@ -112,11 +112,11 @@ User → curl /entry/{shortId} → Get entry script
      → SSH params returned → SSH proxy connects to container
 ```
 
-### cloud-claude CLI
+### purebox CLI
 
 ```
-User → cloud-claude init → Write config
-     → cd project dir → cloud-claude
+User → purebox init → Write config
+     → cd project dir → purebox
      → Authenticate + wait for container ready
      → sshfs mount local directory to same path in container
      → Attach or create tmux session
@@ -147,7 +147,7 @@ Control plane creates task → Host Agent receives
 ```
 cloud-cli-proxy/
 ├── cmd/
-│   ├── cloud-claude/           # cloud-claude CLI
+│   ├── purebox/           # purebox CLI
 │   ├── control-plane/          # Control plane API
 │   └── host-agent/             # Host agent
 ├── internal/
@@ -159,7 +159,7 @@ cloud-cli-proxy/
 │   ├── agent/                  # Host agent server
 │   ├── agentapi/               # Agent API client
 │   ├── broadcast/              # SSE real-time broadcast
-│   ├── cloudclaude/            # cloud-claude CLI library
+│   ├── purebox/            # purebox CLI library
 │   ├── local/                  # Local Dev Containers
 │   ├── network/                # nftables / sing-box configuration
 │   ├── runtime/                # Task runtime, container lifecycle

@@ -164,7 +164,7 @@ prepare_mergerfs_check() {
   fi
   local ver
   ver="$(mergerfs --version 2>&1 | head -n1 || true)"
-  echo "[entrypoint] mergerfs available ($ver) — mount deferred to cloud-claude"
+  echo "[entrypoint] mergerfs available ($ver) — mount deferred to purebox"
   # mergerfs params (static traceability):
   #   func.readdir=cor:4,cache.attr=30,cache.entry=30,cache.readdir=true,cache.files=off
   #   category.create=ff, inodecalc=path-hash
@@ -178,7 +178,7 @@ assert_tmux_version() {
   case "$tmux_ver" in
     3.4*|3.5*|3.6*|3.7*|3.8*|3.9*|[4-9].*)
       echo "[entrypoint] tmux ${tmux_ver} >= 3.4 ok"
-      echo "$tmux_ver" >/etc/cloud-claude/tmux.version
+      echo "$tmux_ver" >/etc/purebox/tmux.version
       ;;
     *)
       echo "[entrypoint] FATAL tmux ${tmux_ver} < 3.4" >&2
@@ -199,8 +199,8 @@ SING_BOX_CONFIG_SOURCE="${SING_BOX_CONFIG_SOURCE:-/etc/sing-box/config.json}"
 SING_BOX_CONFIG="${SING_BOX_CONFIG:-/run/sing-box/config.json}"
 SING_BOX_INTERFACE_SYNC="/usr/local/bin/cloud-cli-proxy-sync-singbox-interface"
 SING_BOX_USER="singbox"
-NFT_RULESET="/etc/cloud-claude/default-deny.nft"
-BYPASS_DIR="/etc/cloud-claude/bypass"
+NFT_RULESET="/etc/purebox/default-deny.nft"
+BYPASS_DIR="/etc/purebox/bypass"
 TUN_READY_TIMEOUT_S=30
 NETWORK_SETTLE_TIMEOUT_S="${NETWORK_SETTLE_TIMEOUT_S:-8}"
 SING_BOX_PID=""

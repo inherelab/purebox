@@ -41,7 +41,7 @@ uat-vscode-remote-ssh.sh — Phase 40+43 VS Code Remote-SSH E2E UAT（9 场景�
 选项:
   --dry-run                 默认模式：打印每个场景的操作描述，不做实际断言
   --confirm-destructive     触发实际断言：需要运行中的容器
-  --container=NAME          指定容器名（默认自动检测 cloud-claude-local-*）
+  --container=NAME          指定容器名（默认自动检测 purebox-local-*）
   --expected-egress-ip=IP   指定期望的出口 IP（不指定则跳过出口 IP 断言）
   --ssh-port=PORT           SSH 代理端口（默认自动检测容器 SSH 端口）
   --output-dir=DIR          报告输出目录
@@ -119,9 +119,9 @@ detect_container() {
     return
   fi
   local name
-  name=$(docker ps --filter "label=cloud-claude-local=true" --format '{{.Names}}' 2>/dev/null | head -1)
+  name=$(docker ps --filter "label=purebox-local=true" --format '{{.Names}}' 2>/dev/null | head -1)
   if [ -z "$name" ]; then
-    name=$(docker ps --filter "name=cloud-claude-local" --format '{{.Names}}' 2>/dev/null | head -1)
+    name=$(docker ps --filter "name=purebox-local" --format '{{.Names}}' 2>/dev/null | head -1)
   fi
   echo "$name"
 }
@@ -265,7 +265,7 @@ scenario_singbox_process() {
   local container
   container="$(detect_container)"
   if [ -z "$container" ]; then
-    skip "singbox_process" "未找到运行中的 cloud-claude-local 容器"
+    skip "singbox_process" "未找到运行中的 purebox-local 容器"
     write_json_report "singbox_process" "skip"
     return 0
   fi
@@ -318,7 +318,7 @@ scenario_egress_ip() {
   local container
   container="$(detect_container)"
   if [ -z "$container" ]; then
-    skip "egress_ip" "未找到运行中的 cloud-claude-local 容器"
+    skip "egress_ip" "未找到运行中的 purebox-local 容器"
     write_json_report "egress_ip" "skip"
     return 0
   fi
@@ -366,7 +366,7 @@ scenario_dns_leak() {
   local container
   container="$(detect_container)"
   if [ -z "$container" ]; then
-    skip "dns_leak" "未找到运行中的 cloud-claude-local 容器"
+    skip "dns_leak" "未找到运行中的 purebox-local 容器"
     write_json_report "dns_leak" "skip"
     return 0
   fi
@@ -413,7 +413,7 @@ scenario_vscode_server() {
   local container
   container="$(detect_container)"
   if [ -z "$container" ]; then
-    skip "vscode_server" "未找到运行中的 cloud-claude-local 容器"
+    skip "vscode_server" "未找到运行中的 purebox-local 容器"
     write_json_report "vscode_server" "skip"
     return 0
   fi
@@ -457,7 +457,7 @@ scenario_sshd_process() {
   local container
   container="$(detect_container)"
   if [ -z "$container" ]; then
-    skip "sshd_process" "未找到运行中的 cloud-claude-local 容器"
+    skip "sshd_process" "未找到运行中的 purebox-local 容器"
     write_json_report "sshd_process" "skip"
     return 0
   fi
@@ -499,7 +499,7 @@ scenario_singbox_log_domains() {
   local container
   container="$(detect_container)"
   if [ -z "$container" ]; then
-    skip "singbox_log_domains" "未找到运行中的 cloud-claude-local 容器"
+    skip "singbox_log_domains" "未找到运行中的 purebox-local 容器"
     write_json_report "singbox_log_domains" "skip"
     return 0
   fi
@@ -582,7 +582,7 @@ scenario_direct_tcpip_forward() {
   local container
   container="$(detect_container)"
   if [ -z "$container" ]; then
-    skip "direct_tcpip_forward" "未找到运行中的 cloud-claude-local 容器"
+    skip "direct_tcpip_forward" "未找到运行中的 purebox-local 容器"
     write_json_report "direct_tcpip_forward" "skip"
     return 0
   fi
@@ -661,7 +661,7 @@ scenario_forward_egress_ip() {
   local container
   container="$(detect_container)"
   if [ -z "$container" ]; then
-    skip "forward_egress_ip" "未找到运行中的 cloud-claude-local 容器"
+    skip "forward_egress_ip" "未找到运行中的 purebox-local 容器"
     write_json_report "forward_egress_ip" "skip"
     return 0
   fi
@@ -754,7 +754,7 @@ scenario_security_reject() {
   local container
   container="$(detect_container)"
   if [ -z "$container" ]; then
-    skip "security_reject" "未找到运行中的 cloud-claude-local 容器"
+    skip "security_reject" "未找到运行中的 purebox-local 容器"
     write_json_report "security_reject" "skip"
     return 0
   fi

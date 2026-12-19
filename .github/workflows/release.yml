@@ -140,7 +140,7 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Build cloud-claude
+      - name: Build purebox
         env:
           CGO_ENABLED: "0"
           GOOS: ${{ matrix.goos }}
@@ -149,7 +149,7 @@ jobs:
           VERSION="${{ needs.create-release.outputs.version }}"
           LDFLAGS="-s -w -X main.Version=${VERSION}"
           BINARY="purebox-${{ matrix.goos }}-${{ matrix.goarch }}"
-          go build -ldflags "${LDFLAGS}" -trimpath -o "${BINARY}" ./cmd/cloud-claude
+          go build -ldflags "${LDFLAGS}" -trimpath -o "${BINARY}" ./cmd/purebox
 
       - name: Compress binary
         run: |

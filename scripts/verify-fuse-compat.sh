@@ -201,7 +201,7 @@ fi
 echo ""
 echo "=== 阶段 4: 端到端流程验证 ==="
 
-info "SC-3 要求完整流程: cloud-claude → SSH Proxy → 目录映射 → Claude Code 运行"
+info "SC-3 要求完整流程: purebox → SSH Proxy → 目录映射 → Claude Code 运行"
 
 CONTROL_PLANE_UP=false
 if systemctl is-active cloud-cli-proxy >/dev/null 2>&1; then
@@ -212,13 +212,13 @@ fi
 
 if [[ "$CONTROL_PLANE_UP" == "true" ]]; then
   info "控制面已运行，可进行端到端验证"
-  info "手工 E2E: cloud-claude connect <test-host> 并确认 /workspace 内文件可读写"
+  info "手工 E2E: purebox connect <test-host> 并确认 /workspace 内文件可读写"
   pass "端到端前置条件: 控制面就绪"
 else
   warn "控制面未运行，跳过端到端验证 (SC-3 需在完整部署后手工执行)"
   info "手工 E2E 验证步骤:"
   info "  1) 启动控制面: systemctl start cloud-cli-proxy"
-  info "  2) cloud-claude connect <host>"
+  info "  2) purebox connect <host>"
   info "  3) 容器内执行: mountpoint -q /workspace"
   info "  4) 读写文件确认映射正常"
   info "  5) 确认 Claude Code 可正常启动: claude --version"

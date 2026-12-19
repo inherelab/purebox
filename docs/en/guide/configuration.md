@@ -17,15 +17,15 @@ Diagnoses issues across five domains. Can target a single domain or auto-repair.
 | disk | Disk space, inode usage |
 
 ```bash
-cloud-claude doctor                  # run all five checks
-cloud-claude doctor network          # check network only
-cloud-claude doctor mount --fix      # check mount and auto-repair
+purebox doctor                  # run all five checks
+purebox doctor network          # check network only
+purebox doctor mount --fix      # check mount and auto-repair
 ```
 
 ### env check — Remote Environment Check
 
 ```bash
-cloud-claude env check
+purebox env check
 ```
 
 Outputs the remote container's timezone, locale, egress IP, FUSE status, toolchain versions, and more.
@@ -33,7 +33,7 @@ Outputs the remote container's timezone, locale, egress IP, FUSE status, toolcha
 ### explain — Error Code Lookup
 
 ```bash
-cloud-claude explain MOUNT_SSHFS_DISCONNECTED
+purebox explain MOUNT_SSHFS_DISCONNECTED
 ```
 
 Outputs the error code's meaning, possible causes, and suggested fixes.
@@ -75,9 +75,9 @@ Create `/etc/cloud-cli-proxy/env` (systemd deployment) or `.env` (Docker Compose
 | `CONTROL_PLANE_ADDR` | `:8080` | Control plane listen address (API + Admin UI + SSH proxy) |
 | `SSH_PROXY_PORT` | `2222` | SSH proxy port |
 
-### cloud-claude Config
+### purebox Config
 
-`~/.cloud-claude/config.yaml`:
+`~/.purebox/config.yaml`:
 
 ```yaml
 gateway: https://gw.example.com
@@ -96,10 +96,10 @@ hot_sync_max_file_mb: 50
 
 Environment variables:
 
-- `CLOUD_CLAUDE_GATEWAY` — same as `gateway`
-- `CLOUD_CLAUDE_SHORT_ID` — same as `short_id`
-- `CLOUD_CLAUDE_PASSWORD` — login password
-- `CLOUD_CLAUDE_NO_PROMOTION=1` — disable cold-file promotion
+- `PUREBOX_GATEWAY` — same as `gateway`
+- `PUREBOX_SHORT_ID` — same as `short_id`
+- `PUREBOX_PASSWORD` — login password
+- `PUREBOX_NO_PROMOTION=1` — disable cold-file promotion
 
 ## Proxy Protocols
 

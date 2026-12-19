@@ -17,15 +17,15 @@
 | disk | 磁盘空间，inode 使用率 |
 
 ```bash
-cloud-claude doctor                  # 五项全检
-cloud-claude doctor network          # 仅检查网络
-cloud-claude doctor mount --fix      # 检查挂载并自动修复
+purebox doctor                  # 五项全检
+purebox doctor network          # 仅检查网络
+purebox doctor mount --fix      # 检查挂载并自动修复
 ```
 
 ### env check — 远端环境检查
 
 ```bash
-cloud-claude env check
+purebox env check
 ```
 
 输出远端容器的时区、语言环境、出口 IP、FUSE 状态、工具链版本等信息。
@@ -33,7 +33,7 @@ cloud-claude env check
 ### explain — 错误码解释
 
 ```bash
-cloud-claude explain MOUNT_SSHFS_DISCONNECTED
+purebox explain MOUNT_SSHFS_DISCONNECTED
 ```
 
 输出该错误码的含义、可能原因和修复建议。
@@ -75,9 +75,9 @@ cloud-claude explain MOUNT_SSHFS_DISCONNECTED
 | `CONTROL_PLANE_ADDR` | `:8080` | 控制面监听地址（API + 管理后台 + SSH 代理） |
 | `SSH_PROXY_PORT` | `2222` | SSH 代理端口 |
 
-### cloud-claude 配置
+### purebox 配置
 
-`~/.cloud-claude/config.yaml`：
+`~/.purebox/config.yaml`：
 
 ```yaml
 gateway: https://gw.example.com
@@ -96,10 +96,10 @@ hot_sync_max_file_mb: 50
 
 环境变量：
 
-- `CLOUD_CLAUDE_GATEWAY` — 同 `gateway`
-- `CLOUD_CLAUDE_SHORT_ID` — 同 `short_id`
-- `CLOUD_CLAUDE_PASSWORD` — 登录密码
-- `CLOUD_CLAUDE_NO_PROMOTION=1` — 禁用冷文件晋升
+- `PUREBOX_GATEWAY` — 同 `gateway`
+- `PUREBOX_SHORT_ID` — 同 `short_id`
+- `PUREBOX_PASSWORD` — 登录密码
+- `PUREBOX_NO_PROMOTION=1` — 禁用冷文件晋升
 
 ## 代理协议
 

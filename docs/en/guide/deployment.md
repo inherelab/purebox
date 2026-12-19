@@ -37,7 +37,7 @@ No repository clone is required. Run the one-line installer on the host:
 curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | bash
 ```
 
-The installer downloads `docker-compose.yml` and `setup-env.sh` to `~/.purebox` (`PUREBOX_HOME` overrides the directory), generates all passwords and secrets interactively, pulls the prebuilt images and starts the services. It uses the latest Release by default; to install a specific version:
+The installer downloads `docker-compose.yml` and `setup-env.sh` to `~/.purebox-server` (`PUREBOX_HOME` overrides the directory), generates all passwords and secrets interactively, pulls the prebuilt images and starts the services. It uses the latest Release by default; to install a specific version:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scripts/install.sh | PUREBOX_REF=v4.2.22 bash
@@ -46,7 +46,7 @@ curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scrip
 From then on manage the services from the install directory:
 
 ```bash
-cd ~/.purebox
+cd ~/.purebox-server
 docker compose pull
 docker compose up -d
 ```

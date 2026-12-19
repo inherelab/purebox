@@ -235,11 +235,11 @@ type CLIErrorCase struct {
 // 中的 ExitCode 字段一致；helpers_test.go 中通过 import 该包做交叉断言，
 // 任一漂移立即编译期 / 测试期失败。
 //
-// 与 ROADMAP §Phase 46 §Details 5 描述的差异：ROADMAP 写「真实 cloud-claude
-// binary」，但 grep `cmd/cloud-claude/main.go` 实际定义的常量是
+// 与 ROADMAP §Phase 46 §Details 5 描述的差异：ROADMAP 写「真实 purebox
+// binary」，但 grep `cmd/purebox/main.go` 实际定义的常量是
 // exitAuthFailed=1 / exitNetworkError=2 等，不含 10-13；错误码 10-13 由
 // `deploy/bootstrap/cloud-bootstrap.sh` 在 `case "$error_code"` 分支映射，
-// 走的是 curl bootstrap 入口而非 cloud-claude binary。本表以源码为准。
+// 走的是 curl bootstrap 入口而非 purebox binary。本表以源码为准。
 var BootstrapExitCodeContract = map[string]int{
 	"auth_invalid":     10,
 	"account_disabled": 11,

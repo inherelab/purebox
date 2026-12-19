@@ -10,7 +10,7 @@ import (
 )
 
 // 容器内白名单文件存放目录。sing-box rule_set 引用此路径。
-const bypassContainerDir = "/etc/cloud-claude/bypass"
+const bypassContainerDir = "/etc/purebox/bypass"
 
 // 测试注入点：默认绑定真实 docker exec 实现，单测替换为 fake 闭包。
 var (

@@ -105,7 +105,7 @@ curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/deploy/scrip
 
 The installer will:
 
-- Download `docker-compose.yml` and the environment setup script for the latest Release to `~/.purebox` (override with `PUREBOX_HOME=/opt/purebox`)
+- Download `docker-compose.yml` and the environment setup script for the latest Release to `~/.purebox-server` (override with `PUREBOX_HOME=/opt/purebox`)
 - Generate the admin password and JWT secret interactively (the password is shown once, save it immediately)
 - Pull `ghcr.io/inherelab/purebox` images and start the services
 
@@ -137,7 +137,7 @@ First-time setup: log into the admin dashboard → add egress IPs → create use
 Run the one-line installer above; no repository clone is needed. The generated `docker-compose.yml` and `.env` in the install directory also handle upgrades:
 
 ```bash
-cd ~/.purebox
+cd ~/.purebox-server
 docker compose pull && docker compose up -d
 ```
 
