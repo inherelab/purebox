@@ -148,13 +148,13 @@ jobs:
         run: |
           VERSION="${{ needs.create-release.outputs.version }}"
           LDFLAGS="-s -w -X main.Version=${VERSION}"
-          BINARY="cloud-claude-${{ matrix.goos }}-${{ matrix.goarch }}"
+          BINARY="purebox-${{ matrix.goos }}-${{ matrix.goarch }}"
           go build -ldflags "${LDFLAGS}" -trimpath -o "${BINARY}" ./cmd/cloud-claude
 
       - name: Compress binary
         run: |
-          BINARY="cloud-claude-${{ matrix.goos }}-${{ matrix.goarch }}"
-          ARCHIVE="cloud-claude-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz"
+          BINARY="purebox-${{ matrix.goos }}-${{ matrix.goarch }}"
+          ARCHIVE="${BINARY}.tar.gz"
           tar czf "${ARCHIVE}" "${BINARY}"
           sha256sum "${ARCHIVE}" > "${ARCHIVE}.sha256"
 
@@ -162,7 +162,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ARCHIVE="cloud-claude-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz"
+          ARCHIVE="purebox-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz"
           gh release upload "${{ github.ref_name }}" "${ARCHIVE}" "${ARCHIVE}.sha256" --clobber
 
   publish-images:

@@ -7,6 +7,7 @@ set -euo pipefail
 REPO="inherelab/purebox"
 INSTALL_DIR="${INSTALL_DIR:-/usr/local/bin}"
 BINARY="cloud-claude"
+ARTIFACT="purebox"
 
 info()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 warn()  { printf '\033[1;33m警告:\033[0m %s\n' "$*"; }
@@ -44,7 +45,8 @@ main() {
 
   platform="$(detect_platform)"
   version="${1:-$(get_latest_version)}"
-  archive="${BINARY}-${platform}.tar.gz"
+  archive="${ARTIFACT}-${platform}.tar.gz"
+  binary="${ARTIFACT}-${platform}"
   url="https://github.com/${REPO}/releases/download/${version}/${archive}"
   tmp="$(mktemp -d)"
   trap 'rm -rf "${tmp}"' EXIT
@@ -62,13 +64,13 @@ main() {
   fi
 
   tar xzf "${tmp}/${archive}" -C "${tmp}"
-  chmod +x "${tmp}/${BINARY}-${platform}"
+  chmod +x "${tmp}/${binary}"
 
   info "安装到 ${INSTALL_DIR}/${BINARY}..."
   if [ -w "${INSTALL_DIR}" ]; then
-    mv "${tmp}/${BINARY}-${platform}" "${INSTALL_DIR}/${BINARY}"
+    mv "${tmp}/${binary}" "${INSTALL_DIR}/${BINARY}"
   else
-    sudo mv "${tmp}/${BINARY}-${platform}" "${INSTALL_DIR}/${BINARY}"
+    sudo mv "${tmp}/${binary}" "${INSTALL_DIR}/${BINARY}"
   fi
 
   if command -v "${BINARY}" &>/dev/null; then
