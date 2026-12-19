@@ -139,6 +139,60 @@ function CopyValue({
   );
 }
 
+function buildAllCredentialsText(credentials: CreateHostSSHCredentials): string {
+  const lines = [
+    `用户名：${credentials.username}`,
+  ];
+  if (credentials.user_short_id) {
+    lines.push(`用户短 ID：${credentials.user_short_id}`);
+  }
+  if (credentials.host_short_id) {
+    lines.push(`主机短 ID：${credentials.host_short_id}`);
+  }
+  lines.push(
+    `SSH 密码：${credentials.entry_password}`,
+    `一键连接命令：${credentials.curl_command}`,
+    `SSH 命令：${credentials.ssh_command}`,
+  );
+  return lines.join("\n");
+}
+
+function CopyAllCredentials({
+  credentials,
+}: {
+  credentials: CreateHostSSHCredentials;
+}) {
+  const [copied, setCopied] = useState(false);
+
+  async function copyAll() {
+    try {
+      await navigator.clipboard.writeText(buildAllCredentialsText(credentials));
+      setCopied(true);
+      toast.success("已复制全部凭据信息");
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error("复制失败，请手动选择复制");
+    }
+  }
+
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      size="sm"
+      className="h-8 shrink-0 gap-1.5"
+      onClick={copyAll}
+    >
+      {copied ? (
+        <Check className="h-3.5 w-3.5 text-green-500" />
+      ) : (
+        <Copy className="h-3.5 w-3.5" />
+      )}
+      {copied ? "已复制全部" : "一键复制全部"}
+    </Button>
+  );
+}
+
 function formatResourceMemory(memMB: number | null): string {
   if (memMB == null) return "默认 (4 GB)";
   if (memMB % 1024 === 0) return `${memMB / 1024} GB`;
@@ -495,11 +549,14 @@ export function CreateHostDialog({
 
             {taskStatus === "succeeded" && sshCredentials && (
               <div className="space-y-3 rounded-md border bg-muted/20 p-4">
-                <div>
-                  <p className="text-sm font-medium">SSH 接入凭据（请保存）</p>
-                  <p className="text-xs text-muted-foreground">
-                    SSH 密码来自用户级凭据；丢失后到用户详情页重新生成 SSH 凭据。
-                  </p>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-medium">SSH 接入凭据（请保存）</p>
+                    <p className="text-xs text-muted-foreground">
+                      SSH 密码来自用户级凭据；丢失后到用户详情页重新生成 SSH 凭据。
+                    </p>
+                  </div>
+                  <CopyAllCredentials credentials={sshCredentials} />
                 </div>
                 <CopyValue label="用户名" value={sshCredentials.username} />
                 {sshCredentials.user_short_id && (
