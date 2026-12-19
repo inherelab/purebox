@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Cloud Claude CLI installer
+# Purebox CLI installer
 # Usage: curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/scripts/install.sh | bash
 
 REPO="inherelab/purebox"
@@ -41,19 +41,25 @@ get_latest_version() {
 }
 
 main() {
-  local platform version archive url tmp
+  local platform version artifact archive url tmp
 
   platform="$(detect_platform)"
   version="${1:-$(get_latest_version)}"
-  archive="${ARTIFACT}-${platform}.tar.gz"
-  binary="${ARTIFACT}-${platform}"
+  artifact="${ARTIFACT}-${platform}"
+  archive="${artifact}.tar.gz"
   url="https://github.com/${REPO}/releases/download/${version}/${archive}"
   tmp="$(mktemp -d)"
   trap 'rm -rf "${tmp}"' EXIT
 
   info "下载 ${BINARY} ${version} (${platform})..."
-  curl -fsSL -o "${tmp}/${archive}" "${url}" \
-    || error "下载失败: ${url}"
+  if ! curl -fsSL -o "${tmp}/${archive}" "${url}"; then
+    # 兼容使用旧资源名 cloud-claude-* 的发布
+    artifact="cloud-claude-${platform}"
+    archive="${artifact}.tar.gz"
+    url="https://github.com/${REPO}/releases/download/${version}/${archive}"
+    curl -fsSL -o "${tmp}/${archive}" "${url}" \
+      || error "下载失败: ${url}"
+  fi
 
   info "校验完整性..."
   local sha_url="${url}.sha256"
@@ -64,13 +70,13 @@ main() {
   fi
 
   tar xzf "${tmp}/${archive}" -C "${tmp}"
-  chmod +x "${tmp}/${binary}"
+  chmod +x "${tmp}/${artifact}"
 
   info "安装到 ${INSTALL_DIR}/${BINARY}..."
   if [ -w "${INSTALL_DIR}" ]; then
-    mv "${tmp}/${binary}" "${INSTALL_DIR}/${BINARY}"
+    mv "${tmp}/${artifact}" "${INSTALL_DIR}/${BINARY}"
   else
-    sudo mv "${tmp}/${binary}" "${INSTALL_DIR}/${BINARY}"
+    sudo mv "${tmp}/${artifact}" "${INSTALL_DIR}/${BINARY}"
   fi
 
   if command -v "${BINARY}" &>/dev/null; then
