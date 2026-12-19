@@ -7,8 +7,8 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude"
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude/errcodes"
+	"github.com/inherelab/purebox/internal/cloudclaude"
+	"github.com/inherelab/purebox/internal/cloudclaude/errcodes"
 )
 
 // loadConfig 包级 var 注入点（auth_test.go mock 无配置场景）。

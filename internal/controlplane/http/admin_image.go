@@ -6,8 +6,8 @@ import (
 	nethttp "net/http"
 	"time"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/broadcast"
-	"github.com/zanel1u/cloud-cli-proxy/internal/runtime"
+	"github.com/inherelab/purebox/internal/broadcast"
+	"github.com/inherelab/purebox/internal/runtime"
 )
 
 // ImageCacheManager 定义镜像缓存管理器的接口。

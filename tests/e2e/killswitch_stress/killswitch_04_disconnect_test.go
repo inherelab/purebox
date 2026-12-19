@@ -24,7 +24,7 @@ import (
 	"testing"
 	"time"
 
-	e2e "github.com/zanel1u/cloud-cli-proxy/tests/e2e"
+	e2e "github.com/inherelab/purebox/tests/e2e"
 )
 
 func TestKillSwitch_04_NetworkDisconnect(t *testing.T) {

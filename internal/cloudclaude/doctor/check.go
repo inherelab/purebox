@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude/errcodes"
+	"github.com/inherelab/purebox/internal/cloudclaude/errcodes"
 )
 
 // Check 是单项检查结果（RESEARCH §5.1 JSON tag 严格对齐）。

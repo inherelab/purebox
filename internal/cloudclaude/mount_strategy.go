@@ -14,7 +14,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude/errcodes"
+	"github.com/inherelab/purebox/internal/cloudclaude/errcodes"
 )
 
 // Mode 是 cloud-claude --mount-mode flag 的四档枚举（CONTEXT D-14）。

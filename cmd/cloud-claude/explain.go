@@ -11,7 +11,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude/errcodes"
+	"github.com/inherelab/purebox/internal/cloudclaude/errcodes"
 )
 
 func newExplainCmd() *cobra.Command {

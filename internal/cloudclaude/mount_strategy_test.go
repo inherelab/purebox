@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude/errcodes"
+	"github.com/inherelab/purebox/internal/cloudclaude/errcodes"
 )
 
 // fakeHotSyncErr / fakeMergeErr 模拟生产路径的 codedError sentinel。

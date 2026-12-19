@@ -12,10 +12,10 @@ import (
 
 	"database/sql"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/agentapi"
-	"github.com/zanel1u/cloud-cli-proxy/internal/broadcast"
-	"github.com/zanel1u/cloud-cli-proxy/internal/containerregistry"
-	"github.com/zanel1u/cloud-cli-proxy/internal/store/repository"
+	"github.com/inherelab/purebox/internal/agentapi"
+	"github.com/inherelab/purebox/internal/broadcast"
+	"github.com/inherelab/purebox/internal/containerregistry"
+	"github.com/inherelab/purebox/internal/store/repository"
 )
 
 func expandBindMountSource(src string) string {

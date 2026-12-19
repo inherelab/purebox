@@ -15,7 +15,7 @@ import (
 	"database/sql"
 
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/zanel1u/cloud-cli-proxy/internal/store/repository"
+	"github.com/inherelab/purebox/internal/store/repository"
 )
 
 func TestInspectContainerVNCParsesStatusJSON(t *testing.T) {

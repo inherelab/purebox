@@ -21,7 +21,7 @@ import (
 	"database/sql"
 	"golang.org/x/net/proxy"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/containerregistry"
+	"github.com/inherelab/purebox/internal/containerregistry"
 )
 
 // probeImageRef 固定 sing-box 版本（v1.13.3），避免 latest 版本配置格式不兼容导致探针失败。

@@ -16,7 +16,7 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/crypto/ssh"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude"
+	"github.com/inherelab/purebox/internal/cloudclaude"
 )
 
 func newSessionsCmd() *cobra.Command {

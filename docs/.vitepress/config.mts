@@ -4,11 +4,11 @@ export default defineConfig({
   title: 'Cloud CLI Proxy',
   description: '一条命令获取预装 Claude Code 的云主机，所有流量走指定出口 IP，零泄漏',
 
-  base: '/cloud-cli-proxy/',
+  base: '/purebox/',
 
   head: [
     ['meta', { name: 'keywords', content: 'cloud cli proxy, ssh, docker, sing-box, claude code, egress ip, proxy, containerized' }],
-    ['link', { rel: 'icon', href: '/cloud-cli-proxy/logo.svg', type: 'image/svg+xml' }],
+    ['link', { rel: 'icon', href: '/purebox/logo.svg', type: 'image/svg+xml' }],
   ],
 
   locales: {
@@ -94,7 +94,7 @@ export default defineConfig({
   themeConfig: {
     logo: '/logo.svg',
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/ZaneL1u/cloud-cli-proxy' },
+      { icon: 'github', link: 'https://github.com/inherelab/purebox' },
     ],
     search: {
       provider: 'local',

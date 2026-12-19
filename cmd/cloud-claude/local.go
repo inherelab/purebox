@@ -6,8 +6,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/local"
-	"github.com/zanel1u/cloud-cli-proxy/internal/runtime"
+	"github.com/inherelab/purebox/internal/local"
+	"github.com/inherelab/purebox/internal/runtime"
 )
 
 func newLocalCmd() *cobra.Command {

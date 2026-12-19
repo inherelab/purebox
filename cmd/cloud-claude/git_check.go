@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os/exec"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude/errcodes"
+	"github.com/inherelab/purebox/internal/cloudclaude/errcodes"
 )
 
 // requireGitRepo 在 cwd 执行 git rev-parse --show-toplevel：

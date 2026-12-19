@@ -37,7 +37,7 @@ import (
 	"golang.org/x/crypto/ssh"
 	"golang.org/x/term"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude/errcodes"
+	"github.com/inherelab/purebox/internal/cloudclaude/errcodes"
 )
 
 // SessionConfig 由 cmd 层构造、ConnectAndRunClaudeV3 透传给 runClaudeWithSession。

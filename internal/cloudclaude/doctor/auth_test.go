@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude"
+	"github.com/inherelab/purebox/internal/cloudclaude"
 )
 
 func TestCheckConfigPresent_Fail(t *testing.T) {

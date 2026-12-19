@@ -11,7 +11,7 @@
 ### 1. 克隆仓库
 
 ```bash
-git clone https://github.com/ZaneL1u/cloud-cli-proxy.git
+git clone https://github.com/inherelab/purebox.git
 cd cloud-cli-proxy
 ```
 
@@ -199,20 +199,13 @@ curl -sSf http://YOUR_HOST:8080/v1/bootstrap/script | bash
 
 #### 安装
 
-**Homebrew（macOS / Linux）：**
-
-```bash
-brew tap ZaneL1u/tap
-brew install cloud-claude
-```
-
 **一行脚本：**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ZaneL1u/cloud-cli-proxy/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/scripts/install.sh | bash
 ```
 
-也可从 [Releases](https://github.com/ZaneL1u/cloud-cli-proxy/releases) 下载或 `go build ./cmd/cloud-claude`。
+也可从 [Releases](https://github.com/inherelab/purebox/releases) 下载或 `go build ./cmd/cloud-claude`。
 
 #### 首次配置
 
@@ -327,7 +320,7 @@ SSH 断开后重新执行同一条 `curl` 命令即可恢复，容器不会因�
 ### 2. 搭建环境
 
 ```bash
-git clone https://github.com/ZaneL1u/cloud-cli-proxy.git
+git clone https://github.com/inherelab/purebox.git
 cd cloud-cli-proxy
 
 make setup    # 安装前端依赖，生成 .env

@@ -11,7 +11,7 @@
 [![Release](https://img.shields.io/github/v/release/inherelab/purebox)](https://github.com/inherelab/purebox/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[English](README.en.md) | [文档](https://zanel1u.github.io/cloud-cli-proxy/)
+[English](README.en.md) | [文档](https://inherelab.github.io/purebox/)
 
 </div>
 
@@ -188,7 +188,7 @@ make test     # 运行测试
 
 ## 文档
 
-完整文档见 [GitHub Pages](https://zanel1u.github.io/cloud-cli-proxy/)：快速开始、部署指南、配置参考、架构说明、API 参考、故障排查。
+完整文档见 [GitHub Pages](https://inherelab.github.io/purebox/)：快速开始、部署指南、配置参考、架构说明、API 参考、故障排查。
 
 ---
 

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/agentapi"
+	"github.com/inherelab/purebox/internal/agentapi"
 )
 
 func TestWorkerExecute_PanicRecovered(t *testing.T) {

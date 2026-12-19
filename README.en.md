@@ -11,7 +11,7 @@
 [![Release](https://img.shields.io/github/v/release/inherelab/purebox)](https://github.com/inherelab/purebox/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[中文](README.md) | [Docs](https://zanel1u.github.io/cloud-cli-proxy/en/)
+[中文](README.md) | [Docs](https://inherelab.github.io/purebox/en/)
 
 </div>
 
@@ -189,7 +189,7 @@ See `make help` for all commands.
 
 ## Documentation
 
-Full docs on [GitHub Pages](https://zanel1u.github.io/cloud-cli-proxy/en/): quick start, deployment, configuration, architecture, API reference, troubleshooting.
+Full docs on [GitHub Pages](https://inherelab.github.io/purebox/en/): quick start, deployment, configuration, architecture, API reference, troubleshooting.
 
 ---
 

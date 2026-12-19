@@ -2,9 +2,9 @@
 set -euo pipefail
 
 # Cloud Claude CLI installer
-# Usage: curl -fsSL https://raw.githubusercontent.com/ZaneL1u/cloud-cli-proxy/main/scripts/install.sh | bash
+# Usage: curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/scripts/install.sh | bash
 
-REPO="ZaneL1u/cloud-cli-proxy"
+REPO="inherelab/purebox"
 INSTALL_DIR="${INSTALL_DIR:-/usr/local/bin}"
 BINARY="cloud-claude"
 

@@ -202,8 +202,8 @@ nft add rule inet filter input tcp dport 2222 accept
 
 | 镜像 | 地址 |
 |------|------|
-| control-plane | `ghcr.io/zanel1u/cloud-cli-proxy/control-plane` |
-| managed-user | `ghcr.io/zanel1u/cloud-cli-proxy/managed-user` |
+| control-plane | `ghcr.io/inherelab/purebox/control-plane` |
+| managed-user | `ghcr.io/inherelab/purebox/managed-user` |
 
 标签规则：
 

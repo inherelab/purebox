@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/containerregistry"
+	"github.com/inherelab/purebox/internal/containerregistry"
 )
 
 const (

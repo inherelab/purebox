@@ -8,7 +8,7 @@ import (
 	"os"
 	"runtime"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude/errcodes"
+	"github.com/inherelab/purebox/internal/cloudclaude/errcodes"
 )
 
 // configurePlatformSpecific 在 !linux && !darwin 平台为空操作。

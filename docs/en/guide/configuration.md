@@ -202,8 +202,8 @@ All images are built via GitHub Actions for `linux/amd64` and `linux/arm64`.
 
 | Image | Registry |
 |-------|----------|
-| control-plane | `ghcr.io/zanel1u/cloud-cli-proxy/control-plane` |
-| managed-user | `ghcr.io/zanel1u/cloud-cli-proxy/managed-user` |
+| control-plane | `ghcr.io/inherelab/purebox/control-plane` |
+| managed-user | `ghcr.io/inherelab/purebox/managed-user` |
 
 Tag convention:
 

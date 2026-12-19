@@ -15,17 +15,17 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/agentapi"
-	"github.com/zanel1u/cloud-cli-proxy/internal/broadcast"
-	cphttp "github.com/zanel1u/cloud-cli-proxy/internal/controlplane/http"
-	"github.com/zanel1u/cloud-cli-proxy/internal/controlplane/scheduler"
-	"github.com/zanel1u/cloud-cli-proxy/internal/network"
-	"github.com/zanel1u/cloud-cli-proxy/internal/runtime"
-	runtimetasks "github.com/zanel1u/cloud-cli-proxy/internal/runtime/tasks"
-	"github.com/zanel1u/cloud-cli-proxy/internal/sshproxy"
-	"github.com/zanel1u/cloud-cli-proxy/internal/store/migrator"
-	"github.com/zanel1u/cloud-cli-proxy/internal/store/migrations"
-	"github.com/zanel1u/cloud-cli-proxy/internal/store/repository"
+	"github.com/inherelab/purebox/internal/agentapi"
+	"github.com/inherelab/purebox/internal/broadcast"
+	cphttp "github.com/inherelab/purebox/internal/controlplane/http"
+	"github.com/inherelab/purebox/internal/controlplane/scheduler"
+	"github.com/inherelab/purebox/internal/network"
+	"github.com/inherelab/purebox/internal/runtime"
+	runtimetasks "github.com/inherelab/purebox/internal/runtime/tasks"
+	"github.com/inherelab/purebox/internal/sshproxy"
+	"github.com/inherelab/purebox/internal/store/migrator"
+	"github.com/inherelab/purebox/internal/store/migrations"
+	"github.com/inherelab/purebox/internal/store/repository"
 )
 
 type Config struct {

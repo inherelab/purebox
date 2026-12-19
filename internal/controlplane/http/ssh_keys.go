@@ -19,8 +19,8 @@ import (
 	"database/sql"
 	"golang.org/x/crypto/ssh"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/controlplane/credgen"
-	"github.com/zanel1u/cloud-cli-proxy/internal/store/repository"
+	"github.com/inherelab/purebox/internal/controlplane/credgen"
+	"github.com/inherelab/purebox/internal/store/repository"
 )
 
 type SSHKeyStore interface {

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude/errcodes"
+	"github.com/inherelab/purebox/internal/cloudclaude/errcodes"
 )
 
 // branchRunner 是 mount_test 专用的 RemoteRunner — 按 script 关键字返回不同 stdout。

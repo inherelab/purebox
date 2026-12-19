@@ -16,6 +16,6 @@ import (
 // 同样在此追加 IgnoreTopFunction。
 func TestMain(m *testing.M) {
 	goleak.VerifyTestMain(m,
-		goleak.IgnoreTopFunction("github.com/zanel1u/cloud-cli-proxy/internal/broadcast.(*Hub).cleanupLoop"),
+		goleak.IgnoreTopFunction("github.com/inherelab/purebox/internal/broadcast.(*Hub).cleanupLoop"),
 	)
 }

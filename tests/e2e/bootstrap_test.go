@@ -23,7 +23,7 @@ import (
 
 	"github.com/stretchr/testify/suite"
 
-	"github.com/zanel1u/cloud-cli-proxy/tests/e2e/harness"
+	"github.com/inherelab/purebox/tests/e2e/harness"
 )
 
 // BootstrapGoldenPathSuite 承载 MVS-01 用例。

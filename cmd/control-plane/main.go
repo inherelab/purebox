@@ -9,8 +9,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/controlplane/app"
-	cphttp "github.com/zanel1u/cloud-cli-proxy/internal/controlplane/http"
+	"github.com/inherelab/purebox/internal/controlplane/app"
+	cphttp "github.com/inherelab/purebox/internal/controlplane/http"
 )
 
 func main() {

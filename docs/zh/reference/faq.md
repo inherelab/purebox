@@ -84,7 +84,7 @@ bootstrap 脚本提示"认证失败"。
 1. 准备新宿主机，满足前置条件
 2. 部署服务：
    ```bash
-   git clone https://github.com/ZaneL1u/cloud-cli-proxy.git /opt/cloud-cli-proxy
+   git clone https://github.com/inherelab/purebox.git /opt/cloud-cli-proxy
    cd /opt/cloud-cli-proxy
    sudo bash deploy/scripts/deploy.sh
    ```

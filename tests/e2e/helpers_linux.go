@@ -34,7 +34,7 @@ import (
 	_ "modernc.org/sqlite"
 	"github.com/testcontainers/testcontainers-go"
 
-	"github.com/zanel1u/cloud-cli-proxy/tests/e2e/harness"
+	"github.com/inherelab/purebox/tests/e2e/harness"
 )
 
 // GoldenPath 封装 Phase 46 MVS 所需的完整 e2e 拓扑：

@@ -14,8 +14,8 @@ import (
 	"os/exec"
 	"strings"
 
-	e2e "github.com/zanel1u/cloud-cli-proxy/tests/e2e"
-	"github.com/zanel1u/cloud-cli-proxy/tests/e2e/harness"
+	e2e "github.com/inherelab/purebox/tests/e2e"
+	"github.com/inherelab/purebox/tests/e2e/harness"
 )
 
 // workerInspectName 反推 worker/user 容器名。

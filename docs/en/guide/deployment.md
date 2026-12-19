@@ -32,7 +32,7 @@ Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) with W
 ## 2. Start
 
 ```bash
-git clone https://github.com/ZaneL1u/cloud-cli-proxy.git
+git clone https://github.com/inherelab/purebox.git
 cd cloud-cli-proxy
 
 bash deploy/scripts/setup-env.sh

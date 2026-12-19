@@ -12,8 +12,8 @@ import (
 	"database/sql"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/runtime"
-	"github.com/zanel1u/cloud-cli-proxy/internal/store/repository"
+	"github.com/inherelab/purebox/internal/runtime"
+	"github.com/inherelab/purebox/internal/store/repository"
 )
 
 type EntryStore interface {

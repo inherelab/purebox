@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/store/migrations"
-	"github.com/zanel1u/cloud-cli-proxy/internal/store/migrator"
+	"github.com/inherelab/purebox/internal/store/migrations"
+	"github.com/inherelab/purebox/internal/store/migrator"
 
 	_ "modernc.org/sqlite"
 )

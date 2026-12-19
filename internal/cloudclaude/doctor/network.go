@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude/errcodes"
+	"github.com/inherelab/purebox/internal/cloudclaude/errcodes"
 )
 
 // lookupHost / httpGet 是包级 var，便于 network_test.go 注入 mock。

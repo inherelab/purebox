@@ -21,9 +21,9 @@ import (
 	"testing"
 	"time"
 
-	e2e "github.com/zanel1u/cloud-cli-proxy/tests/e2e"
+	e2e "github.com/inherelab/purebox/tests/e2e"
 
-	"github.com/zanel1u/cloud-cli-proxy/tests/e2e/harness"
+	"github.com/inherelab/purebox/tests/e2e/harness"
 )
 
 func TestKillSwitch_03_NetemDelay(t *testing.T) {

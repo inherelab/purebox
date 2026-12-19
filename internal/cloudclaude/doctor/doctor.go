@@ -15,7 +15,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude"
+	"github.com/inherelab/purebox/internal/cloudclaude"
 )
 
 // Status 对标 CONTEXT D-15 JSON schema 字面量 "pass"|"warn"|"fail"|"skip"。

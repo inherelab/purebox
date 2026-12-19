@@ -12,7 +12,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude/doctor"
+	"github.com/inherelab/purebox/internal/cloudclaude/doctor"
 )
 
 const (

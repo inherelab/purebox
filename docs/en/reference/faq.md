@@ -84,7 +84,7 @@ When the host is unavailable and you need to restore on a new machine:
 1. Prepare a new host meeting prerequisites
 2. Deploy services:
    ```bash
-   git clone https://github.com/ZaneL1u/cloud-cli-proxy.git /opt/cloud-cli-proxy
+   git clone https://github.com/inherelab/purebox.git /opt/cloud-cli-proxy
    cd /opt/cloud-cli-proxy
    sudo bash deploy/scripts/deploy.sh
    ```

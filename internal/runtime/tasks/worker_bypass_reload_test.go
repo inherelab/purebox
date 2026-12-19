@@ -11,8 +11,8 @@ import (
 
 	"database/sql"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/agentapi"
-	"github.com/zanel1u/cloud-cli-proxy/internal/store/repository"
+	"github.com/inherelab/purebox/internal/agentapi"
+	"github.com/inherelab/purebox/internal/store/repository"
 )
 
 // bypassReloadFakeRepo 是 worker_bypass_reload 系列测试专用的 WorkerRepo 实现。

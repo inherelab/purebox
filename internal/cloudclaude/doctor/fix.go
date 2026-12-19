@@ -20,8 +20,8 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude"
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude/errcodes"
+	"github.com/inherelab/purebox/internal/cloudclaude"
+	"github.com/inherelab/purebox/internal/cloudclaude/errcodes"
 )
 
 // Fixer 是一个错误码的修复函数；返回 FixApplied/FixFailed 列表（追加到 Check）。

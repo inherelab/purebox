@@ -9,8 +9,8 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude"
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude/errcodes"
+	"github.com/inherelab/purebox/internal/cloudclaude"
+	"github.com/inherelab/purebox/internal/cloudclaude/errcodes"
 )
 
 // 包级 var mock 注入点。

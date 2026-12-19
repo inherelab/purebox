@@ -28,7 +28,7 @@ v3.0 相对 v2.0 的核心变动集中在「文件映射 / 会话可靠性 / 持
 |------|------|-----------|----------|
 | 控制面 | 任意 v2 镜像 | `cloud-cli-proxy:v3.0.0` 起 | `docker compose ps control-plane` |
 | Worker / Host-agent | 任意 v2 镜像 | `cloud-cli-proxy:v3.0.0` 起 | `docker compose ps worker host-agent` |
-| 受管容器镜像 | v2 `managed-user` | `ghcr.io/zanel1u/cloud-cli-proxy/managed-user:latest`（含 `image_version: v3.0.0`） | `awk -F': ' '$1=="image_version"{print $2}' deploy/docker/managed-user/image.lock` |
+| 受管容器镜像 | v2 `managed-user` | `ghcr.io/inherelab/purebox/managed-user:latest`（含 `image_version: v3.0.0`） | `awk -F': ' '$1=="image_version"{print $2}' deploy/docker/managed-user/image.lock` |
 | CLI 客户端 | v2.0 | v3.0.x | `cloud-claude --version` |
 | 数据库迁移 | 截止 0013 | 至少 0014 (`claude_account_persistent_volume`) | `psql ... -tAc "SELECT max(version) FROM schema_migrations"` |
 | 宿主机 AppArmor（仅 Ubuntu ≥ 25.04） | 无要求 | 写入 `capability dac_override,` override，详见 `v3-apparmor-deployment.md` | `bash deploy/scripts/host-preflight.sh` |
@@ -105,8 +105,8 @@ docker compose up -d
 受管 `managed-user` 镜像通过 `deploy/docker/managed-user/image.lock` 锁定。v3.0 字面量：
 
 ```
-image_name: ghcr.io/zanel1u/cloud-cli-proxy/managed-user:latest
-local_dev_image_name: ghcr.io/zanel1u/cloud-cli-proxy/managed-user:latest
+image_name: ghcr.io/inherelab/purebox/managed-user:latest
+local_dev_image_name: ghcr.io/inherelab/purebox/managed-user:latest
 base_image: ubuntu:24.04
 image_version: v3.0.0
 mergerfs_version: 2.41.1
@@ -117,7 +117,7 @@ supports_mergerfs: true
 升级动作：
 
 ```bash
-docker pull ghcr.io/zanel1u/cloud-cli-proxy/managed-user:latest
+docker pull ghcr.io/inherelab/purebox/managed-user:latest
 
 # 触发已运行容器重建（按 host_id 滚动）
 curl -fsS -X POST \
@@ -137,7 +137,7 @@ docker exec <container> cat /etc/cloud-claude/image.version
 ## 5. CLI 客户端升级
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ZaneL1u/cloud-cli-proxy/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/scripts/install.sh | bash
 cloud-claude --version
 # 期望: v3.0.x
 ```

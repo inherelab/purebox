@@ -11,7 +11,7 @@
 ### 1. Clone
 
 ```bash
-git clone https://github.com/ZaneL1u/cloud-cli-proxy.git
+git clone https://github.com/inherelab/purebox.git
 cd cloud-cli-proxy
 ```
 
@@ -199,20 +199,13 @@ After installing `cloud-claude` and running `init` with those values, the user r
 
 #### Install
 
-**Homebrew (macOS / Linux):**
-
-```bash
-brew tap ZaneL1u/tap
-brew install cloud-claude
-```
-
 **One-liner:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ZaneL1u/cloud-cli-proxy/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/inherelab/purebox/main/scripts/install.sh | bash
 ```
 
-Also available from [Releases](https://github.com/ZaneL1u/cloud-cli-proxy/releases) or `go build ./cmd/cloud-claude`.
+Also available from [Releases](https://github.com/inherelab/purebox/releases) or `go build ./cmd/cloud-claude`.
 
 #### First-time Setup
 
@@ -327,7 +320,7 @@ For contributing or customizing, set up a local dev environment as follows.
 ### 2. Set Up
 
 ```bash
-git clone https://github.com/ZaneL1u/cloud-cli-proxy.git
+git clone https://github.com/inherelab/purebox.git
 cd cloud-cli-proxy
 
 make setup    # install frontend deps, generate .env

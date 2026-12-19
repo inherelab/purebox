@@ -18,10 +18,10 @@ import (
 
 	"database/sql"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/agentapi"
-	"github.com/zanel1u/cloud-cli-proxy/internal/controlplane/credgen"
-	"github.com/zanel1u/cloud-cli-proxy/internal/runtime"
-	"github.com/zanel1u/cloud-cli-proxy/internal/store/repository"
+	"github.com/inherelab/purebox/internal/agentapi"
+	"github.com/inherelab/purebox/internal/controlplane/credgen"
+	"github.com/inherelab/purebox/internal/runtime"
+	"github.com/inherelab/purebox/internal/store/repository"
 )
 
 func expandHostMountSources(mounts repository.HostMounts) repository.HostMounts {

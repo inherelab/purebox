@@ -5,7 +5,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude"
+	"github.com/inherelab/purebox/internal/cloudclaude"
 )
 
 // newSyncCmd 构造 cloud-claude sync 父命令树。

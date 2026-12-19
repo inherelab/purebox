@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude"
+	"github.com/inherelab/purebox/internal/cloudclaude"
 )
 
 // TestRunDoctor_NoInit_NetworkAuthOnlyLocal — CONTEXT D-06：未 init 时 mount/ssh/disk 仍跑（输出 Skip 即可）。

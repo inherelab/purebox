@@ -9,8 +9,8 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude"
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude/errcodes"
+	"github.com/inherelab/purebox/internal/cloudclaude"
+	"github.com/inherelab/purebox/internal/cloudclaude/errcodes"
 )
 
 var Version = "dev"

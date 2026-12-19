@@ -32,7 +32,7 @@ brew install --cask docker
 ## 2. 启动
 
 ```bash
-git clone https://github.com/ZaneL1u/cloud-cli-proxy.git
+git clone https://github.com/inherelab/purebox.git
 cd cloud-cli-proxy
 
 bash deploy/scripts/setup-env.sh

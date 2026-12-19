@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/cloudclaude"
+	"github.com/inherelab/purebox/internal/cloudclaude"
 )
 
 // 状态符号 + 纯文本 fallback（CONTEXT D-14）。

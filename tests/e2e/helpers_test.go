@@ -22,7 +22,7 @@ import (
 	"testing"
 	"time"
 
-	bootstraperrors "github.com/zanel1u/cloud-cli-proxy/internal/controlplane/http"
+	bootstraperrors "github.com/inherelab/purebox/internal/controlplane/http"
 )
 
 // readLeakFixture 是 Phase 49 LEAK-* 纯函数单测的 fixture 加载入口。

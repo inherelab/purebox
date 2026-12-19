@@ -13,10 +13,10 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/agentapi"
-	"github.com/zanel1u/cloud-cli-proxy/internal/broadcast"
-	"github.com/zanel1u/cloud-cli-proxy/internal/network"
-	runtimetasks "github.com/zanel1u/cloud-cli-proxy/internal/runtime/tasks"
+	"github.com/inherelab/purebox/internal/agentapi"
+	"github.com/inherelab/purebox/internal/broadcast"
+	"github.com/inherelab/purebox/internal/network"
+	runtimetasks "github.com/inherelab/purebox/internal/runtime/tasks"
 )
 
 type Server struct {

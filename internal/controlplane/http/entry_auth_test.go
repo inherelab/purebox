@@ -16,7 +16,7 @@ import (
 	"database/sql"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/zanel1u/cloud-cli-proxy/internal/store/repository"
+	"github.com/inherelab/purebox/internal/store/repository"
 )
 
 // stubEntryStore 覆盖 EntryHandler 的新老依赖：在 Phase 30 Wave 2 需要同时支持
