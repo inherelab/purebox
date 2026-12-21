@@ -165,7 +165,7 @@ info "sshfs slave 模式的 SFTP 数据走 SSH session channel (进程内 pipe)�
 
 TUNNEL_ACTIVE=false
 if command -v nft >/dev/null 2>&1; then
-  if nft list chain inet cloud_cli_proxy forward 2>/dev/null | grep -q "drop"; then
+  if nft list chain inet purebox forward 2>/dev/null | grep -q "drop"; then
     info "全隧道出网: nftables 默认拒绝规则已启用"
     TUNNEL_ACTIVE=true
   else
@@ -204,7 +204,7 @@ echo "=== 阶段 4: 端到端流程验证 ==="
 info "SC-3 要求完整流程: purebox → SSH Proxy → 目录映射 → Claude Code 运行"
 
 CONTROL_PLANE_UP=false
-if systemctl is-active cloud-cli-proxy >/dev/null 2>&1; then
+if systemctl is-active purebox >/dev/null 2>&1; then
   CONTROL_PLANE_UP=true
 elif curl -sf http://localhost:8080/health >/dev/null 2>&1; then
   CONTROL_PLANE_UP=true
@@ -217,7 +217,7 @@ if [[ "$CONTROL_PLANE_UP" == "true" ]]; then
 else
   warn "控制面未运行，跳过端到端验证 (SC-3 需在完整部署后手工执行)"
   info "手工 E2E 验证步骤:"
-  info "  1) 启动控制面: systemctl start cloud-cli-proxy"
+  info "  1) 启动控制面: systemctl start purebox"
   info "  2) purebox connect <host>"
   info "  3) 容器内执行: mountpoint -q /workspace"
   info "  4) 读写文件确认映射正常"

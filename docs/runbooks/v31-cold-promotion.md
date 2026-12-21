@@ -203,7 +203,7 @@ pgrep -f cold-promoter && echo "watcher 存活" || echo "watcher 未运行"
 cat ~/.purebox/last-session.json | jq '{promotion_count, promotion_bytes, promotion_failed_count}'
 
 # 3. 查看 hot 分支中已晋升的文件
-docker exec $(docker ps --filter label=com.cloud-cli-proxy.managed=true -q | head -1) \
+docker exec $(docker ps --filter label=com.purebox.managed=true -q | head -1) \
   ls /tmp/.purebox-mounts/*/hot/ 2>/dev/null
 
 # 4. 查看晋升相关 doctor check

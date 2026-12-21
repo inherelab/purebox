@@ -25,11 +25,11 @@ func TestConnectContainerNetworks_RelocksDNSAfterNetworkConnect(t *testing.T) {
 	t.Cleanup(func() { execInContainer = prevExec })
 
 	w := &Worker{}
-	if err := w.connectContainerNetworks(context.Background(), "cloudproxy-h1"); err != nil {
+	if err := w.connectContainerNetworks(context.Background(), "purebox-h1"); err != nil {
 		t.Fatalf("connectContainerNetworks: %v", err)
 	}
 
-	wantConnectCall := []string{"network", "connect", "test-compose-net", "cloudproxy-h1"}
+	wantConnectCall := []string{"network", "connect", "test-compose-net", "purebox-h1"}
 	foundConnect := false
 	for _, call := range dockerCalls {
 		if reflect.DeepEqual(call, wantConnectCall) {
@@ -65,13 +65,13 @@ func TestConnectContainerNetworks_SyncsSingBoxInterfaceAfterNetworkConnect(t *te
 	t.Cleanup(func() { execInContainer = prevExec })
 
 	w := &Worker{}
-	if err := w.connectContainerNetworks(context.Background(), "cloudproxy-h1"); err != nil {
+	if err := w.connectContainerNetworks(context.Background(), "purebox-h1"); err != nil {
 		t.Fatalf("connectContainerNetworks: %v", err)
 	}
 
 	found := false
 	for _, script := range fc.log {
-		if strings.Contains(script, "cloud-cli-proxy-sync-singbox-interface") {
+		if strings.Contains(script, "purebox-sync-singbox-interface") {
 			found = true
 			break
 		}
@@ -95,7 +95,7 @@ func TestConnectContainerNetworks_ReturnsDNSRelockError(t *testing.T) {
 	t.Cleanup(func() { execInContainer = prevExec })
 
 	w := &Worker{}
-	err := w.connectContainerNetworks(context.Background(), "cloudproxy-h1")
+	err := w.connectContainerNetworks(context.Background(), "purebox-h1")
 	if err == nil {
 		t.Fatal("expected DNS re-lock error, got nil")
 	}
@@ -119,7 +119,7 @@ func TestConnectComposeNetwork_SkipsMissingNetwork(t *testing.T) {
 	t.Cleanup(func() { dockerRunner = prevDockerRunner })
 
 	w := &Worker{}
-	w.connectComposeNetwork(context.Background(), "cloudproxy-h1", false)
+	w.connectComposeNetwork(context.Background(), "purebox-h1", false)
 
 	for _, call := range dockerCalls {
 		if len(call) >= 2 && call[0] == "network" && call[1] == "connect" {
@@ -134,7 +134,7 @@ func TestCleanupStaleContainerNetworks(t *testing.T) {
 	dockerRunner = func(_ context.Context, args ...string) ([]byte, error) {
 		dockerCalls = append(dockerCalls, append([]string{}, args...))
 		switch {
-		case len(args) == 4 && args[0] == "inspect" && args[1] == "--format" && args[3] == "cloudproxy-h1":
+		case len(args) == 4 && args[0] == "inspect" && args[1] == "--format" && args[3] == "purebox-h1":
 			return []byte("bridge stale-net good-net "), nil
 		case len(args) == 3 && args[0] == "network" && args[1] == "inspect":
 			if args[2] == "stale-net" {
@@ -147,9 +147,9 @@ func TestCleanupStaleContainerNetworks(t *testing.T) {
 	t.Cleanup(func() { dockerRunner = prevDockerRunner })
 
 	w := &Worker{}
-	w.cleanupStaleContainerNetworks(context.Background(), "cloudproxy-h1")
+	w.cleanupStaleContainerNetworks(context.Background(), "purebox-h1")
 
-	wantDisconnect := []string{"network", "disconnect", "-f", "stale-net", "cloudproxy-h1"}
+	wantDisconnect := []string{"network", "disconnect", "-f", "stale-net", "purebox-h1"}
 	foundDisconnect := false
 	for _, call := range dockerCalls {
 		if reflect.DeepEqual(call, wantDisconnect) {
@@ -172,7 +172,7 @@ func TestPickComposeNetwork(t *testing.T) {
 		raw  string
 		want string
 	}{
-		{name: "prefers compose default network", raw: "other-net cloud-cli-proxy_default", want: "cloud-cli-proxy_default"},
+		{name: "prefers compose default network", raw: "other-net purebox_default", want: "purebox_default"},
 		{name: "ignores builtin networks", raw: "bridge host none project-net", want: "project-net"},
 		{name: "empty", raw: "bridge host", want: ""},
 	}

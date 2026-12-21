@@ -26,8 +26,8 @@ v3.0 相对 v2.0 的核心变动集中在「文件映射 / 会话可靠性 / 持
 
 | 维度 | v2.0 | v3.0 目标 | 检查命令 |
 |------|------|-----------|----------|
-| 控制面 | 任意 v2 镜像 | `cloud-cli-proxy:v3.0.0` 起 | `docker compose ps control-plane` |
-| Worker / Host-agent | 任意 v2 镜像 | `cloud-cli-proxy:v3.0.0` 起 | `docker compose ps worker host-agent` |
+| 控制面 | 任意 v2 镜像 | `purebox:v3.0.0` 起 | `docker compose ps control-plane` |
+| Worker / Host-agent | 任意 v2 镜像 | `purebox:v3.0.0` 起 | `docker compose ps worker host-agent` |
 | 受管容器镜像 | v2 `managed-user` | `ghcr.io/inherelab/purebox/managed-user:latest`（含 `image_version: v3.0.0`） | `awk -F': ' '$1=="image_version"{print $2}' deploy/docker/managed-user/image.lock` |
 | CLI 客户端 | v2.0 | v3.0.x | `purebox --version` |
 | 数据库迁移 | 截止 0013 | 至少 0014 (`claude_account_persistent_volume`) | `psql ... -tAc "SELECT max(version) FROM schema_migrations"` |
@@ -217,7 +217,7 @@ purebox --version
 purebox doctor --json | jq '{summary, schema_version}'
 
 # 受管容器版本与持久化检查
-docker ps --filter label=com.cloud-cli-proxy.managed=true
+docker ps --filter label=com.purebox.managed=true
 docker exec <container> cat /etc/purebox/image.version
 docker exec <container> readlink /home/claude/.claude
 ```

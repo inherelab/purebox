@@ -108,7 +108,7 @@ func loadOrGenerateHostKey(path string, logger *slog.Logger) (ssh.Signer, error)
 
 func exportPublicKey(signer ssh.Signer, privKeyPath string, logger *slog.Logger) {
 	pubKeyPath := privKeyPath + ".pub"
-	pubKeyStr := strings.TrimSpace(string(ssh.MarshalAuthorizedKey(signer.PublicKey()))) + " cloud-cli-proxy-proxy\n"
+	pubKeyStr := strings.TrimSpace(string(ssh.MarshalAuthorizedKey(signer.PublicKey()))) + " purebox-proxy\n"
 	if err := os.WriteFile(pubKeyPath, []byte(pubKeyStr), 0o644); err != nil {
 		logger.Warn("cannot export proxy public key", "path", pubKeyPath, "error", err)
 	} else {
@@ -119,7 +119,7 @@ func exportPublicKey(signer ssh.Signer, privKeyPath string, logger *slog.Logger)
 func (s *Server) ListenAndServe(ctx context.Context) error {
 	config := &ssh.ServerConfig{
 		MaxAuthTries:  3,
-		ServerVersion: "SSH-2.0-CloudCLIProxy",
+		ServerVersion: "SSH-2.0-Purebox",
 		PasswordCallback: func(conn ssh.ConnMetadata, password []byte) (*ssh.Permissions, error) {
 			authCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
 			defer cancel()

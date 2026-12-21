@@ -153,7 +153,7 @@ sudo bash deploy/scripts/deploy.sh
 
 | 变量 | 说明 | 默认值 |
 |------|------|--------|
-| `DATABASE_URL` | SQLite 数据库路径 | `file:/data/cloud-cli-proxy.db` |
+| `DATABASE_URL` | SQLite 数据库路径 | `file:/data/purebox.db` |
 | `ADMIN_USERNAME` | 管理员用户名 | `admin` |
 | `ADMIN_PASSWORD` | 管理员密码（bcrypt） | 必填 |
 | `ADMIN_JWT_SECRET` | JWT 签名密钥 | 必填 |

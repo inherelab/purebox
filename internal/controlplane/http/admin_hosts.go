@@ -73,7 +73,7 @@ func (h *AdminHostsHandler) List() nethttp.Handler {
 // name → status string (e.g. "running", "exited", "created").
 func getDockerStatuses() map[string]string {
 	cmd := exec.CommandContext(context.Background(), "docker", "ps", "-a",
-		"--filter", "label=cloud-cli-proxy.managed=true",
+		"--filter", "label=purebox.managed=true",
 		"--format", "{{.Names}}\t{{.State}}")
 	out, err := cmd.Output()
 	if err != nil {

@@ -883,20 +883,20 @@ func HasLinkLocalDropRule(rules []NftRule) bool {
 // 位序号严格遵照 Linux <uapi/linux/capability.h>，任一漂移立即在 darwin 单测
 // 失败（防止 backend 切到非标准 capability 名字）。
 const (
-	CapNetRaw          = "CAP_NET_RAW"
-	CapNetAdmin        = "CAP_NET_ADMIN"
-	CapSysAdmin        = "CAP_SYS_ADMIN"
-	CapSysPtrace       = "CAP_SYS_PTRACE"
-	CapDacReadSearch   = "CAP_DAC_READ_SEARCH"
-	CapNetBindService  = "CAP_NET_BIND_SERVICE"
-	CapChown           = "CAP_CHOWN"
-	CapSetuid          = "CAP_SETUID"
-	CapSetgid          = "CAP_SETGID"
-	CapKill            = "CAP_KILL"
-	CapSysChroot       = "CAP_SYS_CHROOT"
-	CapMknod           = "CAP_MKNOD"
-	CapAuditWrite      = "CAP_AUDIT_WRITE"
-	CapSetfcap         = "CAP_SETFCAP"
+	CapNetRaw         = "CAP_NET_RAW"
+	CapNetAdmin       = "CAP_NET_ADMIN"
+	CapSysAdmin       = "CAP_SYS_ADMIN"
+	CapSysPtrace      = "CAP_SYS_PTRACE"
+	CapDacReadSearch  = "CAP_DAC_READ_SEARCH"
+	CapNetBindService = "CAP_NET_BIND_SERVICE"
+	CapChown          = "CAP_CHOWN"
+	CapSetuid         = "CAP_SETUID"
+	CapSetgid         = "CAP_SETGID"
+	CapKill           = "CAP_KILL"
+	CapSysChroot      = "CAP_SYS_CHROOT"
+	CapMknod          = "CAP_MKNOD"
+	CapAuditWrite     = "CAP_AUDIT_WRITE"
+	CapSetfcap        = "CAP_SETFCAP"
 )
 
 // KnownCapabilityBits 锁定 bit index → cap name 映射。Phase 49 只锁 LEAK-08
@@ -1288,14 +1288,14 @@ func ParsePumbaOutput(stdout, stderr string) PumbaOutcome {
 
 // PickGatewayBridgeNetwork 从 `docker inspect -f` 输出的
 // `<name>=<ip>;<name>=<ip>;` 字面量中挑出 KILL-04 应当 disconnect 的
-// 「cloudproxy 专属 bridge」。
+// 「purebox 专属 bridge」。
 //
 // 选择策略（CONTEXT §Area 3）：
-//  1. 优先 `cloudproxy-net-` 前缀（v3.5 之后控制面真实接入的网络）；
+//  1. 优先 `purebox-net-` 前缀（v3.5 之后控制面真实接入的网络）；
 //  2. 兜底取第一个名字 != "bridge" 且 != "" 的网络（避免摘默认 bridge）；
 //  3. 找不到 → 返回 ("","")。
 //
-// 与 PLAN 50-04 单测 4 case 锁死：only-cloudproxy / only-bridge / multi-custom /
+// 与 PLAN 50-04 单测 4 case 锁死：only-purebox / only-bridge / multi-custom /
 // empty。
 func PickGatewayBridgeNetwork(raw string) (net, ip string) {
 	if strings.TrimSpace(raw) == "" {
@@ -1317,7 +1317,7 @@ func PickGatewayBridgeNetwork(raw string) (net, ip string) {
 		if name == "" {
 			continue
 		}
-		if strings.HasPrefix(name, "cloudproxy-net-") {
+		if strings.HasPrefix(name, "purebox-net-") {
 			return name, addr
 		}
 		if name != "bridge" && fallbackNet == "" {

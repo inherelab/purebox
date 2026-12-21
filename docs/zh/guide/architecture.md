@@ -2,7 +2,7 @@
 
 ## 概览
 
-Cloud CLI Proxy 由四个核心组件组成：Control Plane（控制面）、Host Agent（宿主机代理）、用户容器和 purebox CLI。控制面负责 API、认证和任务编排，宿主机代理执行 Docker 和网络操作，两者通过 Unix socket 通信。
+Purebox 由四个核心组件组成：Control Plane（控制面）、Host Agent（宿主机代理）、用户容器和 purebox CLI。控制面负责 API、认证和任务编排，宿主机代理执行 Docker 和网络操作，两者通过 Unix socket 通信。
 
 ```
 用户 ──curl──> Control Plane (:8080) ──Docker──> │ 用户容器                 │
@@ -55,7 +55,7 @@ Go 编写的 API 服务，是系统的中央调度器：
 
 ### SQLite
 
-控制面使用 SQLite 单文件数据库（WAL 模式），通过 `DATABASE_URL` 环境变量指定路径。数据库文件存放于 `/data/cloud-cli-proxy.db`，由 Docker Compose 的 named volume 持久化。
+控制面使用 SQLite 单文件数据库（WAL 模式），通过 `DATABASE_URL` 环境变量指定路径。数据库文件存放于 `/data/purebox.db`，由 Docker Compose 的 named volume 持久化。
 
 ### 容器网络隔离
 
@@ -145,7 +145,7 @@ sing-box 以 tun 模式运行，捕获所有出站流量并通过指定代理协
 ## 项目结构
 
 ```
-cloud-cli-proxy/
+purebox/
 ├── cmd/
 │   ├── purebox/           # purebox CLI
 │   ├── control-plane/          # 控制面 API

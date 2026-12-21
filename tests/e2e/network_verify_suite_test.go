@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/suite"
 )
 
-// NetworkVerifySuite 针对已有 running cloudproxy 容器做网络安全验证。
+// NetworkVerifySuite 针对已有 running purebox 容器做网络安全验证。
 // 此套件不创建/销毁容器，仅在已有运行环境中执行只读验证。
 type NetworkVerifySuite struct {
 	suite.Suite
@@ -92,7 +92,7 @@ func (s *NetworkVerifySuite) TestSingBoxRunning() {
 // TestNFTRulesExist 验证 nftables 规则就位。
 func (s *NetworkVerifySuite) TestNFTRulesExist() {
 	// macOS Docker Desktop 不支持 nft，此测试预期失败时仅记录
-	out, err := s.dockerExec("nft", "list", "table", "inet", "cloud_proxy_v4")
+	out, err := s.dockerExec("nft", "list", "table", "inet", "purebox_v4")
 	if err != nil {
 		s.T().Logf("nft not available on this platform (expected on macOS): %v", err)
 		return

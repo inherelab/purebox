@@ -4,7 +4,7 @@ services:
     pull_policy: always
     restart: unless-stopped
     environment:
-      DATABASE_URL: file:/data/cloud-cli-proxy.db?_texttotime=true
+      DATABASE_URL: file:/data/purebox.db?_texttotime=true
       CONTROL_PLANE_ADDR: ":8080"
       HOST_AGENT_MODE: embedded
       ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
@@ -25,8 +25,8 @@ services:
       - SYS_ADMIN
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - /var/lib/cloud-cli-proxy:/var/lib/cloud-cli-proxy
-      - cloud-cli-proxy-data:/data
+      - /var/lib/purebox:/var/lib/purebox
+      - purebox-data:/data
     healthcheck:
       test: ["CMD-SHELL", "port=$${CONTROL_PLANE_ADDR:-:8080}; port=$${port##*:}; curl -sf http://127.0.0.1:$${port}/healthz"]
       interval: 10s
@@ -35,4 +35,4 @@ services:
       start_period: 30s
 
 volumes:
-  cloud-cli-proxy-data:
+  purebox-data:

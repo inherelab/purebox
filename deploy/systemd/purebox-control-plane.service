@@ -1,15 +1,16 @@
 [Unit]
-Description=Cloud CLI Proxy control-plane
+Description=Purebox control-plane
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-User=cloudproxy
-Group=cloudproxy
-WorkingDirectory=/opt/cloud-cli-proxy
+User=purebox
+Group=purebox
+WorkingDirectory=/opt/purebox
 Environment=CONTROL_PLANE_ADDR=:8080
-ExecStart=/opt/cloud-cli-proxy/bin/control-plane
+Environment=HOST_AGENT_MODE=embedded
+ExecStart=/opt/purebox/bin/control-plane
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true

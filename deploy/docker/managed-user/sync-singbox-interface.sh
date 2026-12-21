@@ -3,13 +3,13 @@ set -euo pipefail
 
 SOURCE_CONFIG="${SING_BOX_SOURCE_CONFIG:-/etc/sing-box/config.json}"
 RUNTIME_CONFIG="${SING_BOX_RUNTIME_CONFIG:-/run/sing-box/config.json}"
-STATE_FILE="${SING_BOX_EGRESS_IF_FILE:-/run/cloud-cli-proxy/egress-interface}"
+STATE_FILE="${SING_BOX_EGRESS_IF_FILE:-/run/purebox/egress-interface}"
 SING_BOX_UID="${SING_BOX_UID:-9000}"
 IF_PRESENT=false
 
 usage() {
   cat >&2 <<'EOF'
-usage: cloud-cli-proxy-sync-singbox-interface [--source PATH] [--config PATH] [--if-present]
+usage: purebox-sync-singbox-interface [--source PATH] [--config PATH] [--if-present]
 
 Copies the sing-box source config to a writable runtime config when needed,
 detects the real container egress interface for proxy-out, and writes

@@ -147,7 +147,9 @@ func (s *ComposeAPISuite) TestEgressIPFullCRUD() {
 	s.Require().NoError(err)
 
 	s.Require().Equal(http.StatusCreated, resp.StatusCode, "create egress IP: status=%d", resp.StatusCode)
-	var created struct{ ID string `json:"id"` }
+	var created struct {
+		ID string `json:"id"`
+	}
 	if err := json.NewDecoder(resp.Body).Decode(&created); err != nil {
 		// 可能包装在一层 wrapper 里
 		resp.Body.Close()

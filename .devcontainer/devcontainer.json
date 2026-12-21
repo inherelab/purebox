@@ -1,5 +1,5 @@
 {
-  "name": "Cloud CLI Proxy Dev Container",
+  "name": "Purebox Dev Container",
   "image": "ghcr.io/inherelab/purebox/managed-user:latest",
   "workspaceFolder": "/workspace",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",

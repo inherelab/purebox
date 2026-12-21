@@ -29,7 +29,7 @@ const envCheckTestInspect = `[{
   "HostConfig":{"Memory":4294967296,"NanoCpus":2000000000,"CpuQuota":0,"CpuPeriod":0}
 }]`
 
-const envCheckTestNft = `table inet cloud_proxy_v4 {
+const envCheckTestNft = `table inet purebox_v4 {
   chain output {
     type filter hook output priority filter; policy drop;
     oifname "tun0" counter accept
@@ -119,7 +119,7 @@ func newEnvCheckFakeDocker(t *testing.T, opts envCheckFakeOptions) func(context.
 			return []byte(opts.localtime + "\n"), nil
 		case joined == "cat /usr/local/bin/launch-chromium.sh":
 			return []byte(opts.launchScript), nil
-		case joined == "cat /etc/chromium/policies/managed/cloud-cli-proxy.json":
+		case joined == "cat /etc/chromium/policies/managed/purebox.json":
 			return []byte(opts.policyJSON), nil
 		case joined == "nproc":
 			return []byte("2\n"), nil
@@ -133,7 +133,7 @@ func newEnvCheckFakeDocker(t *testing.T, opts envCheckFakeOptions) func(context.
 			return []byte("0:\tfrom all lookup local\n8999:\tfrom all uidrange 9000-9000 lookup main\n9001:\tfrom all lookup 2022\n"), nil
 		case joined == "ip route show table 2022":
 			return []byte("default via 198.18.0.2 dev tun0\n127.0.0.0/8 dev lo scope link\n"), nil
-		case joined == "nft list table inet cloud_proxy_v4":
+		case joined == "nft list table inet purebox_v4":
 			return []byte(envCheckTestNft), nil
 		case joined == "cat /etc/resolv.conf":
 			return []byte(opts.resolvConf), nil

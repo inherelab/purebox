@@ -1,4 +1,4 @@
-# Cloud CLI Proxy — Deploy 运维手册
+# Purebox — Deploy 运维手册
 
 本目录收纳宿主侧部署与运维脚本、配置样例与故障处置指引。
 
@@ -18,7 +18,7 @@ Ubuntu 25.04 起默认加载针对 `fusermount3` 的 AppArmor profile，可能�
 
 ```bash
 sudo tee /etc/apparmor.d/local/fusermount3 >/dev/null <<'APPARMOR'
-# Cloud CLI Proxy v3.0 — allow mergerfs DAC override for multi-branch readdir
+# Purebox v3.0 — allow mergerfs DAC override for multi-branch readdir
 capability dac_override,
 APPARMOR
 
@@ -35,7 +35,7 @@ sudo apparmor_parser -r /etc/apparmor.d/fusermount3
 - Ubuntu 24.04 / 非 Ubuntu → 自动跳过。
 - AppArmor 未启用或 `fusermount3` profile 未加载 → 自动跳过。
 
-调用处使用 `check_apparmor_fusermount3 || true`，检测失败**不会**阻断后续的 `mkdir -p /var/lib/cloud-cli-proxy` 等核心初始化。
+调用处使用 `check_apparmor_fusermount3 || true`，检测失败**不会**阻断后续的 `mkdir -p /var/lib/purebox` 等核心初始化。
 
 > 注：v1 不做自动修复；`AUTO_FIX=1` 由后续阶段引入。
 

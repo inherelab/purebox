@@ -13,8 +13,6 @@ import (
 const (
 	// UserContainerPrefix 是面板创建的用户主机容器名前缀。
 	UserContainerPrefix = "purebox-user"
-	// LegacyUserContainerPrefix 是旧版本 cloudproxy-<host_id> 命名前缀。
-	LegacyUserContainerPrefix = "cloudproxy-"
 )
 
 // UserContainerName 返回主机对应用户容器的规范名称：
@@ -25,12 +23,6 @@ const (
 // purebox-user3ad579，与 host ID 前缀可直接对应。
 func UserContainerName(hostID string) string {
 	return UserContainerPrefix + ShortHash6(hostID)
-}
-
-// LegacyUserContainerName 返回旧版本的 cloudproxy-<host_id> 容器名，
-// 仅用于迁移与兼容性检查。
-func LegacyUserContainerName(hostID string) string {
-	return LegacyUserContainerPrefix + hostID
 }
 
 // ShortHash6 从 hostID 提取 6 位短标识：

@@ -58,7 +58,7 @@ degradation-regression.sh — Phase 35 M13 三层静默降级终验
 可选:
   --layer=mergerfs|sshfs|mutagen|all  破坏目标层（默认 all 三层依次）
   --target-container=NAME             目标容器（默认从 docker ps --filter
-                                      label=com.cloud-cli-proxy.managed=true
+                                      label=com.purebox.managed=true
                                       自动探测；必须匹配 ^[a-z0-9][a-z0-9_.-]*$）
   --dry-run                           只打印破坏命令，不真实 pkill / umount
   --confirm-destructive               显式 opt-in 才会真实破坏（T-35-02-04 闸门）
@@ -150,10 +150,10 @@ detect_container() {
     return 1
   fi
   TARGET_CTR="$(docker ps \
-    --filter 'label=com.cloud-cli-proxy.managed=true' \
+    --filter 'label=com.purebox.managed=true' \
     --format '{{.Names}}' 2>/dev/null | head -1 || true)"
   if [[ -z "$TARGET_CTR" ]]; then
-    skip "M13" "未发现 com.cloud-cli-proxy.managed=true 容器"
+    skip "M13" "未发现 com.purebox.managed=true 容器"
     return 1
   fi
   if [[ ! "$TARGET_CTR" =~ $CTR_NAME_REGEX ]]; then

@@ -438,7 +438,7 @@ func readContainerAuthorizedKeyFingerprints(ctx context.Context, containerName s
 func loadProxyPublicKey() string {
 	dataDir := os.Getenv("DATA_DIR")
 	if dataDir == "" {
-		dataDir = "/var/lib/cloud-cli-proxy"
+		dataDir = "/var/lib/purebox"
 	}
 	pubKeyPath := dataDir + "/ssh_host_ed25519_key.pub"
 	data, err := os.ReadFile(pubKeyPath)

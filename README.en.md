@@ -153,7 +153,7 @@ sudo bash deploy/scripts/deploy.sh
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `DATABASE_URL` | SQLite database path | `file:/data/cloud-cli-proxy.db` |
+| `DATABASE_URL` | SQLite database path | `file:/data/purebox.db` |
 | `ADMIN_USERNAME` | Admin username | `admin` |
 | `ADMIN_PASSWORD` | Admin password (bcrypt) | Required |
 | `ADMIN_JWT_SECRET` | JWT signing secret | Required |

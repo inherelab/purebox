@@ -30,7 +30,7 @@ DESKTOP_LANGUAGE="${DESKTOP_LANGUAGE:-en_US:en}"
 DESKTOP_LC_ALL="${DESKTOP_LC_ALL:-$DESKTOP_LANG}"
 DISPLAY_VALUE="${DISPLAY:-:99}"
 WEBSOCKET_PORT="${VNC_WEBSOCKET_PORT:-6080}"
-STATE_FILE="${VNC_WATCH_STATE:-/run/cloud-cli-proxy-vnc-watch.state}"
+STATE_FILE="${VNC_WATCH_STATE:-/run/purebox-vnc-watch.state}"
 
 write_desktop_config() {
   mkdir -p "${DESKTOP_DIR}" "${PCMANFM_PROFILE_DIR}" /workspace/.chrome-data
@@ -116,7 +116,7 @@ run_desktop_process() {
     LANG="${DESKTOP_LANG}" \
     LANGUAGE="${DESKTOP_LANGUAGE}" \
     LC_ALL="${DESKTOP_LC_ALL}" \
-    XDG_CURRENT_DESKTOP=cloud-cli-proxy \
+    XDG_CURRENT_DESKTOP=purebox \
     "$@"
 }
 

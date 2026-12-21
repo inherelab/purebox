@@ -2,7 +2,7 @@
 
 ## Overview
 
-Cloud CLI Proxy consists of four core components: Control Plane, Host Agent, user containers, and the purebox CLI. The control plane handles API, authentication, and task orchestration. The host agent executes Docker and network operations. The two communicate over a Unix socket.
+Purebox consists of four core components: Control Plane, Host Agent, user containers, and the purebox CLI. The control plane handles API, authentication, and task orchestration. The host agent executes Docker and network operations. The two communicate over a Unix socket.
 
 ```
 User ──curl──> Control Plane (:8080) ──Docker──> │ User Container           │
@@ -55,7 +55,7 @@ A Go CLI installed on the user's laptop, bridging the local terminal and the rem
 
 ### SQLite
 
-The control plane uses a SQLite single-file database (WAL mode), specified via the `DATABASE_URL` environment variable. The database file is stored at `/data/cloud-cli-proxy.db`, persisted by a Docker Compose named volume.
+The control plane uses a SQLite single-file database (WAL mode), specified via the `DATABASE_URL` environment variable. The database file is stored at `/data/purebox.db`, persisted by a Docker Compose named volume.
 
 ### Container Network Isolation
 
@@ -145,7 +145,7 @@ Control plane creates task → Host Agent receives
 ## Project Structure
 
 ```
-cloud-cli-proxy/
+purebox/
 ├── cmd/
 │   ├── purebox/           # purebox CLI
 │   ├── control-plane/          # Control plane API

@@ -1,10 +1,10 @@
 #!/usr/sbin/nft -f
 # v4.0 同容器架构 default-deny ruleset
 
-table inet cloud_proxy_v4
-delete table inet cloud_proxy_v4
+table inet purebox_v4
+delete table inet purebox_v4
 
-table inet cloud_proxy_v4 {
+table inet purebox_v4 {
 
     # bypass 白名单 set：ApplyBypassRuleSet 通过 nsenter 动态填充
     set whitelist_v4 {

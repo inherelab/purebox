@@ -401,7 +401,7 @@ func TestNewServer_EmptyAddress(t *testing.T) {
 func buildServerConfig(s *Server, resolver ContainerResolver) *ssh.ServerConfig {
 	config := &ssh.ServerConfig{
 		MaxAuthTries:  3,
-		ServerVersion: "SSH-2.0-CloudCLIProxy",
+		ServerVersion: "SSH-2.0-Purebox",
 		PasswordCallback: func(conn ssh.ConnMetadata, password []byte) (*ssh.Permissions, error) {
 			authCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 			defer cancel()

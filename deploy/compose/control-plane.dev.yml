@@ -4,7 +4,7 @@ services:
       context: ../..
       dockerfile: deploy/docker/control-plane/Dockerfile
     environment:
-      - DATABASE_URL=file:/data/cloud-cli-proxy.db
+      - DATABASE_URL=file:/data/purebox.db
       - CONTROL_PLANE_ADDR=:8080
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -16,7 +16,7 @@ services:
     ports:
       - "8080:8080"
     volumes:
-      - cloud-cli-proxy-data:/data
+      - purebox-data:/data
 
   managed-user:
     build:
@@ -24,8 +24,8 @@ services:
       dockerfile: deploy/docker/managed-user/Dockerfile
     privileged: true
     volumes:
-      - cloud-cli-proxy-data:/data
+      - purebox-data:/data
     restart: unless-stopped
 
 volumes:
-  cloud-cli-proxy-data:
+  purebox-data:

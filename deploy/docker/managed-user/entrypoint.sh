@@ -25,7 +25,7 @@ FLUXBOX_LOG="${LOG_DIR}/fluxbox.log"
 DESKTOP_LOG="${LOG_DIR}/desktop.log"
 CHROMIUM_LOG="${LOG_DIR}/chromium.log"
 VNC_WATCHDOG_LOG="${LOG_DIR}/watchdog.log"
-VNC_WATCH_STATE="${VNC_WATCH_STATE:-/run/cloud-cli-proxy-vnc-watch.state}"
+VNC_WATCH_STATE="${VNC_WATCH_STATE:-/run/purebox-vnc-watch.state}"
 VNC_AUTOSTART_WINDOW_SECONDS=30
 VNC_AUTOSTART_MAX_ATTEMPTS=3
 VNC_WATCH_INTERVAL_SECONDS="${VNC_WATCH_INTERVAL_SECONDS:-5}"
@@ -75,7 +75,7 @@ run_desktop_process() {
     LANG="${DESKTOP_LANG}" \
     LANGUAGE="${DESKTOP_LANGUAGE}" \
     LC_ALL="${DESKTOP_LC_ALL}" \
-    XDG_CURRENT_DESKTOP=cloud-cli-proxy \
+    XDG_CURRENT_DESKTOP=purebox \
     "$@"
 }
 
@@ -197,7 +197,7 @@ assert_tmux_version() {
 
 SING_BOX_CONFIG_SOURCE="${SING_BOX_CONFIG_SOURCE:-/etc/sing-box/config.json}"
 SING_BOX_CONFIG="${SING_BOX_CONFIG:-/run/sing-box/config.json}"
-SING_BOX_INTERFACE_SYNC="/usr/local/bin/cloud-cli-proxy-sync-singbox-interface"
+SING_BOX_INTERFACE_SYNC="/usr/local/bin/purebox-sync-singbox-interface"
 SING_BOX_USER="singbox"
 NFT_RULESET="/etc/purebox/default-deny.nft"
 BYPASS_DIR="/etc/purebox/bypass"
@@ -367,16 +367,14 @@ apply_nft_or_die() {
     if [ -n "$SING_BOX_PID" ]; then kill "$SING_BOX_PID" 2>/dev/null || true; fi
     exit 1
   fi
-  # TODO(v5): 清理 v3.x 残留的 ip cloudproxy 表。所有 v3.x 部署迁移完毕后移除此行。
-  nft delete table ip cloudproxy 2>/dev/null || true
   if ! nft -f "$NFT_RULESET"; then
     echo "[entrypoint] FATAL: nft 应用失败" >&2
     if [ -n "$SING_BOX_PID" ]; then kill "$SING_BOX_PID" 2>/dev/null || true; fi
     exit 1
   fi
   # 二次 verify
-  if ! nft list table inet cloud_proxy_v4 >/dev/null 2>&1; then
-    echo "[entrypoint] FATAL: nft table cloud_proxy_v4 未生效" >&2
+  if ! nft list table inet purebox_v4 >/dev/null 2>&1; then
+    echo "[entrypoint] FATAL: nft table purebox_v4 未生效" >&2
     if [ -n "$SING_BOX_PID" ]; then kill "$SING_BOX_PID" 2>/dev/null || true; fi
     exit 1
   fi

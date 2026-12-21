@@ -44,20 +44,20 @@ Outputs the error code's meaning, possible causes, and suggested fixes.
 
 ### Environment Variables
 
-Create `/etc/cloud-cli-proxy/env` (systemd deployment) or `.env` (Docker Compose deployment). Use `setup-env.sh` for interactive generation.
+Create `/etc/purebox/env` (systemd deployment) or `.env` (Docker Compose deployment). Use `setup-env.sh` for interactive generation.
 
 #### Control Plane
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `DATABASE_URL` | No | `file:/data/cloud-cli-proxy.db` | SQLite database file path |
+| `DATABASE_URL` | No | `file:/data/purebox.db` | SQLite database file path |
 | `CONTROL_PLANE_ADDR` | No | `:8080` | HTTP API listen address |
 | `ADMIN_USERNAME` | No | `admin` | Admin username |
 | `ADMIN_PASSWORD` | Yes | — | Admin password (seed on first startup) |
 | `ADMIN_JWT_SECRET` | Yes | — | JWT signing key (32+ characters) |
 | `HOST_AGENT_MODE` | No | `socket` | `socket` standalone process / `embedded` inside control plane |
-| `HOST_AGENT_SOCKET` | No | `/run/cloud-cli-proxy/host-agent.sock` | Agent socket path |
-| `DATA_DIR` | No | `/var/lib/cloud-cli-proxy` | Data directory |
+| `HOST_AGENT_SOCKET` | No | `/run/purebox/host-agent.sock` | Agent socket path |
+| `DATA_DIR` | No | `/var/lib/purebox` | Data directory |
 | `SSH_PROXY_ADDR` | No | `:2222` | SSH proxy listen address |
 | `LOG_FORMAT` | No | `json` | Log format: `json` / `text` |
 | `LOG_LEVEL` | No | `info` | Log level: `debug` / `info` / `warn` / `error` |
@@ -66,7 +66,7 @@ Create `/etc/cloud-cli-proxy/env` (systemd deployment) or `.env` (Docker Compose
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `DATABASE_URL` | No | `file:/data/cloud-cli-proxy.db` | SQLite database file path |
+| `DATABASE_URL` | No | `file:/data/purebox.db` | SQLite database file path |
 
 #### Service Ports
 

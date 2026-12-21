@@ -47,7 +47,7 @@ uat-network-resilience.sh — Phase 35 BASE-03 弱网 UAT 三场景（10s|30s|2m
 
 可选:
   --target-container=NAME   目标容器（默认从 docker ps --filter
-                            label=com.cloud-cli-proxy.managed=true 自动探测）
+                            label=com.purebox.managed=true 自动探测）
   --iface=NAME              tc 模式网卡（默认 eth0）
   --host-ip=IP              iptables fallback 必填（控制面 IP）
   --dry-run                 只打印 tc/iptables 命令，不真实下规则
@@ -214,10 +214,10 @@ detect_container() {
     return 1
   fi
   TARGET_CTR="$(docker ps \
-    --filter 'label=com.cloud-cli-proxy.managed=true' \
+    --filter 'label=com.purebox.managed=true' \
     --format '{{.Names}}' 2>/dev/null | head -1 || true)"
   if [[ -z "$TARGET_CTR" ]]; then
-    skip "BASE-03" "未发现 com.cloud-cli-proxy.managed=true 容器"
+    skip "BASE-03" "未发现 com.purebox.managed=true 容器"
     return 1
   fi
   if [[ ! "$TARGET_CTR" =~ $CTR_NAME_REGEX ]]; then

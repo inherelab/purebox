@@ -31,7 +31,7 @@ log "正在生成生产环境配置..."
 echo ""
 
 # SQLite 单文件数据库，无需交互
-DATABASE_URL="${DATABASE_URL:-file:/data/cloud-cli-proxy.db}"
+DATABASE_URL="${DATABASE_URL:-file:/data/purebox.db}"
 log "使用 SQLite 数据库: ${DATABASE_URL}"
 
 # ── 镜像源检测 ──────────────────────────────────────────────

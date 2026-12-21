@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-// TestRequireGitRepo_InGitRepo 用当前 workspace（cloud-cli-proxy 本身是 git 仓库）
+// TestRequireGitRepo_InGitRepo 用当前 workspace（purebox 本身是 git 仓库）
 // 验证 git 仓库目录通过检查。
 func TestRequireGitRepo_InGitRepo(t *testing.T) {
 	cwd, err := os.Getwd()

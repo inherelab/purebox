@@ -3,7 +3,7 @@ set -euo pipefail
 
 DISPLAY_VALUE="${DISPLAY:-:99}"
 WEBSOCKET_PORT="${VNC_WEBSOCKET_PORT:-6080}"
-STATE_FILE="${VNC_WATCH_STATE:-/run/cloud-cli-proxy-vnc-watch.state}"
+STATE_FILE="${VNC_WATCH_STATE:-/run/purebox-vnc-watch.state}"
 
 state_auto_restart_limited=0
 if [ -f "${STATE_FILE}" ]; then

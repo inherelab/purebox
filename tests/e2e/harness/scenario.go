@@ -250,7 +250,7 @@ func (s *Scenario) Start(ctx context.Context) (retErr error) {
 
 // startSQLite 是 Start 的 Step 1：创建临时 SQLite 数据库并通过 DATABASE_URL 传给子进程。
 func (s *Scenario) startSQLite(ctx context.Context) error {
-	dbPath := filepath.Join(os.TempDir(), "cloud-cli-proxy-e2e-"+s.scenarioID+".db")
+	dbPath := filepath.Join(os.TempDir(), "purebox-e2e-"+s.scenarioID+".db")
 
 	// 创建 SQLite 数据库文件并验证连通性。
 	db, err := sql.Open("sqlite", "file:"+dbPath+"?_texttotime=true")

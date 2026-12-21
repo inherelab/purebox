@@ -73,7 +73,7 @@ type Report struct {
 	SchemaVersion    int              `json:"schema_version"` // 硬编码 1，不带 omitempty（jq 依赖）
 	StartedAt        time.Time        `json:"started_at"`
 	DurationMS       int64            `json:"duration_ms"`
-	PureboxVer   string           `json:"purebox_version,omitempty"`
+	PureboxVer       string           `json:"purebox_version,omitempty"`
 	RemoteImageVer   string           `json:"remote_image_version,omitempty"`
 	DowngradeHistory *DowngradeBanner `json:"downgrade_history,omitempty"`
 	Summary          Summary          `json:"summary"`

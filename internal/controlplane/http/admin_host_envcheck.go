@@ -323,7 +323,7 @@ func addLocaleCheck(b *envCheckBuilder, insp envCheckInspect) {
 
 func addBrowserChecks(b *envCheckBuilder, ctx context.Context, containerName string) {
 	script, scriptErr := runEnvCheckDockerExec(ctx, containerName, 4*time.Second, "cat", "/usr/local/bin/launch-chromium.sh")
-	policyRaw, policyErr := runEnvCheckDockerExec(ctx, containerName, 4*time.Second, "cat", "/etc/chromium/policies/managed/cloud-cli-proxy.json")
+	policyRaw, policyErr := runEnvCheckDockerExec(ctx, containerName, 4*time.Second, "cat", "/etc/chromium/policies/managed/purebox.json")
 	addWebRTCCheck(b, script, scriptErr, policyRaw, policyErr)
 	addWebGLCheck(b, script, scriptErr)
 }
@@ -361,7 +361,7 @@ func addWebRTCCheck(b *envCheckBuilder, script string, scriptErr error, policyRa
 		b.add("浏览器环境", "webrtc_guard", "WebRTC 防泄漏", envCheckFail,
 			"未配置 WebRTC 非代理 UDP 禁用策略",
 			fmt.Sprintf("policy=%q, policyErr=%v", policyValue, policyErr),
-			"确保镜像包含 /etc/chromium/policies/managed/cloud-cli-proxy.json（WebRtcIPHandlingPolicy=disable_non_proxied_udp）或启动参数 --force-webrtc-ip-handling-policy=disable_non_proxied_udp，并重建主机")
+			"确保镜像包含 /etc/chromium/policies/managed/purebox.json（WebRtcIPHandlingPolicy=disable_non_proxied_udp）或启动参数 --force-webrtc-ip-handling-policy=disable_non_proxied_udp，并重建主机")
 		return
 	}
 	summary := "WebRTC mDNS 隐藏已开启，非代理 UDP 已禁用"
@@ -564,16 +564,16 @@ func addTunRouteCheck(b *envCheckBuilder, ctx context.Context, containerName str
 }
 
 func addNftCheck(b *envCheckBuilder, ctx context.Context, containerName string) {
-	nftOut, err := runEnvCheckDockerExec(ctx, containerName, 5*time.Second, "nft", "list", "table", "inet", "cloud_proxy_v4")
+	nftOut, err := runEnvCheckDockerExec(ctx, containerName, 5*time.Second, "nft", "list", "table", "inet", "purebox_v4")
 	if err != nil {
 		b.add("网络与防泄漏", "nft_firewall", "nft 默认拒绝与 DNS/mDNS 阻断", envCheckFail,
-			"无法读取 nft 规则表 inet cloud_proxy_v4",
+			"无法读取 nft 规则表 inet purebox_v4",
 			truncateEnvDetail(nftOut+" "+errString(err)),
 			"重启/重建主机以重新应用 /etc/purebox/default-deny.nft")
 		return
 	}
 	required := []struct{ label, needle string }{
-		{"table inet cloud_proxy_v4", "table inet cloud_proxy_v4"},
+		{"table inet purebox_v4", "table inet purebox_v4"},
 		{"默认策略 drop", "policy drop"},
 		{"放行 tun0", `oifname "tun0"`},
 		{"放行 sing-box uid 9000", "skuid 9000"},
@@ -600,7 +600,7 @@ func addNftCheck(b *envCheckBuilder, ctx context.Context, containerName string) 
 	}
 	b.add("网络与防泄漏", "nft_firewall", "nft 默认拒绝与 DNS/mDNS 阻断", envCheckPass,
 		"默认策略 drop，tun0/uid9000 放行，外部 DNS/link-local/mDNS/LLMNR/NetBIOS 已阻断",
-		"table inet cloud_proxy_v4 policy drop，放行/阻断规则完整", "")
+		"table inet purebox_v4 policy drop，放行/阻断规则完整", "")
 }
 
 func addDNSResolverCheck(b *envCheckBuilder, ctx context.Context, containerName string) {

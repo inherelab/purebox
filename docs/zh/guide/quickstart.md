@@ -318,7 +318,7 @@ SSH 断开后重新执行同一条 `curl` 命令即可恢复，容器不会因�
 
 ```bash
 git clone https://github.com/inherelab/purebox.git
-cd cloud-cli-proxy
+cd purebox
 
 make setup    # 安装前端依赖，生成 .env
 make dev      # 后端 + 前端热重载

@@ -21,8 +21,8 @@ import (
 func TestInspectContainerVNCParsesStatusJSON(t *testing.T) {
 	orig := runContainerVNCCommand
 	runContainerVNCCommand = func(_ context.Context, containerName string, args ...string) ([]byte, error) {
-		if containerName != "cloudproxy-h-1" {
-			t.Fatalf("containerName=%q, want cloudproxy-h-1", containerName)
+		if containerName != "purebox-h-1" {
+			t.Fatalf("containerName=%q, want purebox-h-1", containerName)
 		}
 		if strings.Join(args, " ") != "vnc-status --json" {
 			t.Fatalf("args=%q, want vnc-status --json", strings.Join(args, " "))
@@ -31,7 +31,7 @@ func TestInspectContainerVNCParsesStatusJSON(t *testing.T) {
 	}
 	t.Cleanup(func() { runContainerVNCCommand = orig })
 
-	status, err := inspectContainerVNC(context.Background(), "cloudproxy-h-1", true)
+	status, err := inspectContainerVNC(context.Background(), "purebox-h-1", true)
 	if err != nil {
 		t.Fatalf("inspectContainerVNC returned error: %v", err)
 	}
@@ -58,7 +58,7 @@ func TestInspectContainerVNCForStoppedHostDoesNotExecDocker(t *testing.T) {
 	}
 	t.Cleanup(func() { runContainerVNCCommand = orig })
 
-	status, err := inspectContainerVNC(context.Background(), "cloudproxy-h-1", false)
+	status, err := inspectContainerVNC(context.Background(), "purebox-h-1", false)
 	if err != nil {
 		t.Fatalf("inspectContainerVNC returned error: %v", err)
 	}
@@ -74,15 +74,15 @@ func TestControlContainerVNCUsesStartAction(t *testing.T) {
 	orig := runContainerVNCCommand
 	var gotArgs []string
 	runContainerVNCCommand = func(_ context.Context, containerName string, args ...string) ([]byte, error) {
-		if containerName != "cloudproxy-h-1" {
-			t.Fatalf("containerName=%q, want cloudproxy-h-1", containerName)
+		if containerName != "purebox-h-1" {
+			t.Fatalf("containerName=%q, want purebox-h-1", containerName)
 		}
 		gotArgs = append([]string(nil), args...)
 		return []byte("VNC started"), nil
 	}
 	t.Cleanup(func() { runContainerVNCCommand = orig })
 
-	if err := controlContainerVNC(context.Background(), "cloudproxy-h-1", "start"); err != nil {
+	if err := controlContainerVNC(context.Background(), "purebox-h-1", "start"); err != nil {
 		t.Fatalf("controlContainerVNC returned error: %v", err)
 	}
 	if strings.Join(gotArgs, " ") != "restart-vnc start" {
@@ -293,7 +293,7 @@ func validUserToken(t *testing.T, userID string) string {
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, AuthClaims{
 		RegisteredClaims: jwt.RegisteredClaims{
 			Subject:   userID,
-			Issuer:    "cloud-cli-proxy",
+			Issuer:    "purebox",
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour)),
 		},
 		UserID: userID,

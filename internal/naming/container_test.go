@@ -40,11 +40,3 @@ func TestUserContainerName_ShortIDFallbackAlwaysSixChars(t *testing.T) {
 		t.Fatalf("different host IDs collided: %q", got)
 	}
 }
-
-func TestLegacyUserContainerName(t *testing.T) {
-	got := LegacyUserContainerName("3ad579b6-cbeb-4eb3-8021-04087b3dd8a8")
-	want := "cloudproxy-3ad579b6-cbeb-4eb3-8021-04087b3dd8a8"
-	if got != want {
-		t.Fatalf("LegacyUserContainerName = %q, want %q", got, want)
-	}
-}

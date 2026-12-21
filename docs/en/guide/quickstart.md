@@ -318,7 +318,7 @@ For contributing or customizing, set up a local dev environment as follows.
 
 ```bash
 git clone https://github.com/inherelab/purebox.git
-cd cloud-cli-proxy
+cd purebox
 
 make setup    # install frontend deps, generate .env
 make dev      # backend + frontend hot reload

@@ -37,7 +37,7 @@ const (
 	DefaultImageLockPath      = "deploy/docker/managed-user/image.lock"
 	defaultRebuildMode        = "preserve-home"
 	defaultManagedUserSlotKey = "primary"
-	defaultDataDir            = "/var/lib/cloud-cli-proxy"
+	defaultDataDir            = "/var/lib/purebox"
 )
 
 type RuntimeSpec struct {
@@ -174,8 +174,8 @@ func (s *Service) QueueHostAction(ctx context.Context, hostID string, action age
 		ContainerName: containerNameForHost(host.ID),
 		HomeDir:       fmt.Sprintf("%s/hosts/%s/home", s.dataDir, host.ID),
 		Labels: map[string]string{
-			"cloud-cli-proxy.host_id":  host.ID,
-			"cloud-cli-proxy.slot_key": firstNonEmpty(host.SlotKey, defaultManagedUserSlotKey),
+			"purebox.host_id":  host.ID,
+			"purebox.slot_key": firstNonEmpty(host.SlotKey, defaultManagedUserSlotKey),
 		},
 		Timezone:        host.Timezone,
 		Hostname:        host.Hostname,

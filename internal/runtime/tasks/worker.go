@@ -25,7 +25,7 @@ import (
 const pullImageTimeout = 5 * time.Minute
 
 const (
-	defaultHostRoot       = "/var/lib/cloud-cli-proxy/hosts/"
+	defaultHostRoot       = "/var/lib/purebox/hosts/"
 	defaultWorkspaceMount = "/workspace"
 	defaultMemoryLimitMB  = 4096
 	defaultCPULimit       = 2.0
@@ -43,8 +43,8 @@ options edns0 trust-ad
 `
 
 const (
-	sshManagedBeginMarker = "# >>> cloud-cli-proxy managed keys (do not edit) >>>"
-	sshManagedEndMarker   = "# <<< cloud-cli-proxy managed keys <<<"
+	sshManagedBeginMarker = "# >>> purebox managed keys (do not edit) >>>"
+	sshManagedEndMarker   = "# <<< purebox managed keys <<<"
 )
 
 type WorkerRepo interface {
@@ -275,8 +275,8 @@ func (w *Worker) buildCreateArgs(request agentapi.HostActionRequest, containerNa
 		"--device", "/dev/net/tun",
 		"--device", "/dev/fuse",
 		"--security-opt", "apparmor=unconfined",
-		"--label", "cloud-cli-proxy.managed=true",
-		"--label", fmt.Sprintf("cloud-cli-proxy.host_id=%s", request.HostID),
+		"--label", "purebox.managed=true",
+		"--label", fmt.Sprintf("purebox.host_id=%s", request.HostID),
 		"--hostname", hostname,
 		"--shm-size", "1g",
 		// Phase 47 Plan 02 I6 双保险：disable_ipv6 同时锁 all + default。
@@ -1141,7 +1141,7 @@ func (w *Worker) fixFileOwnership(ctx context.Context, request agentapi.HostActi
 func loadProxyPublicKey() string {
 	dataDir := os.Getenv("DATA_DIR")
 	if dataDir == "" {
-		dataDir = "/var/lib/cloud-cli-proxy"
+		dataDir = "/var/lib/purebox"
 	}
 	pubKeyPath := dataDir + "/ssh_host_ed25519_key.pub"
 	data, err := os.ReadFile(pubKeyPath)
@@ -1489,10 +1489,10 @@ func (w *Worker) connectContainerNetworks(ctx context.Context, containerName str
 func syncContainerSingBoxInterface(ctx context.Context, containerName string) error {
 	script := strings.Join([]string{
 		"set -e",
-		"if command -v cloud-cli-proxy-sync-singbox-interface >/dev/null 2>&1; then",
-		"  cloud-cli-proxy-sync-singbox-interface --source /etc/sing-box/config.json --config /run/sing-box/config.json --if-present",
+		"if command -v purebox-sync-singbox-interface >/dev/null 2>&1; then",
+		"  purebox-sync-singbox-interface --source /etc/sing-box/config.json --config /run/sing-box/config.json --if-present",
 		"else",
-		"  echo 'cloud-cli-proxy-sync-singbox-interface not found; skip'",
+		"  echo 'purebox-sync-singbox-interface not found; skip'",
 		"fi",
 	}, "\n")
 	out, err := execInContainer(ctx, containerName, script, "")
@@ -1547,8 +1547,8 @@ func summarizeError(err error) string {
 const (
 	claudeStateVolumePrefix = "claude-state-"
 	claudeStateMountTarget  = "/var/lib/claude-persist"
-	claudeAccountLabelKey   = "com.cloud-cli-proxy.account_id"
-	claudeManagedLabelKey   = "com.cloud-cli-proxy.managed"
+	claudeAccountLabelKey   = "com.purebox.account_id"
+	claudeManagedLabelKey   = "com.purebox.managed"
 	claudeManagedLabelVal   = "true"
 )
 

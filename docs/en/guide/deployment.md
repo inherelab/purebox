@@ -82,7 +82,7 @@ CONTAINER_REGISTRY=ghcr.1ms.run
 
 This variable controls both compose image pulls and runtime `docker pull` operations (`managed-user` updates, `sing-box` probes). Every `ghcr.io` reference is replaced.
 
-For bare-metal systemd deployments, add the same line to `/etc/cloud-cli-proxy/env` and restart the control plane.
+For bare-metal systemd deployments, add the same line to `/etc/purebox/env` and restart the control plane.
 
 ## Environment Variables
 

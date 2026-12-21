@@ -185,11 +185,11 @@ COPY deploy/docker/managed-user/sshd_config /etc/ssh/sshd_config
 COPY deploy/docker/managed-user/tmux.conf /etc/tmux.conf
 COPY deploy/docker/managed-user/profile.d-purebox.sh /etc/profile.d/purebox.sh
 COPY deploy/docker/managed-user/entrypoint.sh /usr/local/bin/entrypoint.sh
-COPY deploy/docker/managed-user/sync-singbox-interface.sh /usr/local/bin/cloud-cli-proxy-sync-singbox-interface
+COPY deploy/docker/managed-user/sync-singbox-interface.sh /usr/local/bin/purebox-sync-singbox-interface
 COPY deploy/docker/managed-user/launch-chromium.sh /usr/local/bin/launch-chromium.sh
 COPY deploy/docker/managed-user/install-claude.sh /usr/local/bin/install-claude
 COPY deploy/docker/managed-user/install-eget.sh /usr/local/bin/install-eget
-COPY deploy/docker/managed-user/chromium-policy.json /etc/chromium/policies/managed/cloud-cli-proxy.json
+COPY deploy/docker/managed-user/chromium-policy.json /etc/chromium/policies/managed/purebox.json
 COPY deploy/docker/managed-user/restart-vnc.sh /usr/local/bin/restart-vnc
 COPY deploy/docker/managed-user/vnc-status.sh /usr/local/bin/vnc-status
 
@@ -197,9 +197,9 @@ COPY deploy/docker/managed-user/vnc-status.sh /usr/local/bin/vnc-status
 COPY deploy/docker/managed-user/default-deny.nft /etc/purebox/default-deny.nft
 RUN chmod 0644 /etc/purebox/default-deny.nft
 
-RUN chmod 0644 /etc/tmux.conf /etc/profile.d/purebox.sh /etc/chromium/policies/managed/cloud-cli-proxy.json
+RUN chmod 0644 /etc/tmux.conf /etc/profile.d/purebox.sh /etc/chromium/policies/managed/purebox.json
 RUN chmod +x /usr/local/bin/entrypoint.sh \
-    /usr/local/bin/cloud-cli-proxy-sync-singbox-interface \
+    /usr/local/bin/purebox-sync-singbox-interface \
     /usr/local/bin/launch-chromium.sh \
     /usr/local/bin/install-claude \
     /usr/local/bin/install-eget \

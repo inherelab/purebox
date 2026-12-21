@@ -232,12 +232,6 @@ func (a *App) Run(ctx context.Context) error {
 		return fmt.Errorf("ensure seed admin: %w", err)
 	}
 
-	if os.Getenv("HOST_AGENT_MODE") == "embedded" {
-		migrateCtx, cancelMigrate := context.WithTimeout(ctx, 8*time.Second)
-		migrateLegacyHostContainers(migrateCtx, a.logger)
-		cancelMigrate()
-	}
-
 	expiryInterval := a.cfg.ExpiryScanInterval
 	if expiryInterval == 0 {
 		expiryInterval = 60 * time.Second
