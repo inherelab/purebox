@@ -4,6 +4,27 @@ All notable changes to this project are documented in this file.
 
 <!-- release-entries -->
 
+## v4.2.24 - 2026-12-21
+## What's Changed
+
+### Backend (Go / API)
+- refactor: rename remaining cloud-cli-proxy identifiers to purebox (6abfbe3)
+- fix(hosts): resolve compose network dynamically and clean stale endpoints (4e7032a)
+- feat(admin-ui): add one-click copy all for new host credentials (76be746)
+
+### Frontend (Admin Web)
+- feat(admin-ui): add one-click copy all for new host credentials (76be746)
+
+### Runtime & Deployment
+- ci: drop flaky packages.microsoft.com apt source before apt-get update (a5c05bd)
+- refactor: rename remaining cloud-cli-proxy identifiers to purebox (6abfbe3)
+
+### Docs
+- refactor: rename remaining cloud-cli-proxy identifiers to purebox (6abfbe3)
+
+**Full Changelog:** https://github.com/inherelab/purebox/compare/v4.2.23...v4.2.24
+
+
 ## v4.2.23 - 2026-12-19
 ## What's Changed
 
