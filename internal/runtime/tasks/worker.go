@@ -533,6 +533,9 @@ func (w *Worker) startHost(ctx context.Context, request agentapi.HostActionReque
 		}
 	}
 
+	// 清理历史失败残留的无效网络 endpoint（例如 compose 网络改名前的容器）。
+	w.cleanupStaleContainerNetworks(ctx, containerName)
+
 	// Phase 54-01：在 docker start 之前先把 sing-box config 写到 host 端，保证
 	// worker 容器一旦运行，ro bind mount 引用的 /etc/sing-box/config.json 已就位。
 	// PrepareGateway 是「mkdir + 写盘」幂等操作，重复调用安全。
@@ -1345,22 +1348,115 @@ var dockerRunner = func(ctx context.Context, args ...string) ([]byte, error) {
 // connectComposeNetwork 将容器接入 compose 网络（控制面 VNC 访问需要）。
 // 容器已经在 create 时通过 --network bridge 接入了 bridge 网络。
 func (w *Worker) connectComposeNetwork(ctx context.Context, containerName string, warnOnError bool) {
-	composeNetwork := os.Getenv("COMPOSE_NETWORK")
+	composeNetwork := resolveComposeNetwork(ctx)
 	if composeNetwork == "" {
-		composeNetwork = "cloud-cli-proxy_default"
+		if warnOnError {
+			slog.Warn("compose network not found; skipping network connect",
+				"container", containerName)
+		}
+		return
+	}
+
+	// 只连接实际存在的网络；docker network connect 对不存在的网络在 stopped
+	// 容器上可能返回成功并写入无效 endpoint，导致随后 docker start 失败。
+	if _, err := dockerRunner(ctx, "network", "inspect", composeNetwork); err != nil {
+		if warnOnError {
+			slog.Warn("compose network does not exist; skipping network connect",
+				"container", containerName,
+				"network", composeNetwork,
+				"error", err,
+			)
+		}
+		return
+	}
+
+	for _, name := range containerNetworkNames(ctx, containerName) {
+		if name == composeNetwork {
+			return
+		}
 	}
 
 	// compose 网络允许控制面通过容器 IP 直连 VNC/SSH 等端口。
-	// docker network connect 对已连接容器幂等，不需额外判重。
 	if err := w.runDocker(ctx, "network", "connect", composeNetwork, containerName); err != nil {
 		if !warnOnError {
 			return
 		}
-		// compose 网络不存在时降级为警告（非 compose 部署场景）
 		slog.Warn("connect container to compose network failed, continuing",
 			"container", containerName,
 			"network", composeNetwork,
 			"error", err,
+		)
+	}
+}
+
+// resolveComposeNetwork 解析当前部署实际使用的 compose 网络。
+// 优先使用 COMPOSE_NETWORK，未设置时从控制面容器自身所连接的网络中推断，
+// 这样 compose 项目名/安装目录不同的部署也能找到真实的 <project>_default 网络。
+func resolveComposeNetwork(ctx context.Context) string {
+	if composeNetwork := strings.TrimSpace(os.Getenv("COMPOSE_NETWORK")); composeNetwork != "" {
+		return composeNetwork
+	}
+
+	hostname, err := os.Hostname()
+	if err != nil || hostname == "" {
+		return ""
+	}
+	out, err := dockerRunner(ctx, "inspect", "--format", networkListFormat, hostname)
+	if err != nil {
+		return ""
+	}
+	return pickComposeNetwork(string(out))
+}
+
+const networkListFormat = "{{range $name, $v := .NetworkSettings.Networks}}{{$name}} {{end}}"
+
+func pickComposeNetwork(raw string) string {
+	fallback := ""
+	for _, name := range strings.Fields(raw) {
+		switch name {
+		case "bridge", "host", "none":
+			continue
+		}
+		if strings.HasSuffix(name, "_default") {
+			return name
+		}
+		if fallback == "" {
+			fallback = name
+		}
+	}
+	return fallback
+}
+
+func containerNetworkNames(ctx context.Context, containerName string) []string {
+	out, err := dockerRunner(ctx, "inspect", "--format", networkListFormat, containerName)
+	if err != nil {
+		return nil
+	}
+	return strings.Fields(string(out))
+}
+
+// cleanupStaleContainerNetworks 清掉容器上已不存在的网络 endpoint。
+// 旧版本在 compose 网络名不匹配时会写入无效 endpoint，清理后容器才能重新 start。
+func (w *Worker) cleanupStaleContainerNetworks(ctx context.Context, containerName string) {
+	for _, name := range containerNetworkNames(ctx, containerName) {
+		switch name {
+		case "bridge", "host", "none":
+			continue
+		}
+		if _, err := dockerRunner(ctx, "network", "inspect", name); err == nil {
+			continue
+		}
+		if err := w.runDocker(ctx, "network", "disconnect", "-f", name, containerName); err != nil {
+			slog.Warn("disconnect stale container network failed",
+				"container", containerName,
+				"network", name,
+				"error", err,
+			)
+			continue
+		}
+		slog.Info("disconnected stale container network",
+			"container", containerName,
+			"network", name,
 		)
 	}
 }
